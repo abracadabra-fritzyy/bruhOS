@@ -117,3 +117,31 @@ def test_joint_chunk_rejected_by_runtime_not_executed():
 
 def test_fenced_json_parses():
     assert len(parse_plan("```json\n" + json.dumps(PLAN_JSON) + "\n```")) == 5
+
+
+@pytest.mark.parametrize("instruction", [
+    "Draw a circle and wave.",
+    "Paint the wall, then pick up the red block.",
+    "Wave and sketch.",
+    "Stand up and draw.",
+    "Drawing and wave.",
+])
+def test_rules_no_plan_for_draw_paint_sketch(instruction):
+    # No catalog skill can draw/paint/sketch, so a compound
+    # instruction must not plan only the supported half and report
+    # success for the rest.
+    planner = make_planner("rules")
+    assert planner.plan(instruction, SimBody().observe(), []) == []
+
+
+def test_rules_draw_guard_keeps_supported_negated_and_stop():
+    planner = make_planner("rules")
+    obs = SimBody().observe()
+    assert [c.skill for c in planner.plan("Wave.", obs, [])] == ["wave"]
+    assert [c.skill for c in planner.plan("Pick up the red block.", obs, [])] == [
+        "walk_toward", "grab"]
+    # A negated marker is a prohibition, not a request to draw/paint.
+    assert [c.skill for c in planner.plan("Do not draw, wave hello.", obs, [])] == ["wave"]
+    assert [c.skill for c in planner.plan("Wave hello without painting.", obs, [])] == ["wave"]
+    # A stop still halts even beside an unsupported draw.
+    assert [c.skill for c in planner.plan("Draw and stop.", obs, [])] == ["stop"]
