@@ -26,6 +26,10 @@ def test_rules_juggle_instructions_have_no_plan():
         "Follow the line, then juggle.",
         "Put the red block in the box, then juggle.",
         "She juggles, then wave hello.",
+        "Do not grab, juggle the balls.",
+        "Never wave, juggle now.",
+        "Do not wave, juggle now.",
+        "No, juggle and wave hello.",
     ]:
         assert _skills(text) == [], text
 
@@ -37,6 +41,7 @@ def test_plain_and_negated_instructions_unchanged():
     assert _skills("Do not juggle, wave hello.") == ["wave"]
     assert _skills("Wave hello without juggling.") == ["wave"]
     assert _skills("Grab the red block, never juggle.") == ["walk_toward", "grab"]
+    assert _skills("Do not ever juggle, wave hello.") == ["wave"]
 
 
 def test_stop_still_wins():
