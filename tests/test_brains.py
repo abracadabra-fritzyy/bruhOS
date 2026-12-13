@@ -145,3 +145,16 @@ def test_rules_draw_guard_keeps_supported_negated_and_stop():
     assert [c.skill for c in planner.plan("Wave hello without painting.", obs, [])] == ["wave"]
     # A stop still halts even beside an unsupported draw.
     assert [c.skill for c in planner.plan("Draw and stop.", obs, [])] == ["stop"]
+
+
+def test_rules_draw_paint_sketch_negator_must_govern_marker():
+    planner = make_planner("rules")
+    obs = SimBody().observe()
+    # A negator on another verb, a bare "No," interjection, or
+    # "not only" does not exempt the marker: still no plan.
+    assert planner.plan("Do not wave, draw now and wave hello.", obs, []) == []
+    assert planner.plan("No, draw and wave hello.", obs, []) == []
+    assert planner.plan("Not only draw, wave hello.", obs, []) == []
+    # A long negation still exempts the marker.
+    assert [c.skill for c in planner.plan(
+        "Never under any circumstances draw, wave hello.", obs, [])] == ["wave"]
