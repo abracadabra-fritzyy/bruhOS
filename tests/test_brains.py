@@ -145,3 +145,16 @@ def test_rules_eat_guard_keeps_supported_negated_and_stop():
     assert [c.skill for c in planner.plan("Wave hello without drinking.", obs, [])] == ["wave"]
     # A stop still halts even beside an unsupported eat.
     assert [c.skill for c in planner.plan("Eat and stop.", obs, [])] == ["stop"]
+
+
+def test_rules_eat_drink_chew_swallow_negator_must_govern_marker():
+    planner = make_planner("rules")
+    obs = SimBody().observe()
+    # A negator on another verb, a bare "No," interjection, or
+    # "not only" does not exempt the marker: still no plan.
+    assert planner.plan("Do not wave, eat now and wave hello.", obs, []) == []
+    assert planner.plan("No, eat and wave hello.", obs, []) == []
+    assert planner.plan("Not only eat, wave hello.", obs, []) == []
+    # A long negation still exempts the marker.
+    assert [c.skill for c in planner.plan(
+        "Never under any circumstances eat, wave hello.", obs, [])] == ["wave"]
