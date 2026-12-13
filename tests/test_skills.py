@@ -43,6 +43,17 @@ def test_bool_numeric_arg_is_rejected_not_coerced(call):
     with pytest.raises(SkillError, match="expected (float|int)"):
         validate(call)
 
+@pytest.mark.parametrize("bad", [1.5, -0.5])
+def test_non_integral_float_int_arg_is_rejected_not_truncated(bad):
+    # int(1.5)==1 / int(-0.5)==0 would silently invent a step count.
+    with pytest.raises(SkillError, match="expected int"):
+        validate(SkillCall("follow_line", {"steps": bad}))
+
+
+def test_integral_float_int_arg_still_passes():
+    assert validate(SkillCall("follow_line", {"steps": 3.0})).args["steps"] == 3
+
+
 def test_string_target_still_passes():
     assert validate(SkillCall("walk_toward", {"target": "box"})).args["target"] == "box"
 

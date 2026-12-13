@@ -92,6 +92,9 @@ def validate(call: SkillCall) -> SkillCall:
             # bool is an int subclass: float(True)==1.0 / int(True)==1 would
             # invent a distance/step count the brain never named.
             raise SkillError(f"{call.skill}.{k}: expected {a.type.__name__}, got {v!r}")
+        if a.type is int and isinstance(v, float) and not v.is_integer():
+            # int(1.5)==1 / int(-0.5)==0 would silently invent a step count.
+            raise SkillError(f"{call.skill}.{k}: expected int, got {v!r}")
         try:
             v = a.type(v)
         except (TypeError, ValueError, OverflowError) as e:
