@@ -26,6 +26,10 @@ def test_rules_plank_lunge_twist_instructions_have_no_plan():
         "Follow the line, then plank.",
         "Put the red block in the box, then twist.",
         "She lunges, then wave hello.",
+        "Do not wave, plank now.",
+        "Never kick, twist now.",
+        "Do not kick, lunge now.",
+        "No, plank and wave hello.",
     ]:
         assert _skills(text) == [], text
 
@@ -38,6 +42,7 @@ def test_plain_and_negated_instructions_unchanged():
     assert _skills("Wave hello without twisting.") == ["wave"]
     assert _skills("Grab the red block, never lunge.") == ["walk_toward", "grab"]
     assert _skills("Do not do a plank, kick the ball.") == ["walk_toward", "kick"]
+    assert _skills("Do not ever twist, wave hello.") == ["wave"]
 
 
 def test_stop_still_wins():
