@@ -28,7 +28,10 @@ def _c(skill: str, **args: Any) -> SkillCall:
 
 
 _WIGGLE_SHUFFLE = re.compile(r"\b(wiggl\w*|shuffl\w*)\b")
-_NEGATED_BEFORE = re.compile(r"\b(not|never|without|no|don t|do not)\s+(\w+\s+)?$")
+# The negator must bind immediately to the marker: allowing an intervening
+# word would let a negator from an earlier clause ("Never wave, wiggle ...")
+# negate a later marker it does not govern.
+_NEGATED_BEFORE = re.compile(r"\b(not|never|without|no|don t|do not)\s+$")
 
 
 def _wiggle_shuffle(s: str) -> bool:

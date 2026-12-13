@@ -17,6 +17,10 @@ def _plan(instruction):
     "Shuffle over and grab the red block.",
     "Carry the red block to the box while shuffling.",
     "Look at the red block while wiggling.",
+    # A negator in an earlier clause binds to its own verb, not to a later
+    # wiggle/shuffle marker: these must not plan the rest either.
+    "Never wave, wiggle and grab the red block.",
+    "Without wiggling, shuffle over and grab the red block.",
 ])
 def test_wiggle_shuffle_instructions_plan_nothing(instruction):
     # No whitelist skill can express a wiggle/shuffle, so planning the rest
