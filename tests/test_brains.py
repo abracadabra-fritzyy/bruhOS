@@ -127,18 +127,17 @@ def test_fenced_json_parses():
     "Jumping and wave.",
 ])
 def test_rules_no_plan_for_jump_hop_leap_bounce(instruction):
-    # No catalog skill can jump/hop/leap/bounce, so a compound
-    # instruction must not plan only the supported half and report
-    # success for the rest.
     planner = make_planner("rules")
     assert planner.plan(instruction, SimBody().observe(), []) == []
 
 
-def test_rules_jump_guard_keeps_supported_instructions_and_stop():
+def test_rules_jump_guard_keeps_supported_negated_and_stop():
     planner = make_planner("rules")
     obs = SimBody().observe()
     assert [c.skill for c in planner.plan("Wave.", obs, [])] == ["wave"]
     assert [c.skill for c in planner.plan("Pick up the red block.", obs, [])] == [
         "walk_toward", "grab"]
-    # A stop still halts even beside an unsupported jump.
+    # A negated marker is a prohibition, not a request to jump/hop.
+    assert [c.skill for c in planner.plan("Do not jump, wave hello.", obs, [])] == ["wave"]
+    assert [c.skill for c in planner.plan("Wave hello without hopping.", obs, [])] == ["wave"]
     assert [c.skill for c in planner.plan("Jump and stop.", obs, [])] == ["stop"]

@@ -40,11 +40,17 @@ class RulesPlanner(Planner):
         # No catalog skill can jump/hop/leap/bounce. In a compound
         # instruction ("jump and wave") planning only the supported half
         # would report success for work that was never done, so plan
-        # nothing instead. A stop above still halts: safety first.
-        if has("jump", "jumps", "jumping", "jumped",
-               "hop", "hops", "hopping", "hopped",
-               "leap", "leaps", "leaping", "leapt", "leaped",
-               "bounce", "bounces", "bouncing", "bounced"):
+        # nothing instead. A negated marker ("do not jump, wave") is a
+        # prohibition, not a request, so it does not block the rest.
+        # A stop above still halts: safety first.
+        words = s.split()
+        markers = {"jump", "jumps", "jumping", "jumped",
+                   "hop", "hops", "hopping", "hopped",
+                   "leap", "leaps", "leaping", "leapt", "leaped",
+                   "bounce", "bounces", "bouncing", "bounced"}
+        negators = {"not", "never", "without", "no", "don"}
+        if any(w in markers and not negators.intersection(words[max(0, i - 3):i])
+               for i, w in enumerate(words)):
             return []
         if has("stand up", "get up", "get back up"):
             return [_c("stand_up")]
