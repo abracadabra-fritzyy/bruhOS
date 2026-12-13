@@ -26,6 +26,10 @@ def test_rules_sprint_jog_instructions_have_no_plan():
         "Follow the line, then jog.",
         "Put the red block in the box, then sprint.",
         "She jogs, then wave hello.",
+        "Do not wave, sprint now.",
+        "Never kick, jog now.",
+        "Do not kick, jog now.",
+        "No, sprint and wave hello.",
     ]:
         assert _skills(text) == [], text
 
@@ -37,6 +41,8 @@ def test_plain_and_negated_instructions_unchanged():
     assert _skills("Do not sprint, wave hello.") == ["wave"]
     assert _skills("Wave hello without jogging.") == ["wave"]
     assert _skills("Grab the red block, never jog.") == ["walk_toward", "grab"]
+    assert _skills("No sprinting, wave hello.") == ["wave"]
+    assert _skills("Do not ever sprint, wave hello.") == ["wave"]
 
 
 def test_stop_still_wins():
