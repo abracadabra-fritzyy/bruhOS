@@ -127,18 +127,17 @@ def test_fenced_json_parses():
     "Stand up and murmur.",
 ])
 def test_rules_no_plan_for_whisper_murmur_mumble(instruction):
-    # No catalog skill can whisper/murmur/mumble, so a compound
-    # instruction must not plan only the supported half and report
-    # success for the rest.
     planner = make_planner("rules")
     assert planner.plan(instruction, SimBody().observe(), []) == []
 
 
-def test_rules_whisper_guard_keeps_supported_instructions_and_stop():
+def test_rules_whisper_guard_keeps_supported_negated_and_stop():
     planner = make_planner("rules")
     obs = SimBody().observe()
     assert [c.skill for c in planner.plan("Wave.", obs, [])] == ["wave"]
     assert [c.skill for c in planner.plan("Pick up the red block.", obs, [])] == [
         "walk_toward", "grab"]
-    # A stop still halts even beside an unsupported vocalisation.
+    # A negated marker is a prohibition, not a request to whisper/murmur.
+    assert [c.skill for c in planner.plan("Do not whisper, wave hello.", obs, [])] == ["wave"]
+    assert [c.skill for c in planner.plan("Wave hello without murmuring.", obs, [])] == ["wave"]
     assert [c.skill for c in planner.plan("Whisper and stop.", obs, [])] == ["stop"]

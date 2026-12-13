@@ -40,10 +40,16 @@ class RulesPlanner(Planner):
         # No catalog skill can whisper/murmur/mumble. In a compound
         # instruction ("whisper hello") planning only the supported half
         # would report success for work that was never done, so plan
-        # nothing instead. A stop above still halts: safety first.
-        if has("whisper", "whispers", "whispering", "whispered",
-               "murmur", "murmurs", "murmuring", "murmured",
-               "mumble", "mumbles", "mumbling", "mumbled"):
+        # nothing instead. A negated marker ("do not whisper, wave") is a
+        # prohibition, not a request, so it does not block the rest.
+        # A stop above still halts: safety first.
+        words = s.split()
+        markers = {"whisper", "whispers", "whispering", "whispered",
+                   "murmur", "murmurs", "murmuring", "murmured",
+                   "mumble", "mumbles", "mumbling", "mumbled"}
+        negators = {"not", "never", "without", "no", "don"}
+        if any(w in markers and not negators.intersection(words[max(0, i - 3):i])
+               for i, w in enumerate(words)):
             return []
         if has("stand up", "get up", "get back up"):
             return [_c("stand_up")]
