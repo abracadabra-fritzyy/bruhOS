@@ -37,6 +37,21 @@ class RulesPlanner(Planner):
 
         if has("stop", "halt", "freeze"):
             return [_c("stop")]
+        # No catalog skill can eat/drink/chew/swallow. In a compound
+        # instruction ("eat and wave") planning only the supported half
+        # would report success for work that was never done, so plan
+        # nothing instead. A negated marker ("do not eat, wave") is a
+        # prohibition, not a request, so it does not block the rest.
+        # A stop above still halts: safety first.
+        words = s.split()
+        markers = {"eat", "eats", "eating", "ate", "drink", "drinks",
+                   "drinking", "drank", "chew", "chews", "chewing",
+                   "chewed", "swallow", "swallows", "swallowing",
+                   "swallowed"}
+        negators = {"not", "never", "without", "no", "don"}
+        if any(w in markers and not negators.intersection(words[max(0, i - 3):i])
+               for i, w in enumerate(words)):
+            return []
         if has("stand up", "get up", "get back up"):
             return [_c("stand_up")]
 
