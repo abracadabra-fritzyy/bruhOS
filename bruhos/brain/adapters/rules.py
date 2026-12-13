@@ -33,12 +33,17 @@ def _somersault_tumble(s: str) -> bool:
     No catalog skill takes such an argument, so planning only the
     supported half of a compound instruction would report success for
     work that never happened. A negated marker ("do not ...",
-    "without ...", "never ...") is a prohibition, not a request.
+    "without ...", "never ...") is a prohibition, not a request, but
+    the negator must govern the marker directly (only non-verb fillers
+    such as "ever"/"do"/"a" in between): a negator on another verb,
+    or a bare "No, ..." interjection, does not suppress the guard.
     """
     for m in re.finditer(r"\b(?:somersault|somersaults|somersaulting|somersaulted|tumble|tumbles|tumbling|tumbled)\b", s):
         before = s[max(0, m.start() - 30):m.start()]
+        if re.search(r"\bno\s{2,}(?:(?:ever|please|do|a|an|the|any)\s+)*$", before):
+            return True
         if re.search(r"\b(?:not|never|no|without|don t|do not|aren t|isn t|is not|are not)"
-                     r"\s+(?:\w+\s+){0,2}$", before):
+                     r"(?:\s+(?:ever|please|do|a|an|the|any))*\s+$", before):
             continue
         return True
     return False

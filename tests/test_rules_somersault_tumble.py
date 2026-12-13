@@ -26,6 +26,11 @@ def test_rules_somersault_tumble_instructions_have_no_plan():
         "Follow the line, then tumble.",
         "Put the red block in the box, then somersault.",
         "She somersaults, then wave hello.",
+        "Do not wave, somersault now.",
+        "Do not kick, somersault now.",
+        "Never wave, tumble now.",
+        "No, somersault and wave hello.",
+        "No, do a somersault and wave hello.",
     ]:
         assert _skills(text) == [], text
 
@@ -38,6 +43,8 @@ def test_plain_and_negated_instructions_unchanged():
     assert _skills("Wave hello without tumbling.") == ["wave"]
     assert _skills("Grab the red block, never tumble.") == ["walk_toward", "grab"]
     assert _skills("Do not do a somersault, kick the ball.") == ["walk_toward", "kick"]
+    assert _skills("No somersault, wave hello.") == ["wave"]
+    assert _skills("Do not ever somersault, wave hello.") == ["wave"]
 
 
 def test_stop_still_wins():
