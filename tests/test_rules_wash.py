@@ -29,6 +29,7 @@ def test_wash_instruction_plans_nothing(text):
     ("Never wash the dishes, wave hello.", ["wave()"]),
     ("Do not ever wash the dishes, wave hello.", ["wave()"]),
     ("Cannot wash the dishes, wave hello.", ["wave()"]),
+    ("Wave at the washing machine.", ["wave()"]),
 ])
 def test_plain_and_negated_controls_unchanged(text, expected):
     assert _plan(text) == expected

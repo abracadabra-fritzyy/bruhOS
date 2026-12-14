@@ -36,12 +36,14 @@ def _wash(s: str) -> bool:
     washing that never happened. A marker negated directly before it
     ("do not wash", "without washing", "never wash", allowing only
     "ever"/"please" between) is not it; a negator from an earlier
-    clause does not negate it.
+    clause does not negate it. A noun mention is not it either.
     """
     for m in re.finditer(r"\b(?:wash|washes|washing|washed)\b", s):
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t)"
                      r"\s+(?:ever\s+|please\s+)?$", s[:m.start()]):
             continue
+        if m.group() == "washing" and re.search(r"\b(?:the|a|an)\s+$", s[:m.start()]):
+            continue  # "washing" as a noun mention, not a wash instruction
         return True
     return False
 
