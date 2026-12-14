@@ -43,7 +43,7 @@ def _talk(s: str) -> bool:
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t|shouldn t|mustn t|doesn t|isn t|aren t|wasn t|weren t|hasn t|haven t|hadn t)"
                      r"\s+(?:(?:ever|please|\w+ly)\s+)*$", s[:m.start()]):
             continue
-        if (m.group() in ('talk', 'talks') and re.search(r"\b(?:a|an|the|small|pep)\s+$", s[:m.start()]) or re.match(r"\s+(?:show|shows)\b", s[m.end():])):
+        if (re.search(r"\b(?:(?:a|an|the|my|your|his|her|their|our|its|this|that|these|those)(?:\s+\w+)?|small|pep)\s+$", s[:m.start()]) or re.match(r"\s+(?:show|shows)\b", s[m.end():]) or (m.group() == 'talked' and (re.search(r"\b(?:i|you|he|she|we|they)\s+$", s[:m.start()]) or re.match(r"\s+(?:earlier|yesterday)\b", s[m.end():])))):
             continue  # noun/adjective/compound use, not a talk instruction
         return True
     return False
