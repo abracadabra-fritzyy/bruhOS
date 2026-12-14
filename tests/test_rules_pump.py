@@ -22,7 +22,7 @@ def test_pump_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not pump the tire, wave hello.', ['wave()']), ('Without pumping the tire, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never pump the tire, wave hello.', ['wave()']), ('Do not ever pump the tire, wave hello.', ['wave()']), ('Cannot pump the tire, wave hello.', ['wave()']), ("Shouldn't pump the tire, wave hello.", ['wave()']), ('Do not quickly pump the tire, wave hello.', ['wave()']), ('Grab the red block next to a pump.', ['walk_toward(target=red_block)', 'grab()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not pump the tire, wave hello.', ['wave()']), ('Without pumping the tire, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never pump the tire, wave hello.', ['wave()']), ('Do not ever pump the tire, wave hello.', ['wave()']), ('Cannot pump the tire, wave hello.', ['wave()']), ("Shouldn't pump the tire, wave hello.", ['wave()']), ('Do not quickly pump the tire, wave hello.', ['wave()']), ('Grab the red block next to a pump.', ['walk_toward(target=red_block)', 'grab()']), ('Grab my pump and wave hello.', ['wave()']), ('Do not jump or pump the tyre, grab the red block.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
