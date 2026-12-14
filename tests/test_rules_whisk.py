@@ -41,6 +41,7 @@ def test_whisk_instruction_plans_nothing(text):
     ('Do not quickly whisk the eggs, wave hello.', ['wave()']),
     ('Grab the red block next to a whisk.', ['walk_toward(target=red_block)', 'grab()']),
     ('Wave hello next to the whisk.', ['wave()']),
+    ('Wave hello near the balloon whisk.', ['wave()']),
 ])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
