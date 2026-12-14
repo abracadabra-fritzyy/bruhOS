@@ -41,10 +41,10 @@ def _comb(s: str) -> bool:
     is not an instruction either.
     """
     for m in re.finditer(r"\b(?:comb|combs|combing|combed)\b", s):
-        if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t)"
-                     r"\s+(?:ever\s+|please\s+)?$", s[:m.start()]):
+        if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t|shouldn t|mustn t|doesn t|isn t|aren t|wasn t|weren t|hasn t|haven t|hadn t)"
+                     r"\s+(?:(?:ever|please|\w+ly)\s+)*$", s[:m.start()]):
             continue
-        if m.group() in ("comb", "combs") and re.search(r"\b(?:a|an|the)\s+$", s[:m.start()]):
+        if (m.group() in ("comb", "combs") and re.search(r"\b(?:a|an|the)(?:\s+(?:honey|hair|wide))?\s+$", s[:m.start()])):
             continue  # the comb (the noun), not a comb instruction
         return True
     return False

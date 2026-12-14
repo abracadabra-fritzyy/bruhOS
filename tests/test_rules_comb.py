@@ -37,6 +37,9 @@ def test_comb_instruction_plans_nothing(text):
     ('Never comb the hair, wave hello.', ['wave()']),
     ('Do not ever comb the hair, wave hello.', ['wave()']),
     ('Cannot comb the hair, wave hello.', ['wave()']),
+    ("Shouldn't comb the dog, wave hello.", ['wave()']),
+    ('Do not quickly comb the dog, wave hello.', ['wave()']),
+    ('Wave hello by the honey comb.', ['wave()']),
     ('Grab the red block next to the comb.', ['walk_toward(target=red_block)', 'grab()']),
 ])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
