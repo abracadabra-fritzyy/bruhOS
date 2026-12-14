@@ -22,7 +22,7 @@ def test_drizzle_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not drizzle the sauce, wave hello.', ['wave()']), ('Without drizzling the sauce, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never drizzle the sauce, wave hello.', ['wave()']), ('Do not ever drizzle the sauce, wave hello.', ['wave()']), ('Cannot drizzle the sauce, wave hello.', ['wave()']), ("Shouldn't drizzle the sauce, wave hello.", ['wave()']), ('Do not quickly drizzle the sauce, wave hello.', ['wave()']), ('Grab the red block near the drizzle.', ['walk_toward(target=red_block)', 'grab()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not drizzle the sauce, wave hello.', ['wave()']), ('Without drizzling the sauce, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never drizzle the sauce, wave hello.', ['wave()']), ('Do not ever drizzle the sauce, wave hello.', ['wave()']), ('Cannot drizzle the sauce, wave hello.', ['wave()']), ("Shouldn't drizzle the sauce, wave hello.", ['wave()']), ('Do not quickly drizzle the sauce, wave hello.', ['wave()']), ('Grab the red block near the drizzle.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the lemon drizzle cake, wave hello.', ['wave()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
