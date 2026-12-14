@@ -41,6 +41,7 @@ def test_mix_instruction_plans_nothing(text):
     ('Do not quickly mix the batter, wave hello.', ['wave()']),
     ('Grab the red block next to the trail mix.', ['walk_toward(target=red_block)', 'grab()']),
     ('Wave hello next to the mix.', ['wave()']),
+    ('Wave hello near cake mix.', ['wave()']),
 ])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
