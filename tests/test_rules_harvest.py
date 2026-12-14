@@ -22,7 +22,7 @@ def test_harvest_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not harvest the crop, wave hello.', ['wave()']), ('Without harvesting the crop, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never harvest the crop, wave hello.', ['wave()']), ('Do not ever harvest the crop, wave hello.', ['wave()']), ('Cannot harvest the crop, wave hello.', ['wave()']), ("Shouldn't harvest the crop, wave hello.", ['wave()']), ('Do not quickly harvest the crop, wave hello.', ['wave()']), ('Grab the red block near the harvest.', ['walk_toward(target=red_block)', 'grab()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not harvest the crop, wave hello.', ['wave()']), ('Without harvesting the crop, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never harvest the crop, wave hello.', ['wave()']), ('Do not ever harvest the crop, wave hello.', ['wave()']), ('Cannot harvest the crop, wave hello.', ['wave()']), ("Shouldn't harvest the crop, wave hello.", ['wave()']), ('Do not quickly harvest the crop, wave hello.', ['wave()']), ('Grab the red block near the harvest.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the wheat harvest red block.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
