@@ -43,7 +43,7 @@ def _darken(s: str) -> bool:
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t|shouldn t|mustn t|doesn t|isn t|aren t|wasn t|weren t|hasn t|haven t|hadn t)"
                      r"\s+(?:(?:ever|please|\w+ly)\s+)*$", s[:m.start()]):
             continue
-        if re.search(r"\b(?:a|an|the)\s+$", s[:m.start()]):
+        if re.search(r"\b(?:a|an|the)(?:\s+\w+ly)*\s+$", s[:m.start()]):
             continue  # noun/adjective/compound use, not a darken instruction
         return True
     return False
