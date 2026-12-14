@@ -29,6 +29,7 @@ def test_tickle_instruction_plans_nothing(text):
     ("Never tickle me, wave hello.", ["wave()"]),
     ("Do not ever tickle me, wave hello.", ["wave()"]),
     ("Cannot tickle me, wave hello.", ["wave()"]),
+    ("Wave at the tickle monster.", ["wave()"]),
 ])
 def test_plain_and_negated_controls_unchanged(text, expected):
     assert _plan(text) == expected

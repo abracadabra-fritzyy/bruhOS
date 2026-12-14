@@ -36,12 +36,14 @@ def _tickle(s: str) -> bool:
     tickling that never happened. A marker negated directly before it
     ("do not tickle", "without tickling", "never tickle", allowing only
     "ever"/"please" between) is not it; a negator from an earlier
-    clause does not negate it.
+    clause does not negate it. A noun mention is not it either.
     """
     for m in re.finditer(r"\b(?:tickle|tickles|tickling|tickled)\b", s):
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t)"
                      r"\s+(?:ever\s+|please\s+)?$", s[:m.start()]):
             continue
+        if m.group() == "tickle" and re.search(r"\b(?:the|a|an)\s+$", s[:m.start()]):
+            continue  # "tickle" as a noun mention, not a tickle instruction
         return True
     return False
 
