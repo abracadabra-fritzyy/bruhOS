@@ -43,8 +43,12 @@ def _type(s: str) -> bool:
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t|shouldn t|mustn t|doesn t|isn t|aren t|wasn t|weren t|hasn t|haven t|hadn t)"
                      r"\s+(?:(?:ever|please|\w+ly)\s+)*$", s[:m.start()]):
             continue
-        if (m.group() != 'typing' and re.search(r"\b(?:a|an|the)\s+$", s[:m.start()])):
-            continue  # noun/adjective/compound use, not a type instruction
+        if (re.search(r"\b(?:a|an|the|this|that|these|those|my|your|his|her|our|their)(?:\s+\w+)?\s+$", s[:m.start()])
+                or re.search(r"\b(?:of|with|what)\s+$", s[:m.start()])
+                or re.match(r"\s+of\b", s[m.end():])
+                or (m.group() == 'hem' and re.match(r"\s+and haw\b", s[m.end():]))
+                or (m.group() == 'saw' and re.search(r"\b(?:i|you|he|she|we|they)\s+$", s[:m.start()]))):
+            continue  # noun/adjective/compound use, not an instruction
         return True
     return False
 

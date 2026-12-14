@@ -22,7 +22,7 @@ def test_type_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not type the letter, wave hello.', ['wave()']), ('Without typing the letter, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never type the letter, wave hello.', ['wave()']), ('Do not ever type the letter, wave hello.', ['wave()']), ('Cannot type the letter, wave hello.', ['wave()']), ("Shouldn't type the letter, wave hello.", ['wave()']), ('Do not quickly type the letter, wave hello.', ['wave()']), ('Wave hello, check the type.', ['wave()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not type the letter, wave hello.', ['wave()']), ('Without typing the letter, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never type the letter, wave hello.', ['wave()']), ('Do not ever type the letter, wave hello.', ['wave()']), ('Cannot type the letter, wave hello.', ['wave()']), ("Shouldn't type the letter, wave hello.", ['wave()']), ('Do not quickly type the letter, wave hello.', ['wave()']), ('Wave hello, check the type.', ['wave()']), ('What type of block is it? Grab the red block.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
