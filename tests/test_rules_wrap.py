@@ -41,6 +41,8 @@ def test_wrap_instruction_plans_nothing(text):
     ('Do not quickly wrap the gift, wave hello.', ['wave()']),
     ('Grab the red block next to the bubble wrap.', ['walk_toward(target=red_block)', 'grab()']),
     ('Wave hello after a wrap.', ['wave()']),
+    ('Grab the red block next to the wrapping paper.', ['walk_toward(target=red_block)', 'grab()']),
+    ('Grab the red block next to the gift wrap.', ['walk_toward(target=red_block)', 'grab()']),
 ])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
