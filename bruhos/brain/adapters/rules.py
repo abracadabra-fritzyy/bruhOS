@@ -42,6 +42,8 @@ def _slide(s: str) -> bool:
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t)"
                      r"\s+(?:ever\s+|please\s+)?$", s[:m.start()]):
             continue
+        if m.group() == "slide" and re.search(r"\b(?:the|a|an|on|in|under|near|by)\s+$", s[:m.start()]):
+            continue  # slide as a noun naming a place, not an instruction
         return True
     return False
 

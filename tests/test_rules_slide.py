@@ -36,6 +36,7 @@ def test_slide_instruction_plans_nothing(text):
     ("Never slide the box, wave hello.", ["wave()"]),
     ("Do not ever slide the box, wave hello.", ["wave()"]),
     ("Cannot slide the box, wave hello.", ["wave()"]),
+    ("Grab the red block on the slide.", ["walk_toward(target=red_block)", "grab()"]),
 ])
 def test_plain_and_negated_controls_unchanged(text, expected):
     assert _plan(text) == expected
