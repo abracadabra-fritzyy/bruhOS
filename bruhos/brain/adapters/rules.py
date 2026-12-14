@@ -43,7 +43,7 @@ def _lock(s: str) -> bool:
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t|shouldn t|mustn t|doesn t|isn t|aren t|wasn t|weren t|hasn t|haven t|hadn t)"
                      r"\s+(?:(?:ever|please|\w+ly)\s+)*$", s[:m.start()]):
             continue
-        if (m.group() in ('lock', 'locks', 'locked') and re.search(r"\b(?:a|an|the)\s+$", s[:m.start()])):
+        if (m.group() in ('lock', 'locks', 'locked') and re.search(r"\b(?:a|an|the|door)\s+$", s[:m.start()])):
             continue  # noun/adjective/compound use, not a lock instruction
         if m.group() == 'lock' and re.match(r"\s+(?:screen)\b", s[m.end():]):
             continue  # compound noun use (lock screen), not a lock instruction
