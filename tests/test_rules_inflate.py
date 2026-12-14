@@ -22,7 +22,7 @@ def test_inflate_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not inflate the balloon, wave hello.', ['wave()']), ('Without inflating the balloon, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never inflate the balloon, wave hello.', ['wave()']), ('Do not ever inflate the balloon, wave hello.', ['wave()']), ('Cannot inflate the balloon, wave hello.', ['wave()']), ("Shouldn't inflate the balloon, wave hello.", ['wave()']), ('Do not quickly inflate the balloon, wave hello.', ['wave()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not inflate the balloon, wave hello.', ['wave()']), ('Without inflating the balloon, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never inflate the balloon, wave hello.', ['wave()']), ('Do not ever inflate the balloon, wave hello.', ['wave()']), ('Cannot inflate the balloon, wave hello.', ['wave()']), ("Shouldn't inflate the balloon, wave hello.", ['wave()']), ('Do not quickly inflate the balloon, wave hello.', ['wave()']), ('Do not wave or inflate the balloon, grab the red block.', ['wave()']), ('Do not jump or inflate the balloon, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Without waving or inflating the balloon, grab the red block.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
