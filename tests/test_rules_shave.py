@@ -23,6 +23,8 @@ def _plan(text):
     'He shaves your beard, wave hello.',
     'Never wave, shave your beard and grab the red block.',
     'Shave your beard, then stand up.',
+    'Give me a shave and wave hello.',
+    'Give the dog a shave and wave hello.',
 ])
 def test_shave_instruction_plans_nothing(text):
     assert _plan(text) == []
