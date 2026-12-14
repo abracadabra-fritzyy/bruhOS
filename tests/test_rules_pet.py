@@ -37,6 +37,9 @@ def test_pet_instruction_plans_nothing(text):
     ('Never pet the dog, wave hello.', ['wave()']),
     ('Do not ever pet the dog, wave hello.', ['wave()']),
     ('Cannot pet the dog, wave hello.', ['wave()']),
+    ("Shouldn't pet the dog, wave hello.", ['wave()']),
+    ('Do not quickly pet the dog, wave hello.', ['wave()']),
+    ('Wave hello at the petting zoo.', ['wave()']),
     ('Wave hello to the pet.', ['wave()']),
 ])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):

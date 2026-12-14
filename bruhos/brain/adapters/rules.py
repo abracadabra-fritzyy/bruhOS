@@ -41,10 +41,10 @@ def _pet(s: str) -> bool:
     is not an instruction either.
     """
     for m in re.finditer(r"\b(?:pet|pets|petting|petted)\b", s):
-        if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t)"
-                     r"\s+(?:ever\s+|please\s+)?$", s[:m.start()]):
+        if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t|shouldn t|mustn t|doesn t|isn t|aren t|wasn t|weren t|hasn t|haven t|hadn t)"
+                     r"\s+(?:(?:ever|please|\w+ly)\s+)*$", s[:m.start()]):
             continue
-        if m.group() in ("pet", "pets") and re.search(r"\b(?:a|an|the)\s+$", s[:m.start()]):
+        if (m.group() in ("pet", "pets") and re.search(r"\b(?:a|an|the)(?:\s+(?:family|household))?\s+$", s[:m.start()]) or (m.group() == "petting" and re.match(r"\s+zoo\b", s[m.end():]))):
             continue  # the pet (the noun), not a pet instruction
         return True
     return False
