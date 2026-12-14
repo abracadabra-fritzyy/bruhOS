@@ -22,7 +22,7 @@ def test_mold_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not mold the clay, wave hello.', ['wave()']), ('Without molding the clay, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never mold the clay, wave hello.', ['wave()']), ('Do not ever mold the clay, wave hello.', ['wave()']), ('Cannot mold the clay, wave hello.', ['wave()']), ("Shouldn't mold the clay, wave hello.", ['wave()']), ('Do not quickly mold the clay, wave hello.', ['wave()']), ('Grab the red block near the mold.', ['walk_toward(target=red_block)', 'grab()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not mold the clay, wave hello.', ['wave()']), ('Without molding the clay, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never mold the clay, wave hello.', ['wave()']), ('Do not ever mold the clay, wave hello.', ['wave()']), ('Cannot mold the clay, wave hello.', ['wave()']), ("Shouldn't mold the clay, wave hello.", ['wave()']), ('Do not quickly mold the clay, wave hello.', ['wave()']), ('Grab the red block near the mold.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the molding red block.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
