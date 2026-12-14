@@ -22,7 +22,7 @@ def test_pepper_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not pepper the steak, wave hello.', ['wave()']), ('Without peppering the steak, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never pepper the steak, wave hello.', ['wave()']), ('Do not ever pepper the steak, wave hello.', ['wave()']), ('Cannot pepper the steak, wave hello.', ['wave()']), ("Shouldn't pepper the steak, wave hello.", ['wave()']), ('Do not quickly pepper the steak, wave hello.', ['wave()']), ('Grab the red block near the pepper.', ['walk_toward(target=red_block)', 'grab()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not pepper the steak, wave hello.', ['wave()']), ('Without peppering the steak, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never pepper the steak, wave hello.', ['wave()']), ('Do not ever pepper the steak, wave hello.', ['wave()']), ('Cannot pepper the steak, wave hello.', ['wave()']), ("Shouldn't pepper the steak, wave hello.", ['wave()']), ('Do not quickly pepper the steak, wave hello.', ['wave()']), ('Grab the red block near the pepper.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the bell pepper, wave hello.', ['wave()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
