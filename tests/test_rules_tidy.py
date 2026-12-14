@@ -41,6 +41,8 @@ def test_tidy_instruction_plans_nothing(text):
     ('Do not quickly tidy the room, wave hello.', ['wave()']),
     ('Grab the red block in a tidy room.', ['walk_toward(target=red_block)', 'grab()']),
     ('Wave hello, the room is tidy.', ['wave()']),
+    ('Wave hello, the room was tidied.', ['wave()']),
+    ('Wave hello, the room is more tidy.', ['wave()']),
 ])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
