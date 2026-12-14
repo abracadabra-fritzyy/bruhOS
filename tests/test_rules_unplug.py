@@ -22,7 +22,7 @@ def test_unplug_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not unplug the lamp, wave hello.', ['wave()']), ('Without unplugging the lamp, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never unplug the lamp, wave hello.', ['wave()']), ('Do not ever unplug the lamp, wave hello.', ['wave()']), ('Cannot unplug the lamp, wave hello.', ['wave()']), ("Shouldn't unplug the lamp, wave hello.", ['wave()']), ('Do not quickly unplug the lamp, wave hello.', ['wave()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not unplug the lamp, wave hello.', ['wave()']), ('Without unplugging the lamp, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never unplug the lamp, wave hello.', ['wave()']), ('Do not ever unplug the lamp, wave hello.', ['wave()']), ('Cannot unplug the lamp, wave hello.', ['wave()']), ("Shouldn't unplug the lamp, wave hello.", ['wave()']), ('Do not quickly unplug the lamp, wave hello.', ['wave()']), ('Do not wave or unplug the lamp, grab the red block.', ['wave()']), ('Do not jump or unplug the lamp, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Without waving or unplugging the lamp, grab the red block.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
