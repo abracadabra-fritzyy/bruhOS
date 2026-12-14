@@ -37,6 +37,9 @@ def test_shower_instruction_plans_nothing(text):
     ('Never shower the dog, wave hello.', ['wave()']),
     ('Do not ever shower the dog, wave hello.', ['wave()']),
     ('Cannot shower the dog, wave hello.', ['wave()']),
+    ("Shouldn't shower the dog, wave hello.", ['wave()']),
+    ('Do not quickly shower the dog, wave hello.', ['wave()']),
+    ('Wave hello at the baby shower.', ['wave()']),
     ('Wave hello after a shower.', ['wave()']),
 ])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
