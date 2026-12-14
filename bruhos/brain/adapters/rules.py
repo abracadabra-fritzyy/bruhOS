@@ -47,6 +47,8 @@ def _bake(s: str) -> bool:
             continue  # noun/adjective/compound use, not a bake instruction
         if m.group() == 'bake' and re.match(r"\s+(?:sale)\b", s[m.end():]):
             continue  # compound noun use (bake sale), not a bake instruction
+        if m.group() == 'baked' and re.match(r"\s+(?:beans)\b", s[m.end():]):
+            continue  # compound noun use (baked beans), not a bake instruction
         return True
     return False
 

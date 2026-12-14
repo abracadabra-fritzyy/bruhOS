@@ -41,6 +41,7 @@ def test_bake_instruction_plans_nothing(text):
     ('Do not quickly bake the bread, wave hello.', ['wave()']),
     ('Wave hello at the bake sale.', ['wave()']),
     ('Grab the red block next to a bake sale.', ['walk_toward(target=red_block)', 'grab()']),
+    ('Wave hello near baked beans.', ['wave()']),
 ])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
