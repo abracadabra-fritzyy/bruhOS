@@ -157,3 +157,7 @@ def test_rules_swim_dive_negator_must_govern_marker():
     # A long negation still exempts the marker.
     assert [c.skill for c in planner.plan(
         "Never under any circumstances swim, wave hello.", obs, [])] == ["wave"]
+    # cannot / can't / won't spellings of the negator also exempt.
+    assert [c.skill for c in planner.plan("Cannot swim, wave hello.", obs, [])] == ["wave"]
+    assert [c.skill for c in planner.plan("Can't swim, wave hello.", obs, [])] == ["wave"]
+    assert [c.skill for c in planner.plan("Won't swim, wave hello.", obs, [])] == ["wave"]

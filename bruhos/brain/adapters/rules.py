@@ -43,7 +43,7 @@ def _swim_dive(s: str) -> bool:
         before = s[max(0, m.start() - 48):m.start()]
         if re.search(r"\bno\s{2,}(?:(?:ever|please|do|does|a|an|the|any|just|really|under|circumstances)\s+)*$", before):
             return True
-        if re.search(r"\b(?:not|never|no|without|don t|do not|aren t|isn t|is not|are not)"
+        if re.search(r"\b(?:not|never|no|without|don t|do not|aren t|isn t|is not|are not|cannot|can t|won t)"
                      r"(?:\s+(?:ever|please|do|does|a|an|the|any|just|really|under|circumstances))*\s+$", before):
             continue
         return True
