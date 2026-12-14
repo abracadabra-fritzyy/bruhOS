@@ -36,14 +36,21 @@ def _charge(s: str) -> bool:
     charging that never happened. A marker negated directly before it
     ("do not charge", "without charging", "never charge", allowing only
     "ever"/"please"/an -ly adverb between) is not it; a negator from an
-    earlier clause does not negate it. A noun/adjective use (see the
-    controls in tests/test_rules_charge.py) is not an instruction either.
+    earlier clause does not negate it. A negator scoping over a
+    coordinated verb phrase ("do not wave or charge") negates it too.
+    A noun/adjective/compound use (article, possessive,
+    demonstrative or quantifier before it, one modifier word
+    allowed; see the controls in tests/test_rules_charge.py) is
+    not an instruction either.
     """
     for m in re.finditer(r"\b(?:charge|charges|charging|charged)\b", s):
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t|shouldn t|mustn t|doesn t|isn t|aren t|wasn t|weren t|hasn t|haven t|hadn t)"
                      r"\s+(?:(?:ever|please|\w+ly)\s+)*$", s[:m.start()]):
             continue
-        if (m.group() != 'charging' and re.search(r"\b(?:a|an|the)\s+$", s[:m.start()])):
+        if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t|shouldn t|mustn t|doesn t|isn t|aren t|wasn t|weren t|hasn t|haven t|hadn t)"
+                     r"\s+(?:\w+\s+){0,3}?(?:or|and)\s+(?:(?:ever|please|\w+ly)\s+)*$", s[:m.start()]):
+            continue  # negator scopes over a coordinated verb phrase
+        if re.search(r"\b(?:a|an|the|my|your|his|her|its|our|their|this|that|these|those|some|any|each|every)\s+(?:\w+\s+)?$", s[:m.start()]):
             continue  # noun/adjective/compound use, not a charge instruction
         return True
     return False

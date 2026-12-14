@@ -22,7 +22,7 @@ def test_charge_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not charge the battery, wave hello.', ['wave()']), ('Without charging the battery, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never charge the battery, wave hello.', ['wave()']), ('Do not ever charge the battery, wave hello.', ['wave()']), ('Cannot charge the battery, wave hello.', ['wave()']), ("Shouldn't charge the battery, wave hello.", ['wave()']), ('Do not quickly charge the battery, wave hello.', ['wave()']), ('Wave hello next to the charge.', ['wave()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not charge the battery, wave hello.', ['wave()']), ('Without charging the battery, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never charge the battery, wave hello.', ['wave()']), ('Do not ever charge the battery, wave hello.', ['wave()']), ('Cannot charge the battery, wave hello.', ['wave()']), ("Shouldn't charge the battery, wave hello.", ['wave()']), ('Do not quickly charge the battery, wave hello.', ['wave()']), ('Wave hello next to the charge.', ['wave()']), ('Grab the charging cable and wave hello.', ['wave()']), ('Do not jump or charge the phone, grab the red block.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
