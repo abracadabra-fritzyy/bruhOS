@@ -36,6 +36,7 @@ def test_read_instruction_plans_nothing(text):
     ("Never read the sign, wave hello.", ["wave()"]),
     ("Do not ever read the sign, wave hello.", ["wave()"]),
     ("Cannot read the sign, wave hello.", ["wave()"]),
+    ("Grab the red block by the sign that reads exit.", ["walk_toward(target=red_block)", "grab()"]),
 ])
 def test_plain_and_negated_controls_unchanged(text, expected):
     assert _plan(text) == expected

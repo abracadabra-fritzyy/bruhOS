@@ -42,6 +42,8 @@ def _read(s: str) -> bool:
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t)"
                      r"\s+(?:ever\s+|please\s+)?$", s[:m.start()]):
             continue
+        if re.search(r"\b(?:that|which)\s+$", s[:m.start()]):
+            continue  # relative clause describing a sign, not a read instruction
         return True
     return False
 
