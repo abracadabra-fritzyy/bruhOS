@@ -41,6 +41,7 @@ def test_boil_instruction_plans_nothing(text):
     ('Do not quickly boil the water, wave hello.', ['wave()']),
     ('Wave hello, bring the water to a boil.', ['wave()']),
     ('Grab the red block by the pot at a boil.', ['walk_toward(target=red_block)', 'grab()']),
+    ('Wave hello near boiling pot.', ['wave()']),
 ])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected

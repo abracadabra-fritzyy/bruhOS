@@ -45,6 +45,8 @@ def _boil(s: str) -> bool:
             continue
         if (m.group() in ('boil', 'boils', 'boiled') and re.search(r"\b(?:a|an|the)\s+$", s[:m.start()])):
             continue  # noun/adjective/compound use, not a boil instruction
+        if m.group() == 'boiling' and re.match(r"\s+(?:pot)\b", s[m.end():]):
+            continue  # compound noun use (boiling pot), not a boil instruction
         return True
     return False
 
