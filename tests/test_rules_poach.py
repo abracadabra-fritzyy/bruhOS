@@ -22,7 +22,7 @@ def test_poach_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not poach the egg, wave hello.', ['wave()']), ('Without poaching the egg, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never poach the egg, wave hello.', ['wave()']), ('Do not ever poach the egg, wave hello.', ['wave()']), ('Cannot poach the egg, wave hello.', ['wave()']), ("Shouldn't poach the egg, wave hello.", ['wave()']), ('Do not quickly poach the egg, wave hello.', ['wave()']), ('Do not please poach the egg, wave hello.', ['wave()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not poach the egg, wave hello.', ['wave()']), ('Without poaching the egg, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never poach the egg, wave hello.', ['wave()']), ('Do not ever poach the egg, wave hello.', ['wave()']), ('Cannot poach the egg, wave hello.', ['wave()']), ("Shouldn't poach the egg, wave hello.", ['wave()']), ('Do not quickly poach the egg, wave hello.', ['wave()']), ('Do not please poach the egg, wave hello.', ['wave()']), ('Grab the poaching liquid, wave hello.', ['wave()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
