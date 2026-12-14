@@ -22,7 +22,7 @@ def test_solder_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not solder the wire, wave hello.', ['wave()']), ('Without soldering the wire, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never solder the wire, wave hello.', ['wave()']), ('Do not ever solder the wire, wave hello.', ['wave()']), ('Cannot solder the wire, wave hello.', ['wave()']), ("Shouldn't solder the wire, wave hello.", ['wave()']), ('Do not quickly solder the wire, wave hello.', ['wave()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not solder the wire, wave hello.', ['wave()']), ('Without soldering the wire, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never solder the wire, wave hello.', ['wave()']), ('Do not ever solder the wire, wave hello.', ['wave()']), ('Cannot solder the wire, wave hello.', ['wave()']), ("Shouldn't solder the wire, wave hello.", ['wave()']), ('Do not quickly solder the wire, wave hello.', ['wave()']), ('Grab some solder wire and wave hello.', ['wave()']), ('Do not jump or solder the wire, grab the red block.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
