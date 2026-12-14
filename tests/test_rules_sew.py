@@ -36,6 +36,9 @@ def test_sew_instruction_plans_nothing(text):
     ('Never sew the shirt, wave hello.', ['wave()']),
     ('Do not ever sew the shirt, wave hello.', ['wave()']),
     ('Cannot sew the shirt, wave hello.', ['wave()']),
+    ('Grab the red block next to the sewing machine.', ['walk_toward(target=red_block)', 'grab()']),
+    ('Grab the red block next to the sewing kit.', ['walk_toward(target=red_block)', 'grab()']),
+    ('Grab the red block next to the sewing.', ['walk_toward(target=red_block)', 'grab()']),
 ])
 def test_plain_and_negated_controls_unchanged(text, expected):
     assert _plan(text) == expected

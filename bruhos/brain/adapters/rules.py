@@ -43,6 +43,9 @@ def _sew(s: str) -> bool:
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t)"
                      r"\s+(?:ever\s+|please\s+)?$", s[:m.start()]):
             continue
+        if m.group() == "sewing" and (re.search(r"\b(?:a|an|the)\s+$", s[:m.start()])
+                or re.match(r"\s+(?:machine|kit|needle|thread|box|basket)\b", s[m.end():])):
+            continue  # the sewing / sewing machine (the noun), not a sew instruction
         return True
     return False
 
