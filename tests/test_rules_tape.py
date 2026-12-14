@@ -22,7 +22,7 @@ def test_tape_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not tape the poster, wave hello.', ['wave()']), ('Without taping the poster, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never tape the poster, wave hello.', ['wave()']), ('Do not ever tape the poster, wave hello.', ['wave()']), ('Cannot tape the poster, wave hello.', ['wave()']), ("Shouldn't tape the poster, wave hello.", ['wave()']), ('Do not quickly tape the poster, wave hello.', ['wave()']), ('Grab the tape red block.', ['walk_toward(target=red_block)', 'grab()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not tape the poster, wave hello.', ['wave()']), ('Without taping the poster, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never tape the poster, wave hello.', ['wave()']), ('Do not ever tape the poster, wave hello.', ['wave()']), ('Cannot tape the poster, wave hello.', ['wave()']), ("Shouldn't tape the poster, wave hello.", ['wave()']), ('Do not quickly tape the poster, wave hello.', ['wave()']), ('Grab the tape red block.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the duct tape red block.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
