@@ -22,7 +22,7 @@ def test_thicken_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not thicken the sauce, wave hello.', ['wave()']), ('Without thickening the sauce, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never thicken the sauce, wave hello.', ['wave()']), ('Do not ever thicken the sauce, wave hello.', ['wave()']), ('Cannot thicken the sauce, wave hello.', ['wave()']), ("Shouldn't thicken the sauce, wave hello.", ['wave()']), ('Do not quickly thicken the sauce, wave hello.', ['wave()']), ('Grab the red block near the thicken bin.', ['walk_toward(target=red_block)', 'grab()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not thicken the sauce, wave hello.', ['wave()']), ('Without thickening the sauce, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never thicken the sauce, wave hello.', ['wave()']), ('Do not ever thicken the sauce, wave hello.', ['wave()']), ('Cannot thicken the sauce, wave hello.', ['wave()']), ("Shouldn't thicken the sauce, wave hello.", ['wave()']), ('Do not quickly thicken the sauce, wave hello.', ['wave()']), ('Grab the red block near the thicken bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the freshly thickened red block.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
