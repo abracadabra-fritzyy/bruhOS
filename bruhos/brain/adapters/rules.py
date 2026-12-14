@@ -42,6 +42,8 @@ def _march(s: str) -> bool:
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t)"
                      r"\s+(?:ever\s+|please\s+)?$", s[:m.start()]):
             continue
+        if m.group() == "march" and re.search(r"\b(?:in|during|this|last|next)\s+$", s[:m.start()]):
+            continue  # the month, not a march instruction
         return True
     return False
 

@@ -36,6 +36,8 @@ def test_march_instruction_plans_nothing(text):
     ("Never march to the box, wave hello.", ["wave()"]),
     ("Do not ever march to the box, wave hello.", ["wave()"]),
     ("Cannot march to the box, wave hello.", ["wave()"]),
+    ("Wave hello in March.", ["wave()"]),
+    ("Grab the red block in March.", ["walk_toward(target=red_block)", "grab()"]),
 ])
 def test_plain_and_negated_controls_unchanged(text, expected):
     assert _plan(text) == expected
