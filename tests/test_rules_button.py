@@ -41,6 +41,7 @@ def test_button_instruction_plans_nothing(text):
     ('Do not quickly button your shirt, wave hello.', ['wave()']),
     ('Grab the red block next to the button.', ['walk_toward(target=red_block)', 'grab()']),
     ('Wave hello next to a button.', ['wave()']),
+    ('Grab the red block next to the red button.', ['walk_toward(target=red_block)', 'grab()']),
 ])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
