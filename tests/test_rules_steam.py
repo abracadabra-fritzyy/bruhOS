@@ -22,7 +22,7 @@ def test_steam_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not steam the vegetables, wave hello.', ['wave()']), ('Without steaming the vegetables, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never steam the vegetables, wave hello.', ['wave()']), ('Do not ever steam the vegetables, wave hello.', ['wave()']), ('Cannot steam the vegetables, wave hello.', ['wave()']), ("Shouldn't steam the vegetables, wave hello.", ['wave()']), ('Do not quickly steam the vegetables, wave hello.', ['wave()']), ('Grab the steam red block.', ['walk_toward(target=red_block)', 'grab()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not steam the vegetables, wave hello.', ['wave()']), ('Without steaming the vegetables, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never steam the vegetables, wave hello.', ['wave()']), ('Do not ever steam the vegetables, wave hello.', ['wave()']), ('Cannot steam the vegetables, wave hello.', ['wave()']), ("Shouldn't steam the vegetables, wave hello.", ['wave()']), ('Do not quickly steam the vegetables, wave hello.', ['wave()']), ('Grab the steam red block.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the hot steam red block.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
