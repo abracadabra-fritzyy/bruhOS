@@ -22,7 +22,7 @@ def test_flip_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not flip the pancake, wave hello.', ['wave()']), ('Without flipping the pancake, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never flip the pancake, wave hello.', ['wave()']), ('Do not ever flip the pancake, wave hello.', ['wave()']), ('Cannot flip the pancake, wave hello.', ['wave()']), ("Shouldn't flip the pancake, wave hello.", ['wave()']), ('Do not quickly flip the pancake, wave hello.', ['wave()']), ('Grab the red block near the flip chart.', ['walk_toward(target=red_block)', 'grab()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not flip the pancake, wave hello.', ['wave()']), ('Without flipping the pancake, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never flip the pancake, wave hello.', ['wave()']), ('Do not ever flip the pancake, wave hello.', ['wave()']), ('Cannot flip the pancake, wave hello.', ['wave()']), ("Shouldn't flip the pancake, wave hello.", ['wave()']), ('Do not quickly flip the pancake, wave hello.', ['wave()']), ('Grab the red block near the flip chart.', ['walk_toward(target=red_block)', 'grab()']), ('Grab my flip phone, wave hello.', ['wave()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
