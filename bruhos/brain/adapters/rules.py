@@ -42,6 +42,8 @@ def _pat(s: str) -> bool:
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t)"
                      r"\s+(?:ever\s+|please\s+)?$", s[:m.start()]):
             continue
+        if m.group() == "pat" and re.search(r"\b(?:to|for|with|at)\s+$", s[:m.start()]):
+            continue  # Pat the person (object of a preposition), not a pat instruction
         return True
     return False
 

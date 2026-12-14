@@ -36,6 +36,7 @@ def test_pat_instruction_plans_nothing(text):
     ("Never pat the box, wave hello.", ["wave()"]),
     ("Do not ever pat the box, wave hello.", ["wave()"]),
     ("Cannot pat the box, wave hello.", ["wave()"]),
+    ("Wave hello to Pat.", ["wave()"]),
 ])
 def test_plain_and_negated_controls_unchanged(text, expected):
     assert _plan(text) == expected
