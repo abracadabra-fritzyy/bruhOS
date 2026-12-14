@@ -53,7 +53,7 @@ def _rebound(s: str) -> bool:
                      r"\s+(?:(?:ever|please|\w+ly)\s+)*$", s[:m.start()]):
             continue
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t|shouldn t|mustn t|doesn t|isn t|aren t|wasn t|weren t|hasn t|haven t|hadn t)"
-                     r"\s+(?:\w+\s+){0,4}?(?:or|nor)\s+(?:(?:ever|please|\w+ly)\s+)*$", s[:m.start()]):
+                     r"\s+(?:\w+\s+){0,8}?(?:or|nor)\s+(?:(?:ever|please|\w+ly)\s+)*$", s[:m.start()]):
             continue  # negator scoping over a coordinated verb phrase
         if m.group(0) == "rebounded" and re.search(r"\b(?:was|were|been|is|are|be|being)\s+(?:\w+ly\s+)*$", s[:m.start()]):
             continue  # passive description ("was rebounded"), never an imperative
