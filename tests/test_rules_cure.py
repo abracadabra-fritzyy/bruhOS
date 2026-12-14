@@ -22,7 +22,7 @@ def test_cure_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not cure the ham, wave hello.', ['wave()']), ('Without curing the ham, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never cure the ham, wave hello.', ['wave()']), ('Do not ever cure the ham, wave hello.', ['wave()']), ('Cannot cure the ham, wave hello.', ['wave()']), ("Shouldn't cure the ham, wave hello.", ['wave()']), ('Do not quickly cure the ham, wave hello.', ['wave()']), ('Grab the red block near the cure.', ['walk_toward(target=red_block)', 'grab()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not cure the ham, wave hello.', ['wave()']), ('Without curing the ham, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never cure the ham, wave hello.', ['wave()']), ('Do not ever cure the ham, wave hello.', ['wave()']), ('Cannot cure the ham, wave hello.', ['wave()']), ("Shouldn't cure the ham, wave hello.", ['wave()']), ('Do not quickly cure the ham, wave hello.', ['wave()']), ('Grab the red block near the cure.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the miracle cure, wave hello.', ['wave()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
