@@ -22,7 +22,7 @@ def test_season_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not season the chicken, wave hello.', ['wave()']), ('Without seasoning the chicken, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never season the chicken, wave hello.', ['wave()']), ('Do not ever season the chicken, wave hello.', ['wave()']), ('Cannot season the chicken, wave hello.', ['wave()']), ("Shouldn't season the chicken, wave hello.", ['wave()']), ('Do not quickly season the chicken, wave hello.', ['wave()']), ('Grab the red block for the season.', ['walk_toward(target=red_block)', 'grab()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not season the chicken, wave hello.', ['wave()']), ('Without seasoning the chicken, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never season the chicken, wave hello.', ['wave()']), ('Do not ever season the chicken, wave hello.', ['wave()']), ('Cannot season the chicken, wave hello.', ['wave()']), ("Shouldn't season the chicken, wave hello.", ['wave()']), ('Do not quickly season the chicken, wave hello.', ['wave()']), ('Grab the red block for the season.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the taco seasoning, wave hello.', ['wave()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
