@@ -39,15 +39,20 @@ def _sip(s: str) -> bool:
     earlier clause does not negate it. A noun/adjective use is not an
     instruction either, even with modifiers between the article and the
     marker ("the red sip bin", "the freshly sipped red block"): the
-    exemption allows up to two modifier words after a/an/the, but not
+    exemption allows up to three modifier words after a/an/the, but not
     clause or object words, so "grab the red block, then sip ..."
     still counts as an instruction (see tests/test_rules_sip.py).
+    A passive past participle directly after was/were/been/is/are/be/
+    being (allowing an -ly adverb between, "was freshly sipped")
+    only describes a state and is never an imperative.
     """
     for m in re.finditer(r"\b(?:sip|sips|sipping|sipped)\b", s):
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t|shouldn t|mustn t|doesn t|isn t|aren t|wasn t|weren t|hasn t|haven t|hadn t)"
                      r"\s+(?:(?:ever|please|\w+ly)\s+)*$", s[:m.start()]):
             continue
-        if re.search(r"\b(?:a|an|the)(?:\s+(?!(?:then|and|or|but|block|cube|brick|box|bin|basket|ball|line|hello|please|now|first|next|grab|wave|kick|follow|stand|release|drop|put|place|bring|move|carry|throw|take|get|hold|walk|go|come|approach|look|face|turn|find|locate|search|detect|see|stop|halt|freeze)\b)\w+){0,2}\s+$", s[:m.start()]):
+        if m.group(0) == "sipped" and re.search(r"\b(?:was|were|been|is|are|be|being)\s+(?:\w+ly\s+)*$", s[:m.start()]):
+            continue  # passive description ("was sipped"), never an imperative
+        if re.search(r"\b(?:a|an|the)(?:\s+(?!(?:then|and|or|but|block|cube|brick|box|bin|basket|ball|line|hello|please|now|first|next|grab|wave|kick|follow|stand|release|drop|put|place|bring|move|carry|throw|take|get|hold|walk|go|come|approach|look|face|turn|find|locate|search|detect|see|stop|halt|freeze)\b)\w+){0,3}\s+$", s[:m.start()]):
             continue  # noun/adjective/compound use, not a sip instruction
         return True
     return False
