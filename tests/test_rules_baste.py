@@ -22,7 +22,7 @@ def test_baste_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not baste the turkey, wave hello.', ['wave()']), ('Without basting the turkey, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never baste the turkey, wave hello.', ['wave()']), ('Do not ever baste the turkey, wave hello.', ['wave()']), ('Cannot baste the turkey, wave hello.', ['wave()']), ("Shouldn't baste the turkey, wave hello.", ['wave()']), ('Do not quickly baste the turkey, wave hello.', ['wave()']), ('Do not please baste the turkey, wave hello.', ['wave()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not baste the turkey, wave hello.', ['wave()']), ('Without basting the turkey, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never baste the turkey, wave hello.', ['wave()']), ('Do not ever baste the turkey, wave hello.', ['wave()']), ('Cannot baste the turkey, wave hello.', ['wave()']), ("Shouldn't baste the turkey, wave hello.", ['wave()']), ('Do not quickly baste the turkey, wave hello.', ['wave()']), ('Do not please baste the turkey, wave hello.', ['wave()']), ('Grab the basting brush, wave hello.', ['wave()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
