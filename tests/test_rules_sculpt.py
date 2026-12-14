@@ -22,7 +22,7 @@ def test_sculpt_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not sculpt the clay, wave hello.', ['wave()']), ('Without sculpting the clay, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never sculpt the clay, wave hello.', ['wave()']), ('Do not ever sculpt the clay, wave hello.', ['wave()']), ('Cannot sculpt the clay, wave hello.', ['wave()']), ("Shouldn't sculpt the clay, wave hello.", ['wave()']), ('Do not quickly sculpt the clay, wave hello.', ['wave()']), ('Grab the red block near the sculpt bin.', ['walk_toward(target=red_block)', 'grab()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not sculpt the clay, wave hello.', ['wave()']), ('Without sculpting the clay, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never sculpt the clay, wave hello.', ['wave()']), ('Do not ever sculpt the clay, wave hello.', ['wave()']), ('Cannot sculpt the clay, wave hello.', ['wave()']), ("Shouldn't sculpt the clay, wave hello.", ['wave()']), ('Do not quickly sculpt the clay, wave hello.', ['wave()']), ('Grab the red block near the sculpt bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red sculpt bin.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
