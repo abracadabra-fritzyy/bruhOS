@@ -22,7 +22,7 @@ def test_weld_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not weld the frame, wave hello.', ['wave()']), ('Without welding the frame, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never weld the frame, wave hello.', ['wave()']), ('Do not ever weld the frame, wave hello.', ['wave()']), ('Cannot weld the frame, wave hello.', ['wave()']), ("Shouldn't weld the frame, wave hello.", ['wave()']), ('Do not quickly weld the frame, wave hello.', ['wave()']), ('Grab the red block next to a weld.', ['walk_toward(target=red_block)', 'grab()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not weld the frame, wave hello.', ['wave()']), ('Without welding the frame, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never weld the frame, wave hello.', ['wave()']), ('Do not ever weld the frame, wave hello.', ['wave()']), ('Cannot weld the frame, wave hello.', ['wave()']), ("Shouldn't weld the frame, wave hello.", ['wave()']), ('Do not quickly weld the frame, wave hello.', ['wave()']), ('Grab the red block next to a weld.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the welding mask and wave hello.', ['wave()']), ('Do not jump or weld the pipe, grab the red block.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
