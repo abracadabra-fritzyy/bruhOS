@@ -22,7 +22,7 @@ def test_quench_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not quench the steel, wave hello.', ['wave()']), ('Without quenching the steel, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never quench the steel, wave hello.', ['wave()']), ('Do not ever quench the steel, wave hello.', ['wave()']), ('Cannot quench the steel, wave hello.', ['wave()']), ("Shouldn't quench the steel, wave hello.", ['wave()']), ('Do not quickly quench the steel, wave hello.', ['wave()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not quench the steel, wave hello.', ['wave()']), ('Without quenching the steel, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never quench the steel, wave hello.', ['wave()']), ('Do not ever quench the steel, wave hello.', ['wave()']), ('Cannot quench the steel, wave hello.', ['wave()']), ("Shouldn't quench the steel, wave hello.", ['wave()']), ('Do not quickly quench the steel, wave hello.', ['wave()']), ('Grab the thirst quenching red block.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
