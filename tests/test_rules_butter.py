@@ -22,7 +22,7 @@ def test_butter_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not butter the toast, wave hello.', ['wave()']), ('Without buttering the toast, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never butter the toast, wave hello.', ['wave()']), ('Do not ever butter the toast, wave hello.', ['wave()']), ('Cannot butter the toast, wave hello.', ['wave()']), ("Shouldn't butter the toast, wave hello.", ['wave()']), ('Do not quickly butter the toast, wave hello.', ['wave()']), ('Grab the red block near the butter.', ['walk_toward(target=red_block)', 'grab()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not butter the toast, wave hello.', ['wave()']), ('Without buttering the toast, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never butter the toast, wave hello.', ['wave()']), ('Do not ever butter the toast, wave hello.', ['wave()']), ('Cannot butter the toast, wave hello.', ['wave()']), ("Shouldn't butter the toast, wave hello.", ['wave()']), ('Do not quickly butter the toast, wave hello.', ['wave()']), ('Grab the red block near the butter.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the peanut butter, wave hello.', ['wave()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
