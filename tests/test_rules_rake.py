@@ -37,6 +37,9 @@ def test_rake_instruction_plans_nothing(text):
     ('Never rake the leaves, wave hello.', ['wave()']),
     ('Do not ever rake the leaves, wave hello.', ['wave()']),
     ('Cannot rake the leaves, wave hello.', ['wave()']),
+    ("Shouldn't rake the dog, wave hello.", ['wave()']),
+    ('Do not quickly rake the dog, wave hello.', ['wave()']),
+    ('Wave hello by the garden rake.', ['wave()']),
     ('Grab the red block next to the rake.', ['walk_toward(target=red_block)', 'grab()']),
 ])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
