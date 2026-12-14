@@ -23,6 +23,8 @@ def _plan(text):
     'He vacuums the floor, wave hello.',
     'Never wave, vacuum the floor and grab the red block.',
     'Vacuum the floor, then stand up.',
+    'Use the vacuum and wave hello.',
+    'Turn on the vacuum and wave hello.',
 ])
 def test_vacuum_instruction_plans_nothing(text):
     assert _plan(text) == []

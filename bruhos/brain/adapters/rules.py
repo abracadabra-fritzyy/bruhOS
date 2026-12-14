@@ -43,7 +43,8 @@ def _vacuum(s: str) -> bool:
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t)"
                      r"\s+(?:ever\s+|please\s+)?$", s[:m.start()]):
             continue
-        if m.group() in ("vacuum",) and re.search(r"\b(?:a|an|the)\s+$", s[:m.start()]):
+        if m.group() in ("vacuum",) and re.search(r"\b(?:a|an|the)\s+$", s[:m.start()]) \
+                and not re.search(r"\b(?:use|using|turn on|switch on)\s+(?:a|an|the)\s+$", s[:m.start()]):
             continue  # the vacuum (the appliance), not a vacuum instruction
         return True
     return False
