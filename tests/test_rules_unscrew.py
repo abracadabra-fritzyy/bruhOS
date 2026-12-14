@@ -22,7 +22,7 @@ def test_unscrew_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not unscrew the bolt, wave hello.', ['wave()']), ('Without unscrewing the bolt, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never unscrew the bolt, wave hello.', ['wave()']), ('Do not ever unscrew the bolt, wave hello.', ['wave()']), ('Cannot unscrew the bolt, wave hello.', ['wave()']), ("Shouldn't unscrew the bolt, wave hello.", ['wave()']), ('Do not quickly unscrew the bolt, wave hello.', ['wave()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not unscrew the bolt, wave hello.', ['wave()']), ('Without unscrewing the bolt, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never unscrew the bolt, wave hello.', ['wave()']), ('Do not ever unscrew the bolt, wave hello.', ['wave()']), ('Cannot unscrew the bolt, wave hello.', ['wave()']), ("Shouldn't unscrew the bolt, wave hello.", ['wave()']), ('Do not quickly unscrew the bolt, wave hello.', ['wave()']), ('Do not wave or unscrew the lid, grab the red block.', ['wave()']), ('Do not jump or unscrew the lid, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Without waving or unscrewing the lid, grab the red block.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
