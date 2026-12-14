@@ -29,6 +29,7 @@ def test_cook_instruction_plans_nothing(text):
     ("Never cook dinner, wave hello.", ["wave()"]),
     ("Do not ever cook dinner, wave hello.", ["wave()"]),
     ("Cannot cook dinner, wave hello.", ["wave()"]),
+    ("Wave at the cook.", ["wave()"]),
 ])
 def test_plain_and_negated_controls_unchanged(text, expected):
     assert _plan(text) == expected
