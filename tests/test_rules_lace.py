@@ -22,7 +22,7 @@ def test_lace_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not lace the shoes, wave hello.', ['wave()']), ('Without lacing the shoes, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never lace the shoes, wave hello.', ['wave()']), ('Do not ever lace the shoes, wave hello.', ['wave()']), ('Cannot lace the shoes, wave hello.', ['wave()']), ("Shouldn't lace the shoes, wave hello.", ['wave()']), ('Do not quickly lace the shoes, wave hello.', ['wave()']), ('Grab the lace red block.', ['walk_toward(target=red_block)', 'grab()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not lace the shoes, wave hello.', ['wave()']), ('Without lacing the shoes, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never lace the shoes, wave hello.', ['wave()']), ('Do not ever lace the shoes, wave hello.', ['wave()']), ('Cannot lace the shoes, wave hello.', ['wave()']), ("Shouldn't lace the shoes, wave hello.", ['wave()']), ('Do not quickly lace the shoes, wave hello.', ['wave()']), ('Grab the lace red block.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the shoe lace red block.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
