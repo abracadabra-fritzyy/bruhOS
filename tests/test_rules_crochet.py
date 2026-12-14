@@ -22,7 +22,7 @@ def test_crochet_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not crochet the scarf, wave hello.', ['wave()']), ('Without crocheting the scarf, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never crochet the scarf, wave hello.', ['wave()']), ('Do not ever crochet the scarf, wave hello.', ['wave()']), ('Cannot crochet the scarf, wave hello.', ['wave()']), ("Shouldn't crochet the scarf, wave hello.", ['wave()']), ('Do not quickly crochet the scarf, wave hello.', ['wave()']), ('Grab the crochet red block.', ['walk_toward(target=red_block)', 'grab()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not crochet the scarf, wave hello.', ['wave()']), ('Without crocheting the scarf, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never crochet the scarf, wave hello.', ['wave()']), ('Do not ever crochet the scarf, wave hello.', ['wave()']), ('Cannot crochet the scarf, wave hello.', ['wave()']), ("Shouldn't crochet the scarf, wave hello.", ['wave()']), ('Do not quickly crochet the scarf, wave hello.', ['wave()']), ('Grab the crochet red block.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the white crochet red block.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
