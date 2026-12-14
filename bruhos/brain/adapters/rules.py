@@ -42,6 +42,8 @@ def _hit(s: str) -> bool:
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t)"
                      r"\s+(?:ever\s+|please\s+)?$", s[:m.start()]):
             continue
+        if re.search(r"\b(?:that|which|who)\s+$", s[:m.start()]):
+            continue  # relative clause describing the target, not a hit instruction
         return True
     return False
 
