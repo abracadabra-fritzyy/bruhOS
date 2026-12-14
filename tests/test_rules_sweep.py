@@ -29,6 +29,7 @@ def test_sweep_instruction_plans_nothing(text):
     ("Never sweep the floor, wave hello.", ["wave()"]),
     ("Do not ever sweep the floor, wave hello.", ["wave()"]),
     ("Cannot sweep the floor, wave hello.", ["wave()"]),
+    ("Wave at the sweeping robot.", ["wave()"]),
 ])
 def test_plain_and_negated_controls_unchanged(text, expected):
     assert _plan(text) == expected

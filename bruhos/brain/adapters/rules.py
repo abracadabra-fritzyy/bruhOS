@@ -36,12 +36,14 @@ def _sweep(s: str) -> bool:
     sweeping that never happened. A marker negated directly before it
     ("do not sweep", "without sweeping", "never sweep", allowing only
     "ever"/"please" between) is not it; a negator from an earlier
-    clause does not negate it.
+    clause does not negate it. A noun mention is not it either.
     """
     for m in re.finditer(r"\b(?:sweep|sweeps|sweeping|swept)\b", s):
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t)"
                      r"\s+(?:ever\s+|please\s+)?$", s[:m.start()]):
             continue
+        if m.group() == "sweeping" and re.search(r"\b(?:the|a|an)\s+$", s[:m.start()]):
+            continue  # "sweeping" as a noun mention, not a sweep instruction
         return True
     return False
 
