@@ -41,6 +41,7 @@ def test_plug_instruction_plans_nothing(text):
     ('Do not quickly plug in the lamp, wave hello.', ['wave()']),
     ('Grab the red block next to a plug.', ['walk_toward(target=red_block)', 'grab()']),
     ('Wave hello next to the plug.', ['wave()']),
+    ('Wave hello near spark plug.', ['wave()']),
 ])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
