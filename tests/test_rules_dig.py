@@ -31,6 +31,9 @@ def test_dig_instructions_plan_nothing(instruction):
     ('Never dig, wave hello.', ['wave']),
     ('Do not ever dig, wave hello.', ['wave']),
     ('Stop digging.', ['stop']),
+    ('Cannot dig, wave hello.', ['wave']),
+    ("Can't dig, wave hello.", ['wave']),
+    ("Won't dig, wave hello.", ['wave']),
 ])
 def test_controls_still_plan(instruction, expected):
     assert _plan(instruction) == expected
