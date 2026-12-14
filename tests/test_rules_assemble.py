@@ -22,7 +22,7 @@ def test_assemble_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not assemble the chair, wave hello.', ['wave()']), ('Without assembling the chair, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never assemble the chair, wave hello.', ['wave()']), ('Do not ever assemble the chair, wave hello.', ['wave()']), ('Cannot assemble the chair, wave hello.', ['wave()']), ("Shouldn't assemble the chair, wave hello.", ['wave()']), ('Do not quickly assemble the chair, wave hello.', ['wave()']), ('Grab the red block near the assemble bin.', ['walk_toward(target=red_block)', 'grab()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not assemble the chair, wave hello.', ['wave()']), ('Without assembling the chair, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never assemble the chair, wave hello.', ['wave()']), ('Do not ever assemble the chair, wave hello.', ['wave()']), ('Cannot assemble the chair, wave hello.', ['wave()']), ("Shouldn't assemble the chair, wave hello.", ['wave()']), ('Do not quickly assemble the chair, wave hello.', ['wave()']), ('Grab the red block near the assemble bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red assemble bin.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
