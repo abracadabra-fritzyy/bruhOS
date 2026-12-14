@@ -22,7 +22,7 @@ def test_bleach_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not bleach the towel, wave hello.', ['wave()']), ('Without bleaching the towel, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never bleach the towel, wave hello.', ['wave()']), ('Do not ever bleach the towel, wave hello.', ['wave()']), ('Cannot bleach the towel, wave hello.', ['wave()']), ("Shouldn't bleach the towel, wave hello.", ['wave()']), ('Do not quickly bleach the towel, wave hello.', ['wave()']), ('Grab the red block near the bleach.', ['walk_toward(target=red_block)', 'grab()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not bleach the towel, wave hello.', ['wave()']), ('Without bleaching the towel, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never bleach the towel, wave hello.', ['wave()']), ('Do not ever bleach the towel, wave hello.', ['wave()']), ('Cannot bleach the towel, wave hello.', ['wave()']), ("Shouldn't bleach the towel, wave hello.", ['wave()']), ('Do not quickly bleach the towel, wave hello.', ['wave()']), ('Grab the red block near the bleach.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the bottle of bleach, wave hello.', ['wave()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
