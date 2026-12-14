@@ -18,6 +18,7 @@ def _plan(instruction):
     'Look at the red block while ducking.',
     'Never wave, duck and grab the red block.',
     'Without ducking, squat and grab the red block.',
+    'She ducks and waves hello.',
 ])
 def test_duck_squat_instructions_plan_nothing(instruction):
     # No whitelist skill can express a duck/squat, so planning the rest
@@ -32,6 +33,9 @@ def test_duck_squat_instructions_plan_nothing(instruction):
     ('Never squat, wave hello.', ['wave']),
     ('Do not ever duck, wave hello.', ['wave']),
     ('Stop ducking.', ['stop']),
+    ('Cannot duck, wave hello.', ['wave']),
+    ("Can't duck, wave hello.", ['wave']),
+    ("Won't duck, wave hello.", ['wave']),
 ])
 def test_controls_still_plan(instruction, expected):
     assert _plan(instruction) == expected
