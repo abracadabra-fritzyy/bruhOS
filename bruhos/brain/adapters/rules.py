@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 from typing import Any
 
 from bruhos.brain.base import Planner
@@ -53,7 +54,10 @@ class RulesPlanner(Planner):
     version = "rules-0.1"
 
     def plan(self, instruction: str, obs: Observation, catalog: list[dict[str, Any]]) -> list[SkillCall]:
-        s = " " + re.sub(r"[^a-z ]+", " ", instruction.lower()) + " "
+        # Fold accents first so "sauté"/"sautéing" match the guard forms.
+        folded = "".join(c for c in unicodedata.normalize("NFKD", instruction.lower())
+                         if not unicodedata.combining(c))
+        s = " " + re.sub(r"[^a-z ]+", " ", folded) + " "
         has = lambda *ws: any(f" {w} " in s or (" " in w and w in s) for w in ws)
 
         if has("stop", "halt", "freeze"):
