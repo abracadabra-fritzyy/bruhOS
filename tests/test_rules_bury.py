@@ -22,7 +22,7 @@ def test_bury_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not bury the capsule, wave hello.', ['wave()']), ('Without burying the capsule, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never bury the capsule, wave hello.', ['wave()']), ('Do not ever bury the capsule, wave hello.', ['wave()']), ('Cannot bury the capsule, wave hello.', ['wave()']), ("Shouldn't bury the capsule, wave hello.", ['wave()']), ('Do not quickly bury the capsule, wave hello.', ['wave()']), ('Grab the red block near the bury bin.', ['walk_toward(target=red_block)', 'grab()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not bury the capsule, wave hello.', ['wave()']), ('Without burying the capsule, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never bury the capsule, wave hello.', ['wave()']), ('Do not ever bury the capsule, wave hello.', ['wave()']), ('Cannot bury the capsule, wave hello.', ['wave()']), ("Shouldn't bury the capsule, wave hello.", ['wave()']), ('Do not quickly bury the capsule, wave hello.', ['wave()']), ('Grab the red block near the bury bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red bury bin.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
