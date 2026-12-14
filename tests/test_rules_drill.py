@@ -41,6 +41,7 @@ def test_drill_instruction_plans_nothing(text):
     ('Do not quickly drill the hole, wave hello.', ['wave()']),
     ('Grab the red block next to a drill.', ['walk_toward(target=red_block)', 'grab()']),
     ('Wave hello after a fire drill.', ['wave()']),
+    ('Wave hello near power drill.', ['wave()']),
 ])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected

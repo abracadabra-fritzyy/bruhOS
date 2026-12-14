@@ -27,24 +27,26 @@ def _c(skill: str, **args: Any) -> SkillCall:
     return SkillCall(skill, args)
 
 
-def _drill(s: str) -> bool:
-    """True for a drill instruction no skill can express.
+def _lock(s: str) -> bool:
+    """True for a lock instruction no skill can express.
 
-    No whitelist skill can drill: wave/walk_toward/grab/kick/follow_line/
-    stand_up/release take no drill argument, and none of them alone
+    No whitelist skill can lock: wave/walk_toward/grab/kick/follow_line/
+    stand_up/release take no lock argument, and none of them alone
     does it, so planning the plain action would report success for
-    drilling that never happened. A marker negated directly before it
-    ("do not drill", "without drilling", "never drill", allowing only
+    locking that never happened. A marker negated directly before it
+    ("do not lock", "without locking", "never lock", allowing only
     "ever"/"please"/an -ly adverb between) is not it; a negator from an
     earlier clause does not negate it. A noun/adjective use (see the
-    controls in tests/test_rules_drill.py) is not an instruction either.
+    controls in tests/test_rules_lock.py) is not an instruction either.
     """
-    for m in re.finditer(r"\b(?:drill|drills|drilling|drilled)\b", s):
+    for m in re.finditer(r"\b(?:lock|locks|locking|locked)\b", s):
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t|shouldn t|mustn t|doesn t|isn t|aren t|wasn t|weren t|hasn t|haven t|hadn t)"
                      r"\s+(?:(?:ever|please|\w+ly)\s+)*$", s[:m.start()]):
             continue
-        if (m.group() in ('drill', 'drills', 'drilled') and re.search(r"\b(?:a|an|the|fire)\s+$", s[:m.start()])):
-            continue  # noun/adjective/compound use, not a drill instruction
+        if (m.group() in ('lock', 'locks', 'locked') and re.search(r"\b(?:a|an|the|door)\s+$", s[:m.start()])):
+            continue  # noun/adjective/compound use, not a lock instruction
+        if m.group() == 'lock' and re.match(r"\s+(?:screen)\b", s[m.end():]):
+            continue  # compound noun use (lock screen), not a lock instruction
         return True
     return False
 
@@ -59,7 +61,7 @@ class RulesPlanner(Planner):
 
         if has("stop", "halt", "freeze"):
             return [_c("stop")]
-        if _drill(s):
+        if _lock(s):
             return []
         if has("stand up", "get up", "get back up"):
             return [_c("stand_up")]
