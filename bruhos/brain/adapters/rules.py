@@ -43,7 +43,7 @@ def _hide(s: str) -> bool:
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t|shouldn t|mustn t|doesn t|isn t|aren t|wasn t|weren t|hasn t|haven t|hadn t)"
                      r"\s+(?:(?:ever|please|\w+ly)\s+)*$", s[:m.start()]):
             continue
-        if (m.group() in ('hide', 'hides', 'hiding') and re.search(r"\b(?:a|an|the)\s+$", s[:m.start()]) or re.match(r"\s+(?:place|spot|places|spots)\b", s[m.end():])):
+        if (re.search(r"\b(?:(?:a|an|the|my|your|his|her|their|our|its|this|that|these|those)(?:\s+\w+)?)\s+$", s[:m.start()]) or re.match(r"\s+(?:place|spot|places|spots)\b", s[m.end():]) or (m.group() == 'hid' and re.search(r"\b(?:i|you|he|she|we|they)\s+$", s[:m.start()]))):
             continue  # noun/adjective/compound use, not a hide instruction
         return True
     return False

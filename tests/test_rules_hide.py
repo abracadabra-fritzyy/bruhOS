@@ -41,6 +41,8 @@ def test_hide_instruction_plans_nothing(text):
     ('Do not quickly hide the block, wave hello.', ['wave()']),
     ('Grab the red block next to the hide.', ['walk_toward(target=red_block)', 'grab()']),
     ('Wave hello at the hiding place.', ['wave()']),
+    ('Grab the hidden block.', ['walk_toward(target=block)', 'grab()']),
+    ('Wave hello, he hid the block.', ['wave()']),
 ])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
