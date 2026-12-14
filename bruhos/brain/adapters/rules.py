@@ -43,7 +43,7 @@ def _chop(s: str) -> bool:
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t|shouldn t|mustn t|doesn t|isn t|aren t|wasn t|weren t|hasn t|haven t|hadn t)"
                      r"\s+(?:(?:ever|please|\w+ly)\s+)*$", s[:m.start()]):
             continue
-        if (m.group() in ('chop', 'chops', 'chopped') and re.search(r"\b(?:a|an|the|pork|karate)\s+$", s[:m.start()])):
+        if (m.group() in ('chop', 'chops', 'chopped') and re.search(r"\b(?:a|an|the|pork|karate|lamb)\s+$", s[:m.start()])):
             continue  # noun/adjective/compound use, not a chop instruction
         return True
     return False
