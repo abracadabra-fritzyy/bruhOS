@@ -22,7 +22,7 @@ def test_hang_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not hang the picture, wave hello.', ['wave()']), ('Without hanging the picture, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never hang the picture, wave hello.', ['wave()']), ('Do not ever hang the picture, wave hello.', ['wave()']), ('Cannot hang the picture, wave hello.', ['wave()']), ("Shouldn't hang the picture, wave hello.", ['wave()']), ('Do not quickly hang the picture, wave hello.', ['wave()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not hang the picture, wave hello.', ['wave()']), ('Without hanging the picture, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never hang the picture, wave hello.', ['wave()']), ('Do not ever hang the picture, wave hello.', ['wave()']), ('Cannot hang the picture, wave hello.', ['wave()']), ("Shouldn't hang the picture, wave hello.", ['wave()']), ('Do not quickly hang the picture, wave hello.', ['wave()']), ('Grab the hanging red block.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
