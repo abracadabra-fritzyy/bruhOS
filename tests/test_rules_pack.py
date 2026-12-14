@@ -41,6 +41,9 @@ def test_pack_instruction_plans_nothing(text):
     ('Do not quickly pack the bag, wave hello.', ['wave()']),
     ('Grab the red block next to the ice pack.', ['walk_toward(target=red_block)', 'grab()']),
     ('Wave hello next to the pack.', ['wave()']),
+    ('Grab the red block next to the packing tape.', ['walk_toward(target=red_block)', 'grab()']),
+    ('Grab the red block next to my pack.', ['walk_toward(target=red_block)', 'grab()']),
+    ('Grab the red block next to the red pack.', ['walk_toward(target=red_block)', 'grab()']),
 ])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
