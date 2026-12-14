@@ -47,6 +47,8 @@ def _roast(s: str) -> bool:
             continue  # noun/adjective/compound use, not a roast instruction
         if m.group() == 'roast' and re.match(r"\s+(?:dinner)\b", s[m.end():]):
             continue  # compound noun use (roast dinner), not a roast instruction
+        if m.group() == 'roasted' and re.match(r"\s+(?:peanuts)\b", s[m.end():]):
+            continue  # compound noun use (roasted peanuts), not a roast instruction
         return True
     return False
 

@@ -41,6 +41,7 @@ def test_roast_instruction_plans_nothing(text):
     ('Do not quickly roast the chicken, wave hello.', ['wave()']),
     ('Grab the red block next to a roast.', ['walk_toward(target=red_block)', 'grab()']),
     ('Wave hello next to the roast dinner.', ['wave()']),
+    ('Wave hello near roasted peanuts.', ['wave()']),
 ])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
