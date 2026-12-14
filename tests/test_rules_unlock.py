@@ -41,6 +41,8 @@ def test_unlock_instruction_plans_nothing(text):
     ('Do not quickly unlock the door, wave hello.', ['wave()']),
     ('Grab the red block next to the unlocked door.', ['walk_toward(target=red_block)', 'grab()']),
     ('Wave hello, the door is unlocked.', ['wave()']),
+    ('Wave hello, the door is already unlocked.', ['wave()']),
+    ('Grab the red block next to that unlocked door.', ['walk_toward(target=red_block)', 'grab()']),
 ])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
