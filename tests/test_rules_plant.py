@@ -22,7 +22,7 @@ def test_plant_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not plant the seeds, wave hello.', ['wave()']), ('Without planting the seeds, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never plant the seeds, wave hello.', ['wave()']), ('Do not ever plant the seeds, wave hello.', ['wave()']), ('Cannot plant the seeds, wave hello.', ['wave()']), ("Shouldn't plant the seeds, wave hello.", ['wave()']), ('Do not quickly plant the seeds, wave hello.', ['wave()']), ('Grab the plant red block.', ['walk_toward(target=red_block)', 'grab()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not plant the seeds, wave hello.', ['wave()']), ('Without planting the seeds, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never plant the seeds, wave hello.', ['wave()']), ('Do not ever plant the seeds, wave hello.', ['wave()']), ('Cannot plant the seeds, wave hello.', ['wave()']), ("Shouldn't plant the seeds, wave hello.", ['wave()']), ('Do not quickly plant the seeds, wave hello.', ['wave()']), ('Grab the plant red block.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the house plant red block.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
