@@ -41,6 +41,7 @@ def test_rinse_instruction_plans_nothing(text):
     ('Do not quickly rinse the cup, wave hello.', ['wave()']),
     ('Give the cup a rinse and wave hello.', ['wave()']),
     ('Grab the red block after the rinse.', ['walk_toward(target=red_block)', 'grab()']),
+    ('Wave hello near the mouth rinse.', ['wave()']),
 ])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
