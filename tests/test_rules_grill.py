@@ -22,7 +22,7 @@ def test_grill_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not grill the corn, wave hello.', ['wave()']), ('Without grilling the corn, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never grill the corn, wave hello.', ['wave()']), ('Do not ever grill the corn, wave hello.', ['wave()']), ('Cannot grill the corn, wave hello.', ['wave()']), ("Shouldn't grill the corn, wave hello.", ['wave()']), ('Do not quickly grill the corn, wave hello.', ['wave()']), ('Grab the grill red block.', ['walk_toward(target=red_block)', 'grab()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not grill the corn, wave hello.', ['wave()']), ('Without grilling the corn, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never grill the corn, wave hello.', ['wave()']), ('Do not ever grill the corn, wave hello.', ['wave()']), ('Cannot grill the corn, wave hello.', ['wave()']), ("Shouldn't grill the corn, wave hello.", ['wave()']), ('Do not quickly grill the corn, wave hello.', ['wave()']), ('Grab the grill red block.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the charcoal grill red block.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
