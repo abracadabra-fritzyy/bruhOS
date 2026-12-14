@@ -22,7 +22,7 @@ def test_sort_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not sort the laundry, wave hello.', ['wave()']), ('Without sorting the laundry, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never sort the laundry, wave hello.', ['wave()']), ('Do not ever sort the laundry, wave hello.', ['wave()']), ('Cannot sort the laundry, wave hello.', ['wave()']), ("Shouldn't sort the laundry, wave hello.", ['wave()']), ('Do not quickly sort the laundry, wave hello.', ['wave()']), ('Wave hello, check the sort.', ['wave()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not sort the laundry, wave hello.', ['wave()']), ('Without sorting the laundry, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never sort the laundry, wave hello.', ['wave()']), ('Do not ever sort the laundry, wave hello.', ['wave()']), ('Cannot sort the laundry, wave hello.', ['wave()']), ("Shouldn't sort the laundry, wave hello.", ['wave()']), ('Do not quickly sort the laundry, wave hello.', ['wave()']), ('Wave hello, check the sort.', ['wave()']), ('What sort of block is it? Grab the red block.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
