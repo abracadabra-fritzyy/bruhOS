@@ -22,7 +22,7 @@ def test_garnish_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not garnish the plate, wave hello.', ['wave()']), ('Without garnishing the plate, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never garnish the plate, wave hello.', ['wave()']), ('Do not ever garnish the plate, wave hello.', ['wave()']), ('Cannot garnish the plate, wave hello.', ['wave()']), ("Shouldn't garnish the plate, wave hello.", ['wave()']), ('Do not quickly garnish the plate, wave hello.', ['wave()']), ('Grab the red block near the garnish.', ['walk_toward(target=red_block)', 'grab()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not garnish the plate, wave hello.', ['wave()']), ('Without garnishing the plate, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never garnish the plate, wave hello.', ['wave()']), ('Do not ever garnish the plate, wave hello.', ['wave()']), ('Cannot garnish the plate, wave hello.', ['wave()']), ("Shouldn't garnish the plate, wave hello.", ['wave()']), ('Do not quickly garnish the plate, wave hello.', ['wave()']), ('Grab the red block near the garnish.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the soup garnish, wave hello.', ['wave()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
