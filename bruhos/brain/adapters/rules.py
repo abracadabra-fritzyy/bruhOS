@@ -36,12 +36,14 @@ def _scratch(s: str) -> bool:
     scratching that never happened. A marker negated directly before it
     ("do not scratch", "without scratching", "never scratch", allowing only
     "ever"/"please" between) is not it; a negator from an earlier
-    clause does not negate it.
+    clause does not negate it. A noun mention is not it either.
     """
     for m in re.finditer(r"\b(?:scratch|scratches|scratching|scratched)\b", s):
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t)"
                      r"\s+(?:ever\s+|please\s+)?$", s[:m.start()]):
             continue
+        if m.group() == "scratch" and re.search(r"\bfrom\s+$", s[:m.start()]):
+            continue  # "from scratch" idiom, not a scratch instruction
         return True
     return False
 

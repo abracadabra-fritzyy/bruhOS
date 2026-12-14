@@ -29,6 +29,7 @@ def test_scratch_instruction_plans_nothing(text):
     ("Never scratch my back, wave hello.", ["wave()"]),
     ("Do not ever scratch my back, wave hello.", ["wave()"]),
     ("Cannot scratch my back, wave hello.", ["wave()"]),
+    ("Start from scratch and wave.", ["wave()"]),
 ])
 def test_plain_and_negated_controls_unchanged(text, expected):
     assert _plan(text) == expected
