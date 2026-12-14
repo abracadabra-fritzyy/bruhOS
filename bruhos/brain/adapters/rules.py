@@ -43,7 +43,8 @@ def _massage(s: str) -> bool:
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t)"
                      r"\s+(?:ever\s+|please\s+)?$", s[:m.start()]):
             continue
-        if m.group() in ("massage",) and re.search(r"\b(?:a|an|the)\s+$", s[:m.start()]):
+        if m.group() in ("massage",) and re.search(r"\b(?:a|an|the)\s+$", s[:m.start()]) \
+                and not re.search(r"\bgive\s+(?:me|him|her|them|us|(?:the|my|your|his|her|their)\s+\w+|\w+)\s+(?:a|an|the)\s+$", s[:m.start()]):
             continue  # a massage (the noun), not a massage instruction
         return True
     return False

@@ -23,6 +23,8 @@ def _plan(text):
     'He massages my shoulders, wave hello.',
     'Never wave, massage my shoulders and grab the red block.',
     'Massage my shoulders, then stand up.',
+    'Give my shoulders a massage and wave hello.',
+    'Give me a massage and wave hello.',
 ])
 def test_massage_instruction_plans_nothing(text):
     assert _plan(text) == []
