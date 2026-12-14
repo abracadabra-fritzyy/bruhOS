@@ -22,7 +22,7 @@ def test_unfold_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not unfold the cloth, wave hello.', ['wave()']), ('Without unfolding the cloth, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never unfold the cloth, wave hello.', ['wave()']), ('Do not ever unfold the cloth, wave hello.', ['wave()']), ('Cannot unfold the cloth, wave hello.', ['wave()']), ("Shouldn't unfold the cloth, wave hello.", ['wave()']), ('Do not quickly unfold the cloth, wave hello.', ['wave()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not unfold the cloth, wave hello.', ['wave()']), ('Without unfolding the cloth, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never unfold the cloth, wave hello.', ['wave()']), ('Do not ever unfold the cloth, wave hello.', ['wave()']), ('Cannot unfold the cloth, wave hello.', ['wave()']), ("Shouldn't unfold the cloth, wave hello.", ['wave()']), ('Do not quickly unfold the cloth, wave hello.', ['wave()']), ('Grab this unfolded red block.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
