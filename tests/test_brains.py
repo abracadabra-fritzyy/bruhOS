@@ -157,3 +157,7 @@ def test_rules_smell_sniff_negator_must_govern_marker():
     # A long negation still exempts the marker.
     assert [c.skill for c in planner.plan(
         "Never under any circumstances smell, wave hello.", obs, [])] == ["wave"]
+    # cannot / can't / won't spellings of the negator also exempt.
+    assert [c.skill for c in planner.plan("Cannot smell, wave hello.", obs, [])] == ["wave"]
+    assert [c.skill for c in planner.plan("Can't smell, wave hello.", obs, [])] == ["wave"]
+    assert [c.skill for c in planner.plan("Won't smell, wave hello.", obs, [])] == ["wave"]
