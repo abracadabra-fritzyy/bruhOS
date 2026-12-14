@@ -22,7 +22,7 @@ def test_hem_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not hem the skirt, wave hello.', ['wave()']), ('Without hemming the skirt, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never hem the skirt, wave hello.', ['wave()']), ('Do not ever hem the skirt, wave hello.', ['wave()']), ('Cannot hem the skirt, wave hello.', ['wave()']), ("Shouldn't hem the skirt, wave hello.", ['wave()']), ('Do not quickly hem the skirt, wave hello.', ['wave()']), ('Grab the red block near the hem.', ['walk_toward(target=red_block)', 'grab()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not hem the skirt, wave hello.', ['wave()']), ('Without hemming the skirt, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never hem the skirt, wave hello.', ['wave()']), ('Do not ever hem the skirt, wave hello.', ['wave()']), ('Cannot hem the skirt, wave hello.', ['wave()']), ("Shouldn't hem the skirt, wave hello.", ['wave()']), ('Do not quickly hem the skirt, wave hello.', ['wave()']), ('Grab the red block near the hem.', ['walk_toward(target=red_block)', 'grab()']), ('Hem and haw, then wave hello.', ['wave()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
