@@ -41,10 +41,10 @@ def _iron(s: str) -> bool:
     is not an instruction either.
     """
     for m in re.finditer(r"\b(?:iron|irons|ironing|ironed)\b", s):
-        if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t)"
-                     r"\s+(?:ever\s+|please\s+)?$", s[:m.start()]):
+        if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t|shouldn t|mustn t|doesn t|isn t|aren t|wasn t|weren t|hasn t|haven t|hadn t)"
+                     r"\s+(?:(?:ever|please|\w+ly)\s+)*$", s[:m.start()]):
             continue
-        if m.group() in ("iron", "irons") and re.search(r"\b(?:a|an|the)\s+$", s[:m.start()]):
+        if (m.group() in ("iron", "irons") and re.search(r"\b(?:a|an|the)(?:\s+(?:cast|wrought|steam|flat))?\s+$", s[:m.start()]) or re.match(r"\s+(?:pan|board)\b", s[m.end():])):
             continue  # the iron (the noun), not a iron instruction
         return True
     return False

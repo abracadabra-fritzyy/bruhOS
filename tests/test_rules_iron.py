@@ -37,6 +37,9 @@ def test_iron_instruction_plans_nothing(text):
     ('Never iron the shirt, wave hello.', ['wave()']),
     ('Do not ever iron the shirt, wave hello.', ['wave()']),
     ('Cannot iron the shirt, wave hello.', ['wave()']),
+    ("Shouldn't iron the dog, wave hello.", ['wave()']),
+    ('Do not quickly iron the dog, wave hello.', ['wave()']),
+    ('Wave at the cast iron pan.', ['wave()']),
     ('Grab the red block next to the iron.', ['walk_toward(target=red_block)', 'grab()']),
 ])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
