@@ -22,7 +22,7 @@ def test_unpack_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not unpack the suitcase, wave hello.', ['wave()']), ('Without unpacking the suitcase, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never unpack the suitcase, wave hello.', ['wave()']), ('Do not ever unpack the suitcase, wave hello.', ['wave()']), ('Cannot unpack the suitcase, wave hello.', ['wave()']), ("Shouldn't unpack the suitcase, wave hello.", ['wave()']), ('Do not quickly unpack the suitcase, wave hello.', ['wave()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not unpack the suitcase, wave hello.', ['wave()']), ('Without unpacking the suitcase, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never unpack the suitcase, wave hello.', ['wave()']), ('Do not ever unpack the suitcase, wave hello.', ['wave()']), ('Cannot unpack the suitcase, wave hello.', ['wave()']), ("Shouldn't unpack the suitcase, wave hello.", ['wave()']), ('Do not quickly unpack the suitcase, wave hello.', ['wave()']), ('Grab the unpacked red block.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
