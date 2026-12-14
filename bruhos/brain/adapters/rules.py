@@ -42,6 +42,8 @@ def _push(s: str) -> bool:
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t)"
                      r"\s+(?:ever\s+|please\s+)?$", s[:m.start()]):
             continue
+        if m.group() == "push" and re.match(r"\s+pins?\b", s[m.end():]):
+            continue  # the noun compound "push pin", not a push instruction
         return True
     return False
 

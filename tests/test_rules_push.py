@@ -36,6 +36,7 @@ def test_push_instruction_plans_nothing(text):
     ("Never push the box, wave hello.", ["wave()"]),
     ("Do not ever push the box, wave hello.", ["wave()"]),
     ("Cannot push the box, wave hello.", ["wave()"]),
+    ("Grab the red block next to the push pin.", ["walk_toward(target=red_block)", "grab()"]),
 ])
 def test_plain_and_negated_controls_unchanged(text, expected):
     assert _plan(text) == expected
