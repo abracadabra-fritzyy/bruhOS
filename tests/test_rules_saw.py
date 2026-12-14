@@ -22,7 +22,7 @@ def test_saw_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not saw the board, wave hello.', ['wave()']), ('Without sawing the board, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never saw the board, wave hello.', ['wave()']), ('Do not ever saw the board, wave hello.', ['wave()']), ('Cannot saw the board, wave hello.', ['wave()']), ("Shouldn't saw the board, wave hello.", ['wave()']), ('Do not quickly saw the board, wave hello.', ['wave()']), ('Grab the red block near the saw.', ['walk_toward(target=red_block)', 'grab()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not saw the board, wave hello.', ['wave()']), ('Without sawing the board, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never saw the board, wave hello.', ['wave()']), ('Do not ever saw the board, wave hello.', ['wave()']), ('Cannot saw the board, wave hello.', ['wave()']), ("Shouldn't saw the board, wave hello.", ['wave()']), ('Do not quickly saw the board, wave hello.', ['wave()']), ('Grab the red block near the saw.', ['walk_toward(target=red_block)', 'grab()']), ('I saw the red block, grab it and wave hello.', ['wave()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
