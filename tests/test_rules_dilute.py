@@ -22,7 +22,7 @@ def test_dilute_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not dilute the solution, wave hello.', ['wave()']), ('Without diluting the solution, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never dilute the solution, wave hello.', ['wave()']), ('Do not ever dilute the solution, wave hello.', ['wave()']), ('Cannot dilute the solution, wave hello.', ['wave()']), ("Shouldn't dilute the solution, wave hello.", ['wave()']), ('Do not quickly dilute the solution, wave hello.', ['wave()']), ('Grab the red block near the dilute bin.', ['walk_toward(target=red_block)', 'grab()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not dilute the solution, wave hello.', ['wave()']), ('Without diluting the solution, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never dilute the solution, wave hello.', ['wave()']), ('Do not ever dilute the solution, wave hello.', ['wave()']), ('Cannot dilute the solution, wave hello.', ['wave()']), ("Shouldn't dilute the solution, wave hello.", ['wave()']), ('Do not quickly dilute the solution, wave hello.', ['wave()']), ('Grab the red block near the dilute bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red dilute bin.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
