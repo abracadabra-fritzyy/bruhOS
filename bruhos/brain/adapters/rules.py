@@ -41,10 +41,10 @@ def _dust(s: str) -> bool:
     is not an instruction either.
     """
     for m in re.finditer(r"\b(?:dust|dusts|dusting|dusted)\b", s):
-        if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t)"
-                     r"\s+(?:ever\s+|please\s+)?$", s[:m.start()]):
+        if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t|shouldn t|mustn t|doesn t|isn t|aren t|wasn t|weren t|hasn t|haven t|hadn t)"
+                     r"\s+(?:(?:ever|please|\w+ly)\s+)*$", s[:m.start()]):
             continue
-        if m.group() in ("dust", "dusts") and re.search(r"\b(?:a|an|the)\s+$", s[:m.start()]):
+        if (m.group() in ("dust", "dusts") and re.search(r"\b(?:a|an|the)(?:\s+(?:saw|coal|gold|fairy))?\s+$", s[:m.start()]) or re.match(r"\s+pile\b", s[m.end():])):
             continue  # the dust (the noun), not a dust instruction
         return True
     return False

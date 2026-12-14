@@ -37,6 +37,9 @@ def test_dust_instruction_plans_nothing(text):
     ('Never dust the shelf, wave hello.', ['wave()']),
     ('Do not ever dust the shelf, wave hello.', ['wave()']),
     ('Cannot dust the shelf, wave hello.', ['wave()']),
+    ("Shouldn't dust the dog, wave hello.", ['wave()']),
+    ('Do not quickly dust the dog, wave hello.', ['wave()']),
+    ('Wave by the saw dust pile.', ['wave()']),
     ('Grab the red block next to the dust.', ['walk_toward(target=red_block)', 'grab()']),
 ])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
