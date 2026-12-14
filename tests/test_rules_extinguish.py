@@ -22,7 +22,7 @@ def test_extinguish_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not extinguish the candle, wave hello.', ['wave()']), ('Without extinguishing the candle, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never extinguish the candle, wave hello.', ['wave()']), ('Do not ever extinguish the candle, wave hello.', ['wave()']), ('Cannot extinguish the candle, wave hello.', ['wave()']), ("Shouldn't extinguish the candle, wave hello.", ['wave()']), ('Do not quickly extinguish the candle, wave hello.', ['wave()']), ('Grab the red block near the extinguish bin.', ['walk_toward(target=red_block)', 'grab()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not extinguish the candle, wave hello.', ['wave()']), ('Without extinguishing the candle, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never extinguish the candle, wave hello.', ['wave()']), ('Do not ever extinguish the candle, wave hello.', ['wave()']), ('Cannot extinguish the candle, wave hello.', ['wave()']), ("Shouldn't extinguish the candle, wave hello.", ['wave()']), ('Do not quickly extinguish the candle, wave hello.', ['wave()']), ('Grab the red block near the extinguish bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the freshly extinguished red block.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
