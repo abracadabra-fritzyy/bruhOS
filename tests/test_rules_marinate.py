@@ -22,7 +22,7 @@ def test_marinate_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not marinate the chicken, wave hello.', ['wave()']), ('Without marinating the chicken, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never marinate the chicken, wave hello.', ['wave()']), ('Do not ever marinate the chicken, wave hello.', ['wave()']), ('Cannot marinate the chicken, wave hello.', ['wave()']), ("Shouldn't marinate the chicken, wave hello.", ['wave()']), ('Do not quickly marinate the chicken, wave hello.', ['wave()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not marinate the chicken, wave hello.', ['wave()']), ('Without marinating the chicken, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never marinate the chicken, wave hello.', ['wave()']), ('Do not ever marinate the chicken, wave hello.', ['wave()']), ('Cannot marinate the chicken, wave hello.', ['wave()']), ("Shouldn't marinate the chicken, wave hello.", ['wave()']), ('Do not quickly marinate the chicken, wave hello.', ['wave()']), ('Grab the marinated red block.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
