@@ -45,6 +45,10 @@ def _frost(s: str) -> bool:
             continue
         if re.search(r"\b(?:a|an|the)\s+$", s[:m.start()]):
             continue  # noun/adjective/compound use, not a frost instruction
+        if m.group() == "frosting" and re.search(
+                r"\b(?:grab|take|get|hold|pick up)\s+(?:(?:a|an|the|some)\s+)?(?:\w+\s+)?$",
+                s[:m.start()]):
+            continue  # bare-noun object of a grab-style verb, not an instruction
         return True
     return False
 
