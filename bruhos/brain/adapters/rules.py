@@ -42,6 +42,8 @@ def _sit(s: str) -> bool:
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t)"
                      r"\s+(?:ever\s+|please\s+)?$", s[:m.start()]):
             continue
+        if m.group() == "sitting" and re.search(r"\b(?:block|cube|brick|box|bin|basket|ball)\s+$", s[:m.start()]) and re.match(r"\s+(?:in|on|at|inside|next)\b", s[m.end():]):
+            continue  # locative participle describing the target, not a sit instruction
         return True
     return False
 

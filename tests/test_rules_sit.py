@@ -36,6 +36,7 @@ def test_sit_instruction_plans_nothing(text):
     ("Never sit down, wave hello.", ["wave()"]),
     ("Do not ever sit down, wave hello.", ["wave()"]),
     ("Cannot sit down, wave hello.", ["wave()"]),
+    ("Grab the red block sitting in the box.", ["walk_toward(target=red_block)", "grab()"]),
 ])
 def test_plain_and_negated_controls_unchanged(text, expected):
     assert _plan(text) == expected
