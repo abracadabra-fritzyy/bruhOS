@@ -22,7 +22,7 @@ def test_fillet_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not fillet the salmon, wave hello.', ['wave()']), ('Without filleting the salmon, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never fillet the salmon, wave hello.', ['wave()']), ('Do not ever fillet the salmon, wave hello.', ['wave()']), ('Cannot fillet the salmon, wave hello.', ['wave()']), ("Shouldn't fillet the salmon, wave hello.", ['wave()']), ('Do not quickly fillet the salmon, wave hello.', ['wave()']), ('Grab the red block near the fillet bin.', ['walk_toward(target=red_block)', 'grab()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not fillet the salmon, wave hello.', ['wave()']), ('Without filleting the salmon, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never fillet the salmon, wave hello.', ['wave()']), ('Do not ever fillet the salmon, wave hello.', ['wave()']), ('Cannot fillet the salmon, wave hello.', ['wave()']), ("Shouldn't fillet the salmon, wave hello.", ['wave()']), ('Do not quickly fillet the salmon, wave hello.', ['wave()']), ('Grab the red block near the fillet bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red fillet bin.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
