@@ -42,6 +42,8 @@ def _write(s: str) -> bool:
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t)"
                      r"\s+(?:ever\s+|please\s+)?$", s[:m.start()]):
             continue
+        if m.group() == "written" and re.search(r"\b(?:the|a|an)\s+$", s[:m.start()]):
+            continue  # participle adjective ("the written label"), not a write instruction
         return True
     return False
 

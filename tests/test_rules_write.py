@@ -36,6 +36,7 @@ def test_write_instruction_plans_nothing(text):
     ("Never write your name, wave hello.", ["wave()"]),
     ("Do not ever write your name, wave hello.", ["wave()"]),
     ("Cannot write your name, wave hello.", ["wave()"]),
+    ("Grab the red block with the written label.", ["walk_toward(target=red_block)", "grab()"]),
 ])
 def test_plain_and_negated_controls_unchanged(text, expected):
     assert _plan(text) == expected
