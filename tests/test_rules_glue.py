@@ -41,6 +41,7 @@ def test_glue_instruction_plans_nothing(text):
     ('Do not quickly glue the paper, wave hello.', ['wave()']),
     ('Grab the red block next to the glue.', ['walk_toward(target=red_block)', 'grab()']),
     ('Wave hello next to a glue stick.', ['wave()']),
+    ('Wave hello near hot glue.', ['wave()']),
 ])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
