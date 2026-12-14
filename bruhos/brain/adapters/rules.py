@@ -31,7 +31,7 @@ _TASTE_LICK = re.compile(r"\b(taste|tastes|tasting|tasted|lick\w*)\b")
 # The negator must bind to the marker (allowing only "ever"/"please" between):
 # a wider window would let a negator from an earlier clause ("Never wave,
 # ...") negate a later marker it does not govern.
-_NEGATED_BEFORE = re.compile(r"\b(not|never|without|no|don t|do not)\s+(ever\s+|please\s+)?$")
+_NEGATED_BEFORE = re.compile(r"\b(not|never|without|no|don t|do not|cannot|can t|won t)\s+(ever\s+|please\s+)?$")
 
 
 def _taste_lick(s: str) -> bool:

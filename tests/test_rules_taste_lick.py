@@ -32,6 +32,9 @@ def test_taste_lick_instructions_plan_nothing(instruction):
     ('Never lick the ball, wave hello.', ['wave']),
     ('Do not ever taste the red block, wave hello.', ['wave']),
     ('Stop licking the ball.', ['stop']),
+    ('Cannot taste, wave hello.', ['wave']),
+    ("Can't taste, wave hello.", ['wave']),
+    ("Won't taste, wave hello.", ['wave']),
 ])
 def test_controls_still_plan(instruction, expected):
     assert _plan(instruction) == expected
