@@ -41,6 +41,7 @@ def test_hammer_instruction_plans_nothing(text):
     ('Do not quickly hammer the nail, wave hello.', ['wave()']),
     ('Grab the red block next to a hammer.', ['walk_toward(target=red_block)', 'grab()']),
     ('Wave hello next to the hammer.', ['wave()']),
+    ('Wave hello near claw hammer.', ['wave()']),
 ])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
