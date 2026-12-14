@@ -24,6 +24,7 @@ def _plan(text):
     'He zips your jacket, wave hello.',
     'Never wave, zip your jacket and grab the red block.',
     'Zip your jacket, then stand up.',
+    'Unzip the bag and wave hello.',
 ])
 def test_zip_instruction_plans_nothing(text):
     assert _plan(text) == []
@@ -41,6 +42,7 @@ def test_zip_instruction_plans_nothing(text):
     ('Do not quickly zip your jacket, wave hello.', ['wave()']),
     ('Grab the red block next to the zip.', ['walk_toward(target=red_block)', 'grab()']),
     ('Wave hello and read the zip code.', ['wave()']),
+    ('Grab the red block next to the blue zip.', ['walk_toward(target=red_block)', 'grab()']),
 ])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected

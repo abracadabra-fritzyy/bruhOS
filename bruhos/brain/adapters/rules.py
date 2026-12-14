@@ -39,11 +39,11 @@ def _zip(s: str) -> bool:
     earlier clause does not negate it. A noun/adjective use (see the
     controls in tests/test_rules_zip.py) is not an instruction either.
     """
-    for m in re.finditer(r"\b(?:zip|zips|zipping|zipped)\b", s):
+    for m in re.finditer(r"\b(?:zip|zips|zipping|zipped|unzip|unzips|unzipping|unzipped)\b", s):
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t|shouldn t|mustn t|doesn t|isn t|aren t|wasn t|weren t|hasn t|haven t|hadn t)"
                      r"\s+(?:(?:ever|please|\w+ly)\s+)*$", s[:m.start()]):
             continue
-        if (m.group() in ('zip', 'zips', 'zipped') and re.search(r"\b(?:a|an|the|my|your|his|her|their|our|its)\s+$", s[:m.start()]) or re.match(r"\s+(?:code|codes|line|lines|tie|ties)\b", s[m.end():])):
+        if (re.search(r"\b(?:(?:a|an|the|my|your|his|her|their|our|its|this|that|these|those)(?:\s+\w+)?)\s+$", s[:m.start()]) or re.match(r"\s+(?:code|codes|line|lines|tie|ties)\b", s[m.end():])):
             continue  # noun/adjective/compound use, not a zip instruction
         return True
     return False
