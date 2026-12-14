@@ -41,6 +41,8 @@ def test_measure_instruction_plans_nothing(text):
     ('Do not quickly measure the block, wave hello.', ['wave()']),
     ('Grab the red block next to the tape measure.', ['walk_toward(target=red_block)', 'grab()']),
     ('Wave hello next to the measuring tape.', ['wave()']),
+    ('Grab the red block next to the measured line.', ['walk_toward(target=red_block)', 'grab()']),
+    ('Wave hello, safety measures matter.', ['wave()']),
 ])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected

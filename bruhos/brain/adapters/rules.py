@@ -43,7 +43,7 @@ def _measure(s: str) -> bool:
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t|shouldn t|mustn t|doesn t|isn t|aren t|wasn t|weren t|hasn t|haven t|hadn t)"
                      r"\s+(?:(?:ever|please|\w+ly)\s+)*$", s[:m.start()]):
             continue
-        if (m.group() in ('measure', 'measures', 'measuring') and re.search(r"\b(?:a|an|the|tape)\s+$", s[:m.start()]) or re.match(r"\s+(?:tape|cup|spoon|tapes|cups|spoons)\b", s[m.end():])):
+        if (re.search(r"\b(?:(?:a|an|the|my|your|his|her|their|our|its|this|that|these|those)(?:\s+\w+)?|tape|safety)\s+$", s[:m.start()]) or re.match(r"\s+(?:tape|cup|spoon|tapes|cups|spoons)\b", s[m.end():])):
             continue  # noun/adjective/compound use, not a measure instruction
         return True
     return False
