@@ -22,7 +22,7 @@ def test_soak_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not soak the shirt, wave hello.', ['wave()']), ('Without soaking the shirt, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never soak the shirt, wave hello.', ['wave()']), ('Do not ever soak the shirt, wave hello.', ['wave()']), ('Cannot soak the shirt, wave hello.', ['wave()']), ("Shouldn't soak the shirt, wave hello.", ['wave()']), ('Do not quickly soak the shirt, wave hello.', ['wave()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not soak the shirt, wave hello.', ['wave()']), ('Without soaking the shirt, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never soak the shirt, wave hello.', ['wave()']), ('Do not ever soak the shirt, wave hello.', ['wave()']), ('Cannot soak the shirt, wave hello.', ['wave()']), ("Shouldn't soak the shirt, wave hello.", ['wave()']), ('Do not quickly soak the shirt, wave hello.', ['wave()']), ('Grab the soaked red block.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
