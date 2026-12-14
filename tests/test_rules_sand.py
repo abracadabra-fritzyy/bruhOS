@@ -22,7 +22,7 @@ def test_sand_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not sand the board, wave hello.', ['wave()']), ('Without sanding the board, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never sand the board, wave hello.', ['wave()']), ('Do not ever sand the board, wave hello.', ['wave()']), ('Cannot sand the board, wave hello.', ['wave()']), ("Shouldn't sand the board, wave hello.", ['wave()']), ('Do not quickly sand the board, wave hello.', ['wave()']), ('Grab the red block next to the sand.', ['walk_toward(target=red_block)', 'grab()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not sand the board, wave hello.', ['wave()']), ('Without sanding the board, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never sand the board, wave hello.', ['wave()']), ('Do not ever sand the board, wave hello.', ['wave()']), ('Cannot sand the board, wave hello.', ['wave()']), ("Shouldn't sand the board, wave hello.", ['wave()']), ('Do not quickly sand the board, wave hello.', ['wave()']), ('Grab the red block next to the sand.', ['walk_toward(target=red_block)', 'grab()']), ('Grab some sand paper and wave hello.', ['wave()']), ('Do not jump or sand the board, grab the red block.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
