@@ -22,7 +22,7 @@ def test_excavate_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not excavate the trench, wave hello.', ['wave()']), ('Without excavating the trench, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never excavate the trench, wave hello.', ['wave()']), ('Do not ever excavate the trench, wave hello.', ['wave()']), ('Cannot excavate the trench, wave hello.', ['wave()']), ("Shouldn't excavate the trench, wave hello.", ['wave()']), ('Do not quickly excavate the trench, wave hello.', ['wave()']), ('Grab the red block near the excavate bin.', ['walk_toward(target=red_block)', 'grab()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not excavate the trench, wave hello.', ['wave()']), ('Without excavating the trench, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never excavate the trench, wave hello.', ['wave()']), ('Do not ever excavate the trench, wave hello.', ['wave()']), ('Cannot excavate the trench, wave hello.', ['wave()']), ("Shouldn't excavate the trench, wave hello.", ['wave()']), ('Do not quickly excavate the trench, wave hello.', ['wave()']), ('Grab the red block near the excavate bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red excavate bin.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
