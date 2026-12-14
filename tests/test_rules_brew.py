@@ -41,6 +41,7 @@ def test_brew_instruction_plans_nothing(text):
     ('Do not quickly brew the tea, wave hello.', ['wave()']),
     ('Grab the red block next to a brew.', ['walk_toward(target=red_block)', 'grab()']),
     ('Wave hello next to the brew.', ['wave()']),
+    ('Wave hello near cold brew.', ['wave()']),
 ])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
