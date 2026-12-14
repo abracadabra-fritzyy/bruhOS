@@ -22,7 +22,7 @@ def test_dye_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not dye the shirt, wave hello.', ['wave()']), ('Without dyeing the shirt, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never dye the shirt, wave hello.', ['wave()']), ('Do not ever dye the shirt, wave hello.', ['wave()']), ('Cannot dye the shirt, wave hello.', ['wave()']), ("Shouldn't dye the shirt, wave hello.", ['wave()']), ('Do not quickly dye the shirt, wave hello.', ['wave()']), ('Grab the red block near the dye.', ['walk_toward(target=red_block)', 'grab()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not dye the shirt, wave hello.', ['wave()']), ('Without dyeing the shirt, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never dye the shirt, wave hello.', ['wave()']), ('Do not ever dye the shirt, wave hello.', ['wave()']), ('Cannot dye the shirt, wave hello.', ['wave()']), ("Shouldn't dye the shirt, wave hello.", ['wave()']), ('Do not quickly dye the shirt, wave hello.', ['wave()']), ('Grab the red block near the dye.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the hair dye, wave hello.', ['wave()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
