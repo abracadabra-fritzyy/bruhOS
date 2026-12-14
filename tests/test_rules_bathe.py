@@ -23,6 +23,8 @@ def _plan(text):
     'He bathes the dog, wave hello.',
     'Never wave, bathe the dog and grab the red block.',
     'Bathe the dog, then stand up.',
+    'Bath the dog and wave hello.',
+    'He baths the dog, wave hello.',
 ])
 def test_bathe_instruction_plans_nothing(text):
     assert _plan(text) == []
@@ -36,6 +38,8 @@ def test_bathe_instruction_plans_nothing(text):
     ('Never bathe the dog, wave hello.', ['wave()']),
     ('Do not ever bathe the dog, wave hello.', ['wave()']),
     ('Cannot bathe the dog, wave hello.', ['wave()']),
+    ('Grab the red block next to the bath.', ['walk_toward(target=red_block)', 'grab()']),
+    ('Wave hello after a bath.', ['wave()']),
 ])
 def test_plain_and_negated_controls_unchanged(text, expected):
     assert _plan(text) == expected

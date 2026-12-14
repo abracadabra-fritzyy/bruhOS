@@ -39,10 +39,12 @@ def _bathe(s: str) -> bool:
     "ever"/"please" between) is not it; a negator from an earlier
     clause does not negate it.
     """
-    for m in re.finditer(r"\b(?:bathe|bathes|bathing|bathed)\b", s):
+    for m in re.finditer(r"\b(?:bathe|bathes|bathing|bathed|bath|baths)\b", s):
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t)"
                      r"\s+(?:ever\s+|please\s+)?$", s[:m.start()]):
             continue
+        if m.group() in ("bath", "baths") and re.search(r"\b(?:a|an|the)\s+$", s[:m.start()]):
+            continue  # the bath (the noun), not a bathe instruction
         return True
     return False
 
