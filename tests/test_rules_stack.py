@@ -41,6 +41,7 @@ def test_stack_instruction_plans_nothing(text):
     ('Do not quickly stack the blocks, wave hello.', ['wave()']),
     ('Grab the red block next to a stack of books.', ['walk_toward(target=red_block)', 'grab()']),
     ('Wave hello next to the stack of books.', ['wave()']),
+    ('Wave hello near book stack.', ['wave()']),
 ])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
