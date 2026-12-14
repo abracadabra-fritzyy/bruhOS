@@ -41,6 +41,7 @@ def test_toast_instruction_plans_nothing(text):
     ('Do not quickly toast the bread, wave hello.', ['wave()']),
     ('Grab the red block next to the toast.', ['walk_toward(target=red_block)', 'grab()']),
     ('Wave hello after a toast.', ['wave()']),
+    ('Wave hello near avocado toast.', ['wave()']),
 ])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
