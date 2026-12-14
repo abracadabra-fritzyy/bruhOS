@@ -22,7 +22,7 @@ def test_braise_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not braise the beef, wave hello.', ['wave()']), ('Without braising the beef, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never braise the beef, wave hello.', ['wave()']), ('Do not ever braise the beef, wave hello.', ['wave()']), ('Cannot braise the beef, wave hello.', ['wave()']), ("Shouldn't braise the beef, wave hello.", ['wave()']), ('Do not quickly braise the beef, wave hello.', ['wave()']), ('Grab the red block near the braise.', ['walk_toward(target=red_block)', 'grab()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not braise the beef, wave hello.', ['wave()']), ('Without braising the beef, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never braise the beef, wave hello.', ['wave()']), ('Do not ever braise the beef, wave hello.', ['wave()']), ('Cannot braise the beef, wave hello.', ['wave()']), ("Shouldn't braise the beef, wave hello.", ['wave()']), ('Do not quickly braise the beef, wave hello.', ['wave()']), ('Grab the red block near the braise.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the braising liquid, wave hello.', ['wave()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
