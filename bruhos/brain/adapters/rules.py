@@ -43,7 +43,8 @@ def _knit(s: str) -> bool:
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t)"
                      r"\s+(?:ever\s+|please\s+)?$", s[:m.start()]):
             continue
-        if m.group() in ("knitting",) and re.search(r"\b(?:a|an|the)\s+$", s[:m.start()]):
+        if m.group() in ("knitting",) and re.search(r"\b(?:a|an|the)\s+$", s[:m.start()]) \
+                and not re.search(r"\bdo\s+(?:a|an|the)\s+$", s[:m.start()]):
             continue  # the knitting (the work in progress), not a knit instruction
         return True
     return False

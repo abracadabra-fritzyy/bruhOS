@@ -23,6 +23,7 @@ def _plan(text):
     'He knits a scarf, wave hello.',
     'Never wave, knit a scarf and grab the red block.',
     'Knit a scarf, then stand up.',
+    'Do the knitting and wave hello.',
 ])
 def test_knit_instruction_plans_nothing(text):
     assert _plan(text) == []
