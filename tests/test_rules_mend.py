@@ -41,6 +41,8 @@ def test_mend_instruction_plans_nothing(text):
     ('Do not quickly mend the shirt, wave hello.', ['wave()']),
     ('Wave hello, he is on the mend.', ['wave()']),
     ('Grab the red block next to a mend.', ['walk_toward(target=red_block)', 'grab()']),
+    ('Grab the red block next to the mended toy.', ['walk_toward(target=red_block)', 'grab()']),
+    ('Grab the red block next to the mending kit.', ['walk_toward(target=red_block)', 'grab()']),
 ])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
