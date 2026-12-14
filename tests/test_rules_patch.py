@@ -22,7 +22,7 @@ def test_patch_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not patch the jacket, wave hello.', ['wave()']), ('Without patching the jacket, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never patch the jacket, wave hello.', ['wave()']), ('Do not ever patch the jacket, wave hello.', ['wave()']), ('Cannot patch the jacket, wave hello.', ['wave()']), ("Shouldn't patch the jacket, wave hello.", ['wave()']), ('Do not quickly patch the jacket, wave hello.', ['wave()']), ('Grab the red block near the patch.', ['walk_toward(target=red_block)', 'grab()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not patch the jacket, wave hello.', ['wave()']), ('Without patching the jacket, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never patch the jacket, wave hello.', ['wave()']), ('Do not ever patch the jacket, wave hello.', ['wave()']), ('Cannot patch the jacket, wave hello.', ['wave()']), ("Shouldn't patch the jacket, wave hello.", ['wave()']), ('Do not quickly patch the jacket, wave hello.', ['wave()']), ('Grab the red block near the patch.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the eye patch, wave hello.', ['wave()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
