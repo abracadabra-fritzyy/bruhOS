@@ -22,7 +22,7 @@ def test_prune_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not prune the roses, wave hello.', ['wave()']), ('Without pruning the roses, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never prune the roses, wave hello.', ['wave()']), ('Do not ever prune the roses, wave hello.', ['wave()']), ('Cannot prune the roses, wave hello.', ['wave()']), ("Shouldn't prune the roses, wave hello.", ['wave()']), ('Do not quickly prune the roses, wave hello.', ['wave()']), ('Grab the red block near the prune.', ['walk_toward(target=red_block)', 'grab()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not prune the roses, wave hello.', ['wave()']), ('Without pruning the roses, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never prune the roses, wave hello.', ['wave()']), ('Do not ever prune the roses, wave hello.', ['wave()']), ('Cannot prune the roses, wave hello.', ['wave()']), ("Shouldn't prune the roses, wave hello.", ['wave()']), ('Do not quickly prune the roses, wave hello.', ['wave()']), ('Grab the red block near the prune.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the dried prune, wave hello.', ['wave()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
