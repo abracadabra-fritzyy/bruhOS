@@ -22,7 +22,7 @@ def test_irrigate_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not irrigate the field, wave hello.', ['wave()']), ('Without irrigating the field, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never irrigate the field, wave hello.', ['wave()']), ('Do not ever irrigate the field, wave hello.', ['wave()']), ('Cannot irrigate the field, wave hello.', ['wave()']), ("Shouldn't irrigate the field, wave hello.", ['wave()']), ('Do not quickly irrigate the field, wave hello.', ['wave()']), ('Grab the red block near the irrigate bin.', ['walk_toward(target=red_block)', 'grab()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not irrigate the field, wave hello.', ['wave()']), ('Without irrigating the field, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never irrigate the field, wave hello.', ['wave()']), ('Do not ever irrigate the field, wave hello.', ['wave()']), ('Cannot irrigate the field, wave hello.', ['wave()']), ("Shouldn't irrigate the field, wave hello.", ['wave()']), ('Do not quickly irrigate the field, wave hello.', ['wave()']), ('Grab the red block near the irrigate bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red irrigate bin.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
