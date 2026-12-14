@@ -41,6 +41,7 @@ def test_peel_instruction_plans_nothing(text):
     ('Do not quickly peel the potato, wave hello.', ['wave()']),
     ('Grab the red block next to an orange peel.', ['walk_toward(target=red_block)', 'grab()']),
     ('Wave hello next to the banana peel.', ['wave()']),
+    ('Wave hello near the lemon peel.', ['wave()']),
 ])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
