@@ -36,12 +36,14 @@ def _pinch(s: str) -> bool:
     pinching that never happened. A marker negated directly before it
     ("do not pinch", "without pinching", "never pinch", allowing only
     "ever"/"please" between) is not it; a negator from an earlier
-    clause does not negate it.
+    clause does not negate it. A noun mention is not it either.
     """
     for m in re.finditer(r"\b(?:pinch|pinches|pinching|pinched)\b", s):
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t)"
                      r"\s+(?:ever\s+|please\s+)?$", s[:m.start()]):
             continue
+        if m.group() == "pinch" and re.search(r"\b(?:the|a|an)\s+$", s[:m.start()]):
+            continue  # "pinch" as a noun mention, not a pinch instruction
         return True
     return False
 

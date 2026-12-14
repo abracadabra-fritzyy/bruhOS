@@ -29,6 +29,7 @@ def test_pinch_instruction_plans_nothing(text):
     ("Never pinch me, wave hello.", ["wave()"]),
     ("Do not ever pinch me, wave hello.", ["wave()"]),
     ("Cannot pinch me, wave hello.", ["wave()"]),
+    ("Wave at the pinch hitter.", ["wave()"]),
 ])
 def test_plain_and_negated_controls_unchanged(text, expected):
     assert _plan(text) == expected
