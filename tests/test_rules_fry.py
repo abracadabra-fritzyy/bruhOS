@@ -41,6 +41,7 @@ def test_fry_instruction_plans_nothing(text):
     ('Do not quickly fry the eggs, wave hello.', ['wave()']),
     ('Grab the red block next to a french fry.', ['walk_toward(target=red_block)', 'grab()']),
     ('Wave hello next to the french fries.', ['wave()']),
+    ('Wave hello near the curly fries.', ['wave()']),
 ])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected

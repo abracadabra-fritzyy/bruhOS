@@ -43,7 +43,7 @@ def _fry(s: str) -> bool:
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t|shouldn t|mustn t|doesn t|isn t|aren t|wasn t|weren t|hasn t|haven t|hadn t)"
                      r"\s+(?:(?:ever|please|\w+ly)\s+)*$", s[:m.start()]):
             continue
-        if (m.group() in ('fry', 'fries', 'fried') and re.search(r"\b(?:a|an|the|french)\s+$", s[:m.start()])):
+        if (m.group() in ('fry', 'fries', 'fried') and re.search(r"\b(?:a|an|the|french|curly)\s+$", s[:m.start()])):
             continue  # noun/adjective/compound use, not a fry instruction
         return True
     return False
