@@ -22,7 +22,7 @@ def test_hoist_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not hoist the crate, wave hello.', ['wave()']), ('Without hoisting the crate, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never hoist the crate, wave hello.', ['wave()']), ('Do not ever hoist the crate, wave hello.', ['wave()']), ('Cannot hoist the crate, wave hello.', ['wave()']), ("Shouldn't hoist the crate, wave hello.", ['wave()']), ('Do not quickly hoist the crate, wave hello.', ['wave()']), ('Grab the red block near the hoist bin.', ['walk_toward(target=red_block)', 'grab()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not hoist the crate, wave hello.', ['wave()']), ('Without hoisting the crate, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never hoist the crate, wave hello.', ['wave()']), ('Do not ever hoist the crate, wave hello.', ['wave()']), ('Cannot hoist the crate, wave hello.', ['wave()']), ("Shouldn't hoist the crate, wave hello.", ['wave()']), ('Do not quickly hoist the crate, wave hello.', ['wave()']), ('Grab the red block near the hoist bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red hoist bin.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
