@@ -39,7 +39,7 @@ def _distill(s: str) -> bool:
     earlier clause does not negate it. A noun/adjective use (see the
     controls in tests/test_rules_distill.py) is not an instruction either.
     """
-    for m in re.finditer(r"\b(?:distill|distills|distilling|distilled|distil|distils)\b", s):
+    for m in re.finditer(r"\b(?:distill|distills|distilling|distilled|distil|distils|distiling|distiled)\b", s):
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t|shouldn t|mustn t|doesn t|isn t|aren t|wasn t|weren t|hasn t|haven t|hadn t)"
                      r"\s+(?:(?:ever|please|\w+ly)\s+)*$", s[:m.start()]):
             continue

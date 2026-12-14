@@ -17,7 +17,7 @@ def _plan(text):
     return [str(c) for c in RulesPlanner().plan(text, SimBody().observe(), [])]
 
 
-@pytest.mark.parametrize("text", ['Distill the water and wave hello.', 'Distilling the water, grab the red block.', 'Grab the red block, then distill the water.', 'He distills the water, wave hello.', 'Never wave, distill the water and grab the red block.', 'Distill the water, then stand up.'])
+@pytest.mark.parametrize("text", ['Distill the water and wave hello.', 'Distilling the water, grab the red block.', 'Grab the red block, then distill the water.', 'He distills the water, wave hello.', 'Never wave, distill the water and grab the red block.', 'Distill the water, then stand up.', 'Distiling the water, wave hello.', 'After you distiled the water, wave hello.'])
 def test_distill_instruction_plans_nothing(text):
     assert _plan(text) == []
 
