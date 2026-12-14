@@ -22,7 +22,7 @@ def test_untie_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not untie the rope, wave hello.', ['wave()']), ('Without untying the rope, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never untie the rope, wave hello.', ['wave()']), ('Do not ever untie the rope, wave hello.', ['wave()']), ('Cannot untie the rope, wave hello.', ['wave()']), ("Shouldn't untie the rope, wave hello.", ['wave()']), ('Do not quickly untie the rope, wave hello.', ['wave()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not untie the rope, wave hello.', ['wave()']), ('Without untying the rope, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never untie the rope, wave hello.', ['wave()']), ('Do not ever untie the rope, wave hello.', ['wave()']), ('Cannot untie the rope, wave hello.', ['wave()']), ("Shouldn't untie the rope, wave hello.", ['wave()']), ('Do not quickly untie the rope, wave hello.', ['wave()']), ('Do not wave or untie the rope, grab the red block.', ['wave()']), ('Do not jump or untie the rope, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Without waving or untying the rope, grab the red block.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
