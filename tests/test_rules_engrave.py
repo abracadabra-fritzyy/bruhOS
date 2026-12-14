@@ -22,7 +22,7 @@ def test_engrave_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not engrave the block, wave hello.', ['wave()']), ('Without engraving the block, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never engrave the block, wave hello.', ['wave()']), ('Do not ever engrave the block, wave hello.', ['wave()']), ('Cannot engrave the block, wave hello.', ['wave()']), ("Shouldn't engrave the block, wave hello.", ['wave()']), ('Do not quickly engrave the block, wave hello.', ['wave()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not engrave the block, wave hello.', ['wave()']), ('Without engraving the block, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never engrave the block, wave hello.', ['wave()']), ('Do not ever engrave the block, wave hello.', ['wave()']), ('Cannot engrave the block, wave hello.', ['wave()']), ("Shouldn't engrave the block, wave hello.", ['wave()']), ('Do not quickly engrave the block, wave hello.', ['wave()']), ('Grab the engraving red block.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
