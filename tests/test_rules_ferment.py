@@ -22,7 +22,7 @@ def test_ferment_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ferment the cabbage, wave hello.', ['wave()']), ('Without fermenting the cabbage, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never ferment the cabbage, wave hello.', ['wave()']), ('Do not ever ferment the cabbage, wave hello.', ['wave()']), ('Cannot ferment the cabbage, wave hello.', ['wave()']), ("Shouldn't ferment the cabbage, wave hello.", ['wave()']), ('Do not quickly ferment the cabbage, wave hello.', ['wave()']), ('Grab the red block near the ferment.', ['walk_toward(target=red_block)', 'grab()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ferment the cabbage, wave hello.', ['wave()']), ('Without fermenting the cabbage, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never ferment the cabbage, wave hello.', ['wave()']), ('Do not ever ferment the cabbage, wave hello.', ['wave()']), ('Cannot ferment the cabbage, wave hello.', ['wave()']), ("Shouldn't ferment the cabbage, wave hello.", ['wave()']), ('Do not quickly ferment the cabbage, wave hello.', ['wave()']), ('Grab the red block near the ferment.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the fermenting jar, wave hello.', ['wave()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
