@@ -22,7 +22,7 @@ def test_aerate_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not aerate the soil, wave hello.', ['wave()']), ('Without aerating the soil, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never aerate the soil, wave hello.', ['wave()']), ('Do not ever aerate the soil, wave hello.', ['wave()']), ('Cannot aerate the soil, wave hello.', ['wave()']), ("Shouldn't aerate the soil, wave hello.", ['wave()']), ('Do not quickly aerate the soil, wave hello.', ['wave()']), ('Grab the red block near the aerate bin.', ['walk_toward(target=red_block)', 'grab()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not aerate the soil, wave hello.', ['wave()']), ('Without aerating the soil, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never aerate the soil, wave hello.', ['wave()']), ('Do not ever aerate the soil, wave hello.', ['wave()']), ('Cannot aerate the soil, wave hello.', ['wave()']), ("Shouldn't aerate the soil, wave hello.", ['wave()']), ('Do not quickly aerate the soil, wave hello.', ['wave()']), ('Grab the red block near the aerate bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the freshly aerated red block.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
