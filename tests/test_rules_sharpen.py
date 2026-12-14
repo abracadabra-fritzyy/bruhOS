@@ -22,7 +22,7 @@ def test_sharpen_instruction_plans_nothing(text):
     assert _plan(text) == []
 
 
-@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not sharpen the knife, wave hello.', ['wave()']), ('Without sharpening the knife, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never sharpen the knife, wave hello.', ['wave()']), ('Do not ever sharpen the knife, wave hello.', ['wave()']), ('Cannot sharpen the knife, wave hello.', ['wave()']), ("Shouldn't sharpen the knife, wave hello.", ['wave()']), ('Do not quickly sharpen the knife, wave hello.', ['wave()']), ('Grab the red block near the sharpen bin.', ['walk_toward(target=red_block)', 'grab()'])])
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not sharpen the knife, wave hello.', ['wave()']), ('Without sharpening the knife, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never sharpen the knife, wave hello.', ['wave()']), ('Do not ever sharpen the knife, wave hello.', ['wave()']), ('Cannot sharpen the knife, wave hello.', ['wave()']), ("Shouldn't sharpen the knife, wave hello.", ['wave()']), ('Do not quickly sharpen the knife, wave hello.', ['wave()']), ('Grab the red block near the sharpen bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the freshly sharpened red block.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_plain_negated_and_noun_controls_unchanged(text, expected):
     assert _plan(text) == expected
 
