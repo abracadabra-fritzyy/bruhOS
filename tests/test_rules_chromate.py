@@ -52,3 +52,8 @@ def test_chromate_review_controls():
 @pytest.mark.parametrize("text,expected", [('The robots chromate seams, wave hello.', []), ('The big robots chromate seams, wave hello.', []), ('The robots quickly chromate seams, wave hello.', []), ('Do not just chromate the seam, wave hello.', ['wave()']), ('Do not now chromate the seam, wave hello.', ['wave()']), ('Grab the red block near the glass chromate bin.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_chromate_plural_subject_and_just_negation_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or chromate the wall.', []), ('Do not merely chromate the wall, wave hello.', []), ('Do not simply chromate the wall, wave hello.', []), ('Do not grab or chromate the wall, wave hello.', ['wave()']), ('Do not grab the big red block or chromate the wall, wave hello.', ['wave()']), ('The robots chromate seams, wave hello.', []), ('The big robots chromate seams, wave hello.', []), ('The robots quickly chromate seams, wave hello.', []), ('Do not just chromate the seam, wave hello.', ['wave()']), ('Do not now chromate the seam, wave hello.', ['wave()']), ('Grab the red block near the glass chromate bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_chromate_clause_boundary_and_merely_controls(text, expected):
+    assert _plan(text) == expected
