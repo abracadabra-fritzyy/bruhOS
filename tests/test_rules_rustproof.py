@@ -32,3 +32,14 @@ def test_plain_negated_and_noun_controls_unchanged(text, expected):
 
 def test_stop_still_wins_over_rustproof():
     assert _plan('Stop rustproofing the gate.') == ['stop()']
+
+def test_rustproof_review_controls():
+    assert _plan('Do not only rustproof the wall, wave hello.') == []
+    assert _plan('Do not ever again rustproof the wall, wave hello.') == ['wave()']
+    assert _plan('Grab the red block near the red shiny new bright rustproof bin.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that is now rustproofed.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that was just rustproofed.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that got rustproofed.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Rust-proof the wall and wave hello.') == []
+    assert _plan('Rust-proofing the wall, grab the red block.') == []
+    assert _plan('Grab the red block that was rust-proofed.') == ['walk_toward(target=red_block)', 'grab()']
