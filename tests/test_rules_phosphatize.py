@@ -47,3 +47,8 @@ def test_phosphatize_review_controls():
     assert _plan('The robot phosphatizes the steel, wave hello.') == []
     assert _plan('The robot must phosphatize the steel, wave hello.') == []
     assert _plan('Grab that freshly phosphatized red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robots phosphatize seams, wave hello.', []), ('The big robots phosphatize seams, wave hello.', []), ('The robots quickly phosphatize seams, wave hello.', []), ('Do not just phosphatize the seam, wave hello.', ['wave()']), ('Do not now phosphatize the seam, wave hello.', ['wave()']), ('Grab the red block near the glass phosphatize bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_phosphatize_plural_subject_and_just_negation_controls(text, expected):
+    assert _plan(text) == expected
