@@ -35,3 +35,8 @@ def test_plain_negated_and_noun_controls_unchanged(text, expected):
 
 def test_stop_still_wins_over_hoe():
     assert _plan('Stop hoeing the garden.') == ['stop()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robot hoes the garden, wave hello.', []), ('The robot must hoe the garden, wave hello.', []), ('My robot hoes the garden, wave hello.', []), ('Grab that freshly hoed red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again hoe the garden, wave hello.', ['wave()']), ('Do not only hoe the garden, wave hello.', []), ('Grab the red block near the big shiny new red hoe bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just hoed.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now hoed.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_hoe_subject_and_demonstrative_controls(text, expected):
+    assert _plan(text) == expected
