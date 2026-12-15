@@ -49,3 +49,8 @@ def test_harden_review_controls():
 @pytest.mark.parametrize("text,expected", [('The robot hardens the clay, wave hello.', []), ('The robot must harden the clay, wave hello.', []), ('My robot hardens the clay, wave hello.', []), ('Grab that freshly hardened red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again harden the clay, wave hello.', ['wave()']), ('Do not only harden the clay, wave hello.', []), ('Grab the red block near the big shiny new red harden bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just hardened.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now hardened.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_harden_subject_and_demonstrative_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or harden the wall.', []), ('Do not merely harden the wall, wave hello.', []), ('Do not simply harden the wall, wave hello.', []), ('Do not grab or harden the wall, wave hello.', ['wave()']), ('Do not grab the big red block or harden the wall, wave hello.', ['wave()']), ('The robots harden seams, wave hello.', []), ('The big robots harden seams, wave hello.', []), ('The robots quickly harden seams, wave hello.', []), ('Do not just harden the seam, wave hello.', ['wave()']), ('Do not now harden the seam, wave hello.', ['wave()']), ('Grab the red block near the glass harden bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_harden_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
