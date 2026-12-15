@@ -47,3 +47,8 @@ def test_niello_review_controls():
     assert _plan('The robot niellos the plate, wave hello.') == []
     assert _plan('The robot must niello the plate, wave hello.') == []
     assert _plan('Grab that freshly nielloed red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or niello the wall.', []), ('Do not merely niello the wall, wave hello.', []), ('Do not simply niello the wall, wave hello.', []), ('Do not solely niello the wall, wave hello.', []), ('Do not grab or niello the wall, wave hello.', ['wave()']), ('Do not grab the big red block or niello the wall, wave hello.', ['wave()']), ('The robots niello seams, wave hello.', []), ('The big robots niello seams, wave hello.', []), ('The robots quickly niello seams, wave hello.', []), ('Do not just niello the seam, wave hello.', ['wave()']), ('Do not now niello the seam, wave hello.', ['wave()']), ('Grab the red block near the glass niello bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children niello hides, wave hello.', []), ('The robots do niello hides, wave hello.', []), ('Do not grab the block, wave or niello the wall, stand up.', [])])
+def test_niello_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
