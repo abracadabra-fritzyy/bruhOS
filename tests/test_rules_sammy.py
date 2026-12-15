@@ -1,0 +1,49 @@
+"""Sammy instruction must not plan the rest and report success.
+
+No whitelist skill can sammy, so planning the rest of the instruction
+would seal a successful episode for sammying that never happened. The
+planner must return no plan instead, while negated ("do not sammy",
+"without sammying", coordinated "do not grab or sammy"), noun/adjective
+uses -- including modified and compound ones ("the red shiny new bright
+big round small old sammy bin", "my red sammy bin", "the freshly sammied red block") --
+and passive descriptions ("the red block that was sammied", "was just
+sammied", "that got sammied", "that is getting sammied") plan exactly as
+before, and stop still wins. "Do not only sammy ..." stays an
+instruction; "do not ever again sammy ..." does not. The noun
+exemption never covers a subject verb phrase ("The robot sammies
+the hide", "The robot must sammy the hide"), while the demonstrative form
+"Grab that freshly sammied red block" plans the grab.
+"""
+
+import pytest
+
+from bruhos.brain.adapters.rules import RulesPlanner
+from bruhos.sim.kinematic import SimBody
+
+
+def _plan(text):
+    return [str(c) for c in RulesPlanner().plan(text, SimBody().observe(), [])]
+
+
+@pytest.mark.parametrize("text", ['Sammy the hide and wave hello.', 'Sammying the hide, grab the red block.', 'Grab the red block, then sammy the hide.', 'He sammies the hide, wave hello.', 'Never wave, sammy the hide and grab the red block.', 'Sammy the hide, then stand up.'])
+def test_sammy_instruction_plans_nothing(text):
+    assert _plan(text) == []
+
+
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not sammy the hide, wave hello.', ['wave()']), ('Without sammying the hide, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never sammy the hide, wave hello.', ['wave()']), ('Do not ever sammy the hide, wave hello.', ['wave()']), ('Cannot sammy the hide, wave hello.', ['wave()']), ("Shouldn't sammy the hide, wave hello.", ['wave()']), ('Do not quickly sammy the hide, wave hello.', ['wave()']), ('Grab the red block near the sammy bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red sammy bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the freshly sammied red block.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red shiny new bright big round small old sammy bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near my red sammy bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was sammied.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was freshly sammied.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that got sammied.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that gets sammied every spring.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is getting sammied.', ['walk_toward(target=red_block)', 'grab()']), ('Do not grab or sammy the hide, stand up.', ['stand_up()']), ('Do not grab the big red block or sammy the hide, stand up.', ['stand_up()'])])
+def test_plain_negated_and_noun_controls_unchanged(text, expected):
+    assert _plan(text) == expected
+
+
+def test_stop_still_wins_over_sammy():
+    assert _plan('Stop sammying the hide.') == ['stop()']
+
+
+def test_sammy_review_controls():
+    assert _plan('Do not only sammy the hide, wave hello.') == []
+    assert _plan('Do not ever again sammy the hide, wave hello.') == ['wave()']
+    assert _plan('Grab the red block that is now sammied.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that was just sammied.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('The robot sammies the hide, wave hello.') == []
+    assert _plan('The robot must sammy the hide, wave hello.') == []
+    assert _plan('Grab that freshly sammied red block.') == ['walk_toward(target=red_block)', 'grab()']
