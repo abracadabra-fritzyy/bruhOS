@@ -47,3 +47,8 @@ def test_retan_review_controls():
     assert _plan('The robot retans the hide, wave hello.') == []
     assert _plan('The robot must retan the hide, wave hello.') == []
     assert _plan('Grab that freshly retanned red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or retan the wall.', []), ('Do not merely retan the wall, wave hello.', []), ('Do not simply retan the wall, wave hello.', []), ('Do not solely retan the wall, wave hello.', []), ('Do not grab or retan the wall, wave hello.', ['wave()']), ('Do not grab the big red block or retan the wall, wave hello.', ['wave()']), ('Grab the red block, neither wave nor retan the wall.', ['walk_toward(target=red_block)', 'grab()']), ('Refrain from retanning the wall, wave hello.', ['wave()']), ('Avoid retanning the wall, wave hello.', ['wave()']), ('Skip retanning the wall, wave hello.', ['wave()']), ('The robots retan seams, wave hello.', []), ('The big robots retan seams, wave hello.', []), ('The robots quickly retan seams, wave hello.', []), ('Do not just retan the seam, wave hello.', ['wave()']), ('Do not now retan the seam, wave hello.', ['wave()']), ('Grab the red block near the glass retan bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children retan hides, wave hello.', []), ('The robots do retan hides, wave hello.', []), ('Do not grab the block, wave or retan the wall, stand up.', [])])
+def test_retan_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
