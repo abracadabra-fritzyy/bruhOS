@@ -1,0 +1,54 @@
+"""Overcast instruction must not plan the rest and report success.
+
+No whitelist skill can overcast, so planning the rest of the instruction
+would seal a successful episode for overcasting that never happened. The
+planner must return no plan instead, while negated ("do not overcast",
+"without overcasting", coordinated "do not grab or overcast"), noun/adjective
+uses -- including modified and compound ones ("the red shiny new bright
+big round small old overcast bin", "my red overcast bin", "the freshly overcast red block") --
+and passive descriptions ("the red block that was overcast", "was just
+overcast", "that got overcast", "that is getting overcast") plan exactly as
+before, and stop still wins. "Do not only overcast ..." stays an
+instruction; "do not ever again overcast ..." does not. The noun
+exemption never covers a subject verb phrase ("The robot overcasts
+the seam", "The robot must overcast the seam"), while the demonstrative form
+"Grab that freshly overcast red block" plans the grab.
+"""
+
+import pytest
+
+from bruhos.brain.adapters.rules import RulesPlanner
+from bruhos.sim.kinematic import SimBody
+
+
+def _plan(text):
+    return [str(c) for c in RulesPlanner().plan(text, SimBody().observe(), [])]
+
+
+@pytest.mark.parametrize("text", ['Overcast the seam and wave hello.', 'Overcasting the seam, grab the red block.', 'Grab the red block, then overcast the seam.', 'He overcasts the seam, wave hello.', 'Never wave, overcast the seam and grab the red block.', 'Overcast the seam, then stand up.'])
+def test_overcast_instruction_plans_nothing(text):
+    assert _plan(text) == []
+
+
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not overcast the seam, wave hello.', ['wave()']), ('Without overcasting the seam, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never overcast the seam, wave hello.', ['wave()']), ('Do not ever overcast the seam, wave hello.', ['wave()']), ('Cannot overcast the seam, wave hello.', ['wave()']), ("Shouldn't overcast the seam, wave hello.", ['wave()']), ('Do not quickly overcast the seam, wave hello.', ['wave()']), ('Grab the red block near the overcast bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red overcast bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the freshly overcast red block.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red shiny new bright big round small old overcast bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near my red overcast bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was overcast.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was freshly overcast.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that got overcast.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that gets overcast every spring.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is getting overcast.', ['walk_toward(target=red_block)', 'grab()']), ('Do not grab or overcast the seam, stand up.', ['stand_up()']), ('Do not grab the big red block or overcast the seam, stand up.', ['stand_up()'])])
+def test_plain_negated_and_noun_controls_unchanged(text, expected):
+    assert _plan(text) == expected
+
+
+def test_stop_still_wins_over_overcast():
+    assert _plan('Stop overcasting the seam.') == ['stop()']
+
+
+def test_overcast_review_controls():
+    assert _plan('Do not only overcast the seam, wave hello.') == []
+    assert _plan('Do not ever again overcast the seam, wave hello.') == ['wave()']
+    assert _plan('Grab the red block that is now overcast.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that was just overcast.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('The robot overcasts the seam, wave hello.') == []
+    assert _plan('The robot must overcast the seam, wave hello.') == []
+    assert _plan('Grab that freshly overcast red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or overcast the wall.', []), ('Do not merely overcast the wall, wave hello.', []), ('Do not simply overcast the wall, wave hello.', []), ('Do not solely overcast the wall, wave hello.', []), ('Grab the red block, neither wave nor overcast the wall.', ['wave()']), ('Refrain from overcasting the wall, wave hello.', ['wave()']), ('Avoid overcasting the wall, wave hello.', ['wave()']), ('Skip overcasting the wall, wave hello.', ['wave()']), ('The robots in the lab overcast seams, wave hello.', []), ('The robots that work overcast seams, wave hello.', []), ('The police overcast trays, wave hello.', []), ('The alumni overcast trays, wave hello.', []), ('Do not grab the big red block near the blue box or overcast the wall, stand up.', ['stand_up()']), ('Grab the red block that was quickly and thoroughly overcast.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block which was very recently overcast.', ['walk_toward(target=red_block)', 'grab()']), ('Overcasting is slow, wave hello.', ['wave()']), ('Overcast bins are red, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('The robots overcast seams, wave hello.', []), ('The big robots overcast seams, wave hello.', []), ('The robots quickly overcast seams, wave hello.', []), ('Do not just overcast the seam, wave hello.', ['wave()']), ('Do not now overcast the seam, wave hello.', ['wave()']), ('Grab the red block near the glass overcast bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children overcast hides, wave hello.', []), ('The robots do overcast hides, wave hello.', []), ('Do not grab the block, wave or overcast the wall, stand up.', []), ('The robots often overcast seams, wave hello.', []), ('The robots together overcast seams, wave hello.', [])])
+def test_overcast_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
