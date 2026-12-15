@@ -47,3 +47,8 @@ def test_confit_review_controls():
     assert _plan('The robot confits the duck, wave hello.') == []
     assert _plan('The robot must confit the duck, wave hello.') == []
     assert _plan('Grab that freshly confited red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or confit the wall.', []), ('Do not merely confit the wall, wave hello.', []), ('Do not simply confit the wall, wave hello.', []), ('Do not solely confit the wall, wave hello.', []), ('Do not grab or confit the wall, wave hello.', ['wave()']), ('Do not grab the big red block or confit the wall, wave hello.', ['wave()']), ('Grab the red block, neither wave nor confit the wall.', ['walk_toward(target=red_block)', 'grab()']), ('Refrain from confiting the wall, wave hello.', ['wave()']), ('Avoid confiting the wall, wave hello.', ['wave()']), ('Skip confiting the wall, wave hello.', ['wave()']), ('The robots confit seams, wave hello.', []), ('The big robots confit seams, wave hello.', []), ('The robots quickly confit seams, wave hello.', []), ('Do not just confit the seam, wave hello.', ['wave()']), ('Do not now confit the seam, wave hello.', ['wave()']), ('Grab the red block near the glass confit bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children confit hides, wave hello.', []), ('The robots do confit hides, wave hello.', []), ('Do not grab the block, wave or confit the wall, stand up.', [])])
+def test_confit_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
