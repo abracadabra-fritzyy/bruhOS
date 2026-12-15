@@ -47,3 +47,8 @@ def test_flesh_review_controls():
     assert _plan('The robot fleshes the hide, wave hello.') == []
     assert _plan('The robot must flesh the hide, wave hello.') == []
     assert _plan('Grab that freshly fleshed red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or flesh the wall.', []), ('Do not merely flesh the wall, wave hello.', []), ('Do not simply flesh the wall, wave hello.', []), ('Do not grab or flesh the wall, wave hello.', ['wave()']), ('Do not grab the big red block or flesh the wall, wave hello.', ['wave()']), ('The robots flesh seams, wave hello.', []), ('The big robots flesh seams, wave hello.', []), ('The robots quickly flesh seams, wave hello.', []), ('Do not just flesh the seam, wave hello.', ['wave()']), ('Do not now flesh the seam, wave hello.', ['wave()']), ('Grab the red block near the glass flesh bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_flesh_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
