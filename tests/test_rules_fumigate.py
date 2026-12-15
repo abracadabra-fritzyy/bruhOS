@@ -49,3 +49,8 @@ def test_fumigate_review_controls():
 @pytest.mark.parametrize("text,expected", [('The robot fumigates the room, wave hello.', []), ('The robot must fumigate the room, wave hello.', []), ('My robot fumigates the room, wave hello.', []), ('Grab that freshly fumigated red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again fumigate the room, wave hello.', ['wave()']), ('Do not only fumigate the room, wave hello.', []), ('Grab the red block near the big shiny new red fumigate bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just fumigated.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now fumigated.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_fumigate_subject_and_demonstrative_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or fumigate the wall.', []), ('Do not merely fumigate the wall, wave hello.', []), ('Do not simply fumigate the wall, wave hello.', []), ('Do not grab or fumigate the wall, wave hello.', ['wave()']), ('Do not grab the big red block or fumigate the wall, wave hello.', ['wave()']), ('The robots fumigate seams, wave hello.', []), ('The big robots fumigate seams, wave hello.', []), ('The robots quickly fumigate seams, wave hello.', []), ('Do not just fumigate the seam, wave hello.', ['wave()']), ('Do not now fumigate the seam, wave hello.', ['wave()']), ('Grab the red block near the glass fumigate bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_fumigate_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
