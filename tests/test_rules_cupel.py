@@ -47,3 +47,8 @@ def test_cupel_review_controls():
     assert _plan('The robot cupels the ore, wave hello.') == []
     assert _plan('The robot must cupel the ore, wave hello.') == []
     assert _plan('Grab that freshly cupelled red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or cupel the wall.', []), ('Do not merely cupel the wall, wave hello.', []), ('Do not simply cupel the wall, wave hello.', []), ('Do not solely cupel the wall, wave hello.', []), ('Do not grab or cupel the wall, wave hello.', ['wave()']), ('Do not grab the big red block or cupel the wall, wave hello.', ['wave()']), ('The robots cupel seams, wave hello.', []), ('The big robots cupel seams, wave hello.', []), ('The robots quickly cupel seams, wave hello.', []), ('Do not just cupel the seam, wave hello.', ['wave()']), ('Do not now cupel the seam, wave hello.', ['wave()']), ('Grab the red block near the glass cupel bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children cupel hides, wave hello.', []), ('The robots do cupel hides, wave hello.', []), ('Do not grab the block, wave or cupel the wall, stand up.', [])])
+def test_cupel_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
