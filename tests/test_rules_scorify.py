@@ -47,3 +47,8 @@ def test_scorify_review_controls():
     assert _plan('The robot scorifies the ore, wave hello.') == []
     assert _plan('The robot must scorify the ore, wave hello.') == []
     assert _plan('Grab that freshly scorified red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or scorify the wall.', []), ('Do not merely scorify the wall, wave hello.', []), ('Do not simply scorify the wall, wave hello.', []), ('Do not solely scorify the wall, wave hello.', []), ('Do not grab or scorify the wall, wave hello.', ['wave()']), ('Do not grab the big red block or scorify the wall, wave hello.', ['wave()']), ('The robots scorify seams, wave hello.', []), ('The big robots scorify seams, wave hello.', []), ('The robots quickly scorify seams, wave hello.', []), ('Do not just scorify the seam, wave hello.', ['wave()']), ('Do not now scorify the seam, wave hello.', ['wave()']), ('Grab the red block near the glass scorify bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children scorify hides, wave hello.', []), ('The robots do scorify hides, wave hello.', []), ('Do not grab the block, wave or scorify the wall, stand up.', [])])
+def test_scorify_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
