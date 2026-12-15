@@ -47,3 +47,8 @@ def test_cohobate_review_controls():
     assert _plan('The robot cohobates the spirit, wave hello.') == []
     assert _plan('The robot must cohobate the spirit, wave hello.') == []
     assert _plan('Grab that freshly cohobated red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or cohobate the wall.', []), ('Do not merely cohobate the wall, wave hello.', []), ('Do not simply cohobate the wall, wave hello.', []), ('Do not solely cohobate the wall, wave hello.', []), ('Do not grab or cohobate the wall, wave hello.', ['wave()']), ('Do not grab the big red block or cohobate the wall, wave hello.', ['wave()']), ('The robots cohobate seams, wave hello.', []), ('The big robots cohobate seams, wave hello.', []), ('The robots quickly cohobate seams, wave hello.', []), ('Do not just cohobate the seam, wave hello.', ['wave()']), ('Do not now cohobate the seam, wave hello.', ['wave()']), ('Grab the red block near the glass cohobate bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children cohobate hides, wave hello.', []), ('The robots do cohobate hides, wave hello.', []), ('Do not grab the block, wave or cohobate the wall, stand up.', [])])
+def test_cohobate_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
