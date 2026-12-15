@@ -47,3 +47,8 @@ def test_limn_review_controls():
     assert _plan('The robot limns the portrait, wave hello.') == []
     assert _plan('The robot must limn the portrait, wave hello.') == []
     assert _plan('Grab that freshly limned red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or limn the wall.', []), ('Do not merely limn the wall, wave hello.', []), ('Do not simply limn the wall, wave hello.', []), ('Do not solely limn the wall, wave hello.', []), ('Do not grab or limn the wall, wave hello.', ['wave()']), ('Do not grab the big red block or limn the wall, wave hello.', ['wave()']), ('The robots limn seams, wave hello.', []), ('The big robots limn seams, wave hello.', []), ('The robots quickly limn seams, wave hello.', []), ('Do not just limn the seam, wave hello.', ['wave()']), ('Do not now limn the seam, wave hello.', ['wave()']), ('Grab the red block near the glass limn bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children limn hides, wave hello.', []), ('The robots do limn hides, wave hello.', []), ('Do not grab the block, wave or limn the wall, stand up.', [])])
+def test_limn_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
