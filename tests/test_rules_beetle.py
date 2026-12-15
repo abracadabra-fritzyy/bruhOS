@@ -47,3 +47,8 @@ def test_beetle_review_controls():
     assert _plan('The robot beetles the cloth, wave hello.') == []
     assert _plan('The robot must beetle the cloth, wave hello.') == []
     assert _plan('Grab that freshly beetled red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or beetle the wall.', []), ('Do not merely beetle the wall, wave hello.', []), ('Do not simply beetle the wall, wave hello.', []), ('Do not grab or beetle the wall, wave hello.', ['wave()']), ('Do not grab the big red block or beetle the wall, wave hello.', ['wave()']), ('The robots beetle seams, wave hello.', []), ('The big robots beetle seams, wave hello.', []), ('The robots quickly beetle seams, wave hello.', []), ('Do not just beetle the seam, wave hello.', ['wave()']), ('Do not now beetle the seam, wave hello.', ['wave()']), ('Grab the red block near the glass beetle bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_beetle_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
