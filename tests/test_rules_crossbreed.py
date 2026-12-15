@@ -35,3 +35,8 @@ def test_plain_negated_and_noun_controls_unchanged(text, expected):
 
 def test_stop_still_wins_over_crossbreed():
     assert _plan('Stop crossbreeding the roses.') == ['stop()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robot crossbreeds the plants, wave hello.', []), ('The robot must crossbreed the plants, wave hello.', []), ('My robot crossbreeds the plants, wave hello.', []), ('Grab that freshly crossbred red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again crossbreed the plants, wave hello.', ['wave()']), ('Do not only crossbreed the plants, wave hello.', []), ('Grab the red block near the big shiny new red crossbreed bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just crossbred.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now crossbred.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_crossbreed_subject_and_demonstrative_controls(text, expected):
+    assert _plan(text) == expected
