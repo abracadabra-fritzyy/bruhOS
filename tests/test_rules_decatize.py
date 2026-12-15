@@ -47,3 +47,8 @@ def test_decatize_review_controls():
     assert _plan('The robot decatizes the cloth, wave hello.') == []
     assert _plan('The robot must decatize the cloth, wave hello.') == []
     assert _plan('Grab that freshly decatized red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or decatize the wall.', []), ('Do not merely decatize the wall, wave hello.', []), ('Do not simply decatize the wall, wave hello.', []), ('Do not grab or decatize the wall, wave hello.', ['wave()']), ('Do not grab the big red block or decatize the wall, wave hello.', ['wave()']), ('The robots decatize seams, wave hello.', []), ('The big robots decatize seams, wave hello.', []), ('The robots quickly decatize seams, wave hello.', []), ('Do not just decatize the seam, wave hello.', ['wave()']), ('Do not now decatize the seam, wave hello.', ['wave()']), ('Grab the red block near the glass decatize bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_decatize_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
