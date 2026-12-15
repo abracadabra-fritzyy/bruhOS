@@ -44,3 +44,8 @@ def test_deoxidize_review_controls():
     assert _plan('Grab the red block that was just deoxidized.') == ['walk_toward(target=red_block)', 'grab()']
     assert _plan('Grab the red block that got deoxidized.') == ['walk_toward(target=red_block)', 'grab()']
     assert _plan('Never again deoxidize the metal, wave hello.') == ['wave()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robot deoxidizes the panel, wave hello.', []), ('The robot must deoxidize the panel, wave hello.', []), ('My robot deoxidizes the panel, wave hello.', []), ('Grab that freshly deoxidised red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again deoxidize the panel, wave hello.', ['wave()']), ('Do not only deoxidize the panel, wave hello.', []), ('Grab the red block near the big shiny new red deoxidize bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just deoxidised.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now deoxidised.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_deoxidize_subject_and_demonstrative_controls(text, expected):
+    assert _plan(text) == expected
