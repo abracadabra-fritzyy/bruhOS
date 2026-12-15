@@ -52,3 +52,8 @@ def test_sinter_review_controls():
 @pytest.mark.parametrize("text,expected", [('The robots sinter seams, wave hello.', []), ('The big robots sinter seams, wave hello.', []), ('The robots quickly sinter seams, wave hello.', []), ('Do not just sinter the seam, wave hello.', ['wave()']), ('Do not now sinter the seam, wave hello.', ['wave()']), ('Grab the red block near the glass sinter bin.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_sinter_plural_subject_and_just_negation_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or sinter the wall.', []), ('Do not merely sinter the wall, wave hello.', []), ('Do not simply sinter the wall, wave hello.', []), ('Do not grab or sinter the wall, wave hello.', ['wave()']), ('Do not grab the big red block or sinter the wall, wave hello.', ['wave()'])])
+def test_sinter_clause_boundary_and_merely_controls(text, expected):
+    assert _plan(text) == expected
