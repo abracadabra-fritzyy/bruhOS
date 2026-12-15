@@ -32,3 +32,8 @@ def test_plain_negated_and_noun_controls_unchanged(text, expected):
 
 def test_stop_still_wins_over_waterproof():
     assert _plan('Stop waterproofing the jacket.') == ['stop()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robot waterproofs the jacket, wave hello.', []), ('The robot must waterproof the jacket, wave hello.', []), ('My robot waterproofs the jacket, wave hello.', []), ('Grab that freshly waterproofed red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again waterproof the jacket, wave hello.', ['wave()']), ('Do not only waterproof the jacket, wave hello.', []), ('Grab the red block near the big shiny new red waterproof bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just waterproofed.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now waterproofed.', ['walk_toward(target=red_block)', 'grab()']), ('Water-proof the jacket, wave hello.', [])])
+def test_waterproof_subject_and_demonstrative_controls(text, expected):
+    assert _plan(text) == expected
