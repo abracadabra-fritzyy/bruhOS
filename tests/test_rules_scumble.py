@@ -52,3 +52,8 @@ def test_scumble_review_controls():
 @pytest.mark.parametrize("text,expected", [('Grab the painting that scumbles, wave hello.', ['grab()']), ('Grab the painting which scumbles, wave hello.', ['grab()']), ('The robot scumbles the painting, wave hello.', [])])
 def test_scumble_relative_clause_description(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or scumble the wall.', []), ('Do not merely scumble the wall, wave hello.', []), ('Do not simply scumble the wall, wave hello.', []), ('Do not grab or scumble the wall, wave hello.', ['wave()']), ('Do not grab the big red block or scumble the wall, wave hello.', ['wave()']), ('The robots scumble seams, wave hello.', []), ('The big robots scumble seams, wave hello.', []), ('The robots quickly scumble seams, wave hello.', []), ('Do not just scumble the seam, wave hello.', ['wave()']), ('Do not now scumble the seam, wave hello.', ['wave()']), ('Grab the red block near the glass scumble bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_scumble_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
