@@ -47,3 +47,8 @@ def test_rebate_review_controls():
     assert _plan('The robot rebates the board, wave hello.') == []
     assert _plan('The robot must rebate the board, wave hello.') == []
     assert _plan('Grab that freshly rebated red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or rebate the wall.', []), ('Do not merely rebate the wall, wave hello.', []), ('Do not simply rebate the wall, wave hello.', []), ('Do not grab or rebate the wall, wave hello.', ['wave()']), ('Do not grab the big red block or rebate the wall, wave hello.', ['wave()']), ('The robots rebate seams, wave hello.', []), ('The big robots rebate seams, wave hello.', []), ('The robots quickly rebate seams, wave hello.', []), ('Do not just rebate the seam, wave hello.', ['wave()']), ('Do not now rebate the seam, wave hello.', ['wave()']), ('Grab the red block near the glass rebate bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_rebate_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
