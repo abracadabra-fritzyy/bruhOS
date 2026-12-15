@@ -61,8 +61,8 @@ def _smock(s: str) -> bool:
             continue  # negator scoping over a coordinated verb phrase
         if m.group(0) == "smocked" and re.search(r"\b(?:was|were|been|is|are|be|being|get|gets|got|getting)\s+(?:(?:\w+ly|now|already|just|still|recently|newly)\s+)*$", s[:m.start()]):
             continue  # passive description ("was smocked"), never an imperative
-        if re.search(r"\b(?:a|an|the|my|your|his|her|its|our|their)(?:\s+(?!(?:then|and|or|but|block|cube|brick|box|bin|basket|ball|line|hello|please|now|first|next|grab|wave|kick|follow|stand|release|drop|put|place|bring|move|carry|throw|take|get|hold|walk|go|come|approach|look|face|turn|find|locate|search|detect|see|stop|halt|freeze)\b)\w+){0,8}\s+$", s[:m.start()]):
-            continue  # noun/adjective/compound use, not a smock instruction
+        if m.group(0) != "smocks" and not re.match(r"\s+(?:a|an|the|this|that|these|those|my|your|his|her|its|our|their|it|them|him|me|us)\b", s[m.end():]) and re.search(r"\b(?:a|an|the|this|that|these|those|my|your|his|her|its|our|their)(?:\s+(?!(?:must|should|will|would|can|could|shall|may|might|to|then|and|or|but|block|cube|brick|box|bin|basket|ball|line|hello|please|now|first|next|grab|wave|kick|follow|stand|release|drop|put|place|bring|move|carry|throw|take|get|hold|walk|go|come|approach|look|face|turn|find|locate|search|detect|see|stop|halt|freeze)\b)\w+){0,8}\s+$", s[:m.start()]):
+            continue  # noun/adjective/compound use (never the -s verb form, never before a determiner/pronoun object), not a smock instruction
         return True
     return False
 

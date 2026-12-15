@@ -44,3 +44,8 @@ def test_smock_review_controls():
     assert _plan('Grab the red block that was just smocked.') == ['walk_toward(target=red_block)', 'grab()']
     assert _plan('Grab the red block that got smocked.') == ['walk_toward(target=red_block)', 'grab()']
     assert _plan('Never again smock the dress, wave hello.') == ['wave()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robot smocks the dress, wave hello.', []), ('The robot must smock the dress, wave hello.', []), ('My robot smocks the dress, wave hello.', []), ('Grab that freshly smocked red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again smock the dress, wave hello.', ['wave()']), ('Do not only smock the dress, wave hello.', []), ('Grab the red block near the big shiny new red smock bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just smocked.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now smocked.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_smock_subject_and_demonstrative_controls(text, expected):
+    assert _plan(text) == expected
