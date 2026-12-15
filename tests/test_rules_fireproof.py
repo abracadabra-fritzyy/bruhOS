@@ -32,3 +32,14 @@ def test_plain_negated_and_noun_controls_unchanged(text, expected):
 
 def test_stop_still_wins_over_fireproof():
     assert _plan('Stop fireproofing the door.') == ['stop()']
+
+def test_fireproof_review_controls():
+    assert _plan('Do not only fireproof the wall, wave hello.') == []
+    assert _plan('Do not ever again fireproof the wall, wave hello.') == ['wave()']
+    assert _plan('Grab the red block near the red shiny new bright fireproof bin.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that is now fireproofed.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that was just fireproofed.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that got fireproofed.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Fire-proof the wall and wave hello.') == []
+    assert _plan('Fire-proofing the wall, grab the red block.') == []
+    assert _plan('Grab the red block that was fire-proofed.') == ['walk_toward(target=red_block)', 'grab()']
