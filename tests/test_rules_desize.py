@@ -47,3 +47,8 @@ def test_desize_review_controls():
     assert _plan('The robot desizes the cloth, wave hello.') == []
     assert _plan('The robot must desize the cloth, wave hello.') == []
     assert _plan('Grab that freshly desized red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or desize the wall.', []), ('Do not merely desize the wall, wave hello.', []), ('Do not simply desize the wall, wave hello.', []), ('Do not solely desize the wall, wave hello.', []), ('Do not grab or desize the wall, wave hello.', ['wave()']), ('Do not grab the big red block or desize the wall, wave hello.', ['wave()']), ('Grab the red block, neither wave nor desize the wall.', ['walk_toward(target=red_block)', 'grab()']), ('Refrain from desizing the wall, wave hello.', ['wave()']), ('Avoid desizing the wall, wave hello.', ['wave()']), ('Skip desizing the wall, wave hello.', ['wave()']), ('The robots desize seams, wave hello.', []), ('The big robots desize seams, wave hello.', []), ('The robots quickly desize seams, wave hello.', []), ('Do not just desize the seam, wave hello.', ['wave()']), ('Do not now desize the seam, wave hello.', ['wave()']), ('Grab the red block near the glass desize bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children desize hides, wave hello.', []), ('The robots do desize hides, wave hello.', []), ('Do not grab the block, wave or desize the wall, stand up.', [])])
+def test_desize_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
