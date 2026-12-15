@@ -49,3 +49,8 @@ def test_passivate_review_controls():
 @pytest.mark.parametrize("text,expected", [('The robot passivates the panel, wave hello.', []), ('The robot must passivate the panel, wave hello.', []), ('My robot passivates the panel, wave hello.', []), ('Grab that freshly passivated red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again passivate the panel, wave hello.', ['wave()']), ('Do not only passivate the panel, wave hello.', []), ('Grab the red block near the big shiny new red passivate bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just passivated.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now passivated.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_passivate_subject_and_demonstrative_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('The robots passivate seams, wave hello.', []), ('The big robots passivate seams, wave hello.', []), ('The robots quickly passivate seams, wave hello.', []), ('Do not just passivate the seam, wave hello.', ['wave()']), ('Do not now passivate the seam, wave hello.', ['wave()']), ('Grab the red block near the glass passivate bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_passivate_plural_subject_and_just_negation_controls(text, expected):
+    assert _plan(text) == expected
