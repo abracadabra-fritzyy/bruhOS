@@ -32,3 +32,13 @@ def test_plain_negated_and_noun_controls_unchanged(text, expected):
 
 def test_stop_still_wins_over_thatch():
     assert _plan('Stop thatching the roof.') == ['stop()']
+
+
+def test_thatch_not_only_is_an_instruction():
+    assert _plan('Not only Thatch the cabinet, also wave hello.') == []
+
+
+def test_thatch_four_modifier_noun_now_and_gets_passive_controls():
+    assert _plan('Grab the red block near the big red shiny new thatch bin.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that is now thatched.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that gets thatched.') == ['walk_toward(target=red_block)', 'grab()']
