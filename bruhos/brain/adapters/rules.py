@@ -35,8 +35,8 @@ def _carburize(s: str) -> bool:
     does it, so planning the plain action would report success for
     carburizing that never happened. A marker negated directly before it
     ("do not carburize", "without carburizing", "never carburize", allowing only
-    "ever"/"please"/"again"/an -ly adverb other than "only"/"early"
-    between, so "do not only carburize ..." stays an instruction) is not
+    "ever"/"please"/"again"/an -ly adverb other than "only"/"early"/"merely"/"simply"
+    between, so "do not only/merely carburize ..." stays an instruction) is not
     it; a negator from an earlier clause does not negate it. A
     noun/adjective use is not an instruction either, even with
     modifiers between the article and the marker ("the red carburize bin",
@@ -57,10 +57,10 @@ def _carburize(s: str) -> bool:
     """
     for m in re.finditer(r"\b(?:carburize|carburizes|carburizing|carburized|carburise|carburises|carburising|carburised)\b", s):
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t|shouldn t|mustn t|doesn t|isn t|aren t|wasn t|weren t|hasn t|haven t|hadn t)"
-                     r"\s+(?:(?:ever|please|again|just|now|already|still|(?!(?:only|early)\b)\w+ly)\s+)*$", s[:m.start()]):
+                     r"\s+(?:(?:ever|please|again|just|now|already|still|(?!(?:only|early|merely|simply)\b)\w+ly)\s+)*$", s[:m.start()]):
             continue
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t|shouldn t|mustn t|doesn t|isn t|aren t|wasn t|weren t|hasn t|haven t|hadn t)"
-                     r"\s+(?:\w+\s+){0,8}?(?:or|nor)\s+(?:(?:ever|please|again|just|now|already|still|(?!(?:only|early)\b)\w+ly)\s+)*$", s[:m.start()]):
+                     r"\s+(?:(?!(?:then|next|afterwards|afterward|later|finally|first|second|and|but)\b)\w+\s+){0,8}?(?:or|nor)\s+(?:(?:ever|please|again|just|now|already|still|(?!(?:only|early|merely|simply)\b)\w+ly)\s+)*$", s[:m.start()]):
             continue  # negator scoping over a coordinated verb phrase
         if m.group(0) in ('carburized', 'carburised') and re.search(r"\b(?:was|were|been|is|are|be|being|get|gets|got|getting)\s+(?:(?:\w+ly|now|already|just|still|recently|newly)\s+)*$", s[:m.start()]):
             continue  # passive description ("was carburized"), never an imperative

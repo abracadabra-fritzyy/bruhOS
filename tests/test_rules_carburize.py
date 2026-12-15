@@ -52,3 +52,8 @@ def test_carburize_review_controls():
 @pytest.mark.parametrize("text,expected", [('The robots carburize seams, wave hello.', []), ('The big robots carburize seams, wave hello.', []), ('The robots quickly carburize seams, wave hello.', []), ('Do not just carburize the seam, wave hello.', ['wave()']), ('Do not now carburize the seam, wave hello.', ['wave()']), ('Grab the red block near the glass carburize bin.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_carburize_plural_subject_and_just_negation_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or carburize the wall.', []), ('Do not merely carburize the wall, wave hello.', []), ('Do not simply carburize the wall, wave hello.', []), ('Do not grab or carburize the wall, wave hello.', ['wave()']), ('Do not grab the big red block or carburize the wall, wave hello.', ['wave()']), ('The robots carburize seams, wave hello.', []), ('The big robots carburize seams, wave hello.', []), ('The robots quickly carburize seams, wave hello.', []), ('Do not just carburize the seam, wave hello.', ['wave()']), ('Do not now carburize the seam, wave hello.', ['wave()']), ('Grab the red block near the glass carburize bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_carburize_clause_boundary_and_merely_controls(text, expected):
+    assert _plan(text) == expected
