@@ -47,3 +47,8 @@ def test_damascene_review_controls():
     assert _plan('The robot damascenes the blade, wave hello.') == []
     assert _plan('The robot must damascene the blade, wave hello.') == []
     assert _plan('Grab that freshly damascened red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or damascene the wall.', []), ('Do not merely damascene the wall, wave hello.', []), ('Do not simply damascene the wall, wave hello.', []), ('Do not solely damascene the wall, wave hello.', []), ('Do not grab or damascene the wall, wave hello.', ['wave()']), ('Do not grab the big red block or damascene the wall, wave hello.', ['wave()']), ('The robots damascene seams, wave hello.', []), ('The big robots damascene seams, wave hello.', []), ('The robots quickly damascene seams, wave hello.', []), ('Do not just damascene the seam, wave hello.', ['wave()']), ('Do not now damascene the seam, wave hello.', ['wave()']), ('Grab the red block near the glass damascene bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children damascene hides, wave hello.', []), ('The robots do damascene hides, wave hello.', []), ('Do not grab the block, wave or damascene the wall, stand up.', [])])
+def test_damascene_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
