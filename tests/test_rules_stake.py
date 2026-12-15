@@ -49,3 +49,8 @@ def test_stake_review_controls():
 @pytest.mark.parametrize("text,expected", [('The robot stakes the plant, wave hello.', []), ('The robot must stake the plant, wave hello.', []), ('My robot stakes the plant, wave hello.', []), ('Grab that freshly staked red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again stake the plant, wave hello.', ['wave()']), ('Do not only stake the plant, wave hello.', []), ('Grab the red block near the big shiny new red stake bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just staked.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now staked.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_stake_subject_and_demonstrative_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or stake the wall.', []), ('Do not merely stake the wall, wave hello.', []), ('Do not simply stake the wall, wave hello.', []), ('Do not grab or stake the wall, wave hello.', ['wave()']), ('Do not grab the big red block or stake the wall, wave hello.', ['wave()']), ('The robots stake seams, wave hello.', []), ('The big robots stake seams, wave hello.', []), ('The robots quickly stake seams, wave hello.', []), ('Do not just stake the seam, wave hello.', ['wave()']), ('Do not now stake the seam, wave hello.', ['wave()']), ('Grab the red block near the glass stake bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_stake_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
