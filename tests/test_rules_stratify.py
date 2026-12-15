@@ -35,3 +35,8 @@ def test_plain_negated_and_noun_controls_unchanged(text, expected):
 
 def test_stop_still_wins_over_stratify():
     assert _plan('Stop stratifying the seeds.') == ['stop()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robot stratifies the seeds, wave hello.', []), ('The robot must stratify the seeds, wave hello.', []), ('My robot stratifies the seeds, wave hello.', []), ('Grab that freshly stratified red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again stratify the seeds, wave hello.', ['wave()']), ('Do not only stratify the seeds, wave hello.', []), ('Grab the red block near the big shiny new red stratify bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just stratified.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now stratified.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_stratify_subject_and_demonstrative_controls(text, expected):
+    assert _plan(text) == expected
