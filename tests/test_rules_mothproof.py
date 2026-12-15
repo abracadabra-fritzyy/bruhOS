@@ -32,3 +32,14 @@ def test_plain_negated_and_noun_controls_unchanged(text, expected):
 
 def test_stop_still_wins_over_mothproof():
     assert _plan('Stop mothproofing the closet.') == ['stop()']
+
+def test_mothproof_review_controls():
+    assert _plan('Do not only mothproof the wall, wave hello.') == []
+    assert _plan('Do not ever again mothproof the wall, wave hello.') == ['wave()']
+    assert _plan('Grab the red block near the red shiny new bright mothproof bin.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that is now mothproofed.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that was just mothproofed.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that got mothproofed.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Moth-proof the wall and wave hello.') == []
+    assert _plan('Moth-proofing the wall, grab the red block.') == []
+    assert _plan('Grab the red block that was moth-proofed.') == ['walk_toward(target=red_block)', 'grab()']
