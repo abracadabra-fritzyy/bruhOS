@@ -47,3 +47,8 @@ def test_fatliquor_review_controls():
     assert _plan('The robot fatliquors the hide, wave hello.') == []
     assert _plan('The robot must fatliquor the hide, wave hello.') == []
     assert _plan('Grab that freshly fatliquored red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or fatliquor the wall.', []), ('Do not merely fatliquor the wall, wave hello.', []), ('Do not simply fatliquor the wall, wave hello.', []), ('Do not grab or fatliquor the wall, wave hello.', ['wave()']), ('Do not grab the big red block or fatliquor the wall, wave hello.', ['wave()']), ('The robots fatliquor seams, wave hello.', []), ('The big robots fatliquor seams, wave hello.', []), ('The robots quickly fatliquor seams, wave hello.', []), ('Do not just fatliquor the seam, wave hello.', ['wave()']), ('Do not now fatliquor the seam, wave hello.', ['wave()']), ('Grab the red block near the glass fatliquor bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children fatliquor hides, wave hello.', []), ('The robots do fatliquor hides, wave hello.', []), ('Do not grab the block, wave or fatliquor the wall, stand up.', [])])
+def test_fatliquor_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
