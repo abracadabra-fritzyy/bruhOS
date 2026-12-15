@@ -47,3 +47,8 @@ def test_hull_review_controls():
     assert _plan('The robot hulls the strawberries, wave hello.') == []
     assert _plan('The robot must hull the strawberries, wave hello.') == []
     assert _plan('Grab that freshly hulled red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or hull the wall.', []), ('Do not merely hull the wall, wave hello.', []), ('Do not simply hull the wall, wave hello.', []), ('Do not grab or hull the wall, wave hello.', ['wave()']), ('Do not grab the big red block or hull the wall, wave hello.', ['wave()']), ('The robots hull seams, wave hello.', []), ('The big robots hull seams, wave hello.', []), ('The robots quickly hull seams, wave hello.', []), ('Do not just hull the seam, wave hello.', ['wave()']), ('Do not now hull the seam, wave hello.', ['wave()']), ('Grab the red block near the glass hull bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_hull_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
