@@ -32,3 +32,12 @@ def test_plain_negated_and_noun_controls_unchanged(text, expected):
 
 def test_stop_still_wins_over_tint():
     assert _plan('Stop tinting the window.') == ['stop()']
+
+def test_tint_review_controls():
+    assert _plan('Do not only tint the wall, wave hello.') == []
+    assert _plan('Do not ever again tint the wall, wave hello.') == ['wave()']
+    assert _plan('Grab the red block near the red shiny new bright tint bin.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that is now tinted.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that was just tinted.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that got tinted.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Never again tint the wall, wave hello.') == ['wave()']
