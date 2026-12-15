@@ -47,3 +47,8 @@ def test_glean_review_controls():
     assert _plan('The robot gleans the field, wave hello.') == []
     assert _plan('The robot must glean the field, wave hello.') == []
     assert _plan('Grab that freshly gleaned red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or glean the wall.', []), ('Do not merely glean the wall, wave hello.', []), ('Do not simply glean the wall, wave hello.', []), ('Do not grab or glean the wall, wave hello.', ['wave()']), ('Do not grab the big red block or glean the wall, wave hello.', ['wave()']), ('The robots glean seams, wave hello.', []), ('The big robots glean seams, wave hello.', []), ('The robots quickly glean seams, wave hello.', []), ('Do not just glean the seam, wave hello.', ['wave()']), ('Do not now glean the seam, wave hello.', ['wave()']), ('Grab the red block near the glass glean bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_glean_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
