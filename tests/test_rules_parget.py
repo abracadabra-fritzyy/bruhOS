@@ -47,3 +47,8 @@ def test_parget_review_controls():
     assert _plan('The robot pargets the wall, wave hello.') == []
     assert _plan('The robot must parget the wall, wave hello.') == []
     assert _plan('Grab that freshly pargeted red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or parget the wall.', []), ('Do not merely parget the wall, wave hello.', []), ('Do not simply parget the wall, wave hello.', []), ('Do not grab or parget the wall, wave hello.', ['wave()']), ('Do not grab the big red block or parget the wall, wave hello.', ['wave()']), ('The robots parget seams, wave hello.', []), ('The big robots parget seams, wave hello.', []), ('The robots quickly parget seams, wave hello.', []), ('Do not just parget the seam, wave hello.', ['wave()']), ('Do not now parget the seam, wave hello.', ['wave()']), ('Grab the red block near the glass parget bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_parget_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
