@@ -54,3 +54,8 @@ def test_shirr_subject_and_demonstrative_controls(text, expected):
 @pytest.mark.parametrize("text,expected", [('The robots shirr seams, wave hello.', []), ('The big robots shirr seams, wave hello.', []), ('The robots quickly shirr seams, wave hello.', []), ('Do not just shirr the seam, wave hello.', ['wave()']), ('Do not now shirr the seam, wave hello.', ['wave()']), ('Grab the red block near the glass shirr bin.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_shirr_plural_subject_and_just_negation_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or shirr the wall.', []), ('Do not merely shirr the wall, wave hello.', []), ('Do not simply shirr the wall, wave hello.', []), ('Do not grab or shirr the wall, wave hello.', ['wave()']), ('Do not grab the big red block or shirr the wall, wave hello.', ['wave()']), ('The robots shirr seams, wave hello.', []), ('The big robots shirr seams, wave hello.', []), ('The robots quickly shirr seams, wave hello.', []), ('Do not just shirr the seam, wave hello.', ['wave()']), ('Do not now shirr the seam, wave hello.', ['wave()']), ('Grab the red block near the glass shirr bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_shirr_clause_boundary_and_merely_controls(text, expected):
+    assert _plan(text) == expected
