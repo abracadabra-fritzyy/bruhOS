@@ -44,3 +44,8 @@ def test_pleat_review_controls():
     assert _plan('Grab the red block that was just pleated.') == ['walk_toward(target=red_block)', 'grab()']
     assert _plan('Grab the red block that got pleated.') == ['walk_toward(target=red_block)', 'grab()']
     assert _plan('Never again pleat the skirt, wave hello.') == ['wave()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robot pleats the skirt, wave hello.', []), ('The robot must pleat the skirt, wave hello.', []), ('My robot pleats the skirt, wave hello.', []), ('Grab that freshly pleated red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again pleat the skirt, wave hello.', ['wave()']), ('Do not only pleat the skirt, wave hello.', []), ('Grab the red block near the big shiny new red pleat bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just pleated.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now pleated.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_pleat_subject_and_demonstrative_controls(text, expected):
+    assert _plan(text) == expected
