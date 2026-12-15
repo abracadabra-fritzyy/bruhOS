@@ -47,3 +47,8 @@ def test_marver_review_controls():
     assert _plan('The robot marvers the glass, wave hello.') == []
     assert _plan('The robot must marver the glass, wave hello.') == []
     assert _plan('Grab that freshly marvered red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or marver the wall.', []), ('Do not merely marver the wall, wave hello.', []), ('Do not simply marver the wall, wave hello.', []), ('Do not grab or marver the wall, wave hello.', ['wave()']), ('Do not grab the big red block or marver the wall, wave hello.', ['wave()']), ('The robots marver seams, wave hello.', []), ('The big robots marver seams, wave hello.', []), ('The robots quickly marver seams, wave hello.', []), ('Do not just marver the seam, wave hello.', ['wave()']), ('Do not now marver the seam, wave hello.', ['wave()']), ('Grab the red block near the glass marver bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_marver_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
