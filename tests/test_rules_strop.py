@@ -47,3 +47,8 @@ def test_strop_review_controls():
     assert _plan('The robot strops the razor, wave hello.') == []
     assert _plan('The robot must strop the razor, wave hello.') == []
     assert _plan('Grab that freshly stropped red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or strop the wall.', []), ('Do not merely strop the wall, wave hello.', []), ('Do not simply strop the wall, wave hello.', []), ('Do not solely strop the wall, wave hello.', []), ('Do not grab or strop the wall, wave hello.', ['wave()']), ('Do not grab the big red block or strop the wall, wave hello.', ['wave()']), ('The robots strop seams, wave hello.', []), ('The big robots strop seams, wave hello.', []), ('The robots quickly strop seams, wave hello.', []), ('Do not just strop the seam, wave hello.', ['wave()']), ('Do not now strop the seam, wave hello.', ['wave()']), ('Grab the red block near the glass strop bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children strop hides, wave hello.', []), ('The robots do strop hides, wave hello.', []), ('Do not grab the block, wave or strop the wall, stand up.', [])])
+def test_strop_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
