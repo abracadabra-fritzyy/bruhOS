@@ -1,0 +1,49 @@
+"""Strop instruction must not plan the rest and report success.
+
+No whitelist skill can strop, so planning the rest of the instruction
+would seal a successful episode for stropping that never happened. The
+planner must return no plan instead, while negated ("do not strop",
+"without stropping", coordinated "do not grab or strop"), noun/adjective
+uses -- including modified and compound ones ("the red shiny new bright
+big round small old strop bin", "my red strop bin", "the freshly stropped red block") --
+and passive descriptions ("the red block that was stropped", "was just
+stropped", "that got stropped", "that is getting stropped") plan exactly as
+before, and stop still wins. "Do not only strop ..." stays an
+instruction; "do not ever again strop ..." does not. The noun
+exemption never covers a subject verb phrase ("The robot strops
+the razor", "The robot must strop the razor"), while the demonstrative form
+"Grab that freshly stropped red block" plans the grab.
+"""
+
+import pytest
+
+from bruhos.brain.adapters.rules import RulesPlanner
+from bruhos.sim.kinematic import SimBody
+
+
+def _plan(text):
+    return [str(c) for c in RulesPlanner().plan(text, SimBody().observe(), [])]
+
+
+@pytest.mark.parametrize("text", ['Strop the razor and wave hello.', 'Stropping the razor, grab the red block.', 'Grab the red block, then strop the razor.', 'He strops the razor, wave hello.', 'Never wave, strop the razor and grab the red block.', 'Strop the razor, then stand up.'])
+def test_strop_instruction_plans_nothing(text):
+    assert _plan(text) == []
+
+
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not strop the razor, wave hello.', ['wave()']), ('Without stropping the razor, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never strop the razor, wave hello.', ['wave()']), ('Do not ever strop the razor, wave hello.', ['wave()']), ('Cannot strop the razor, wave hello.', ['wave()']), ("Shouldn't strop the razor, wave hello.", ['wave()']), ('Do not quickly strop the razor, wave hello.', ['wave()']), ('Grab the red block near the strop bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red strop bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the freshly stropped red block.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red shiny new bright big round small old strop bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near my red strop bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was stropped.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was freshly stropped.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that got stropped.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that gets stropped every spring.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is getting stropped.', ['walk_toward(target=red_block)', 'grab()']), ('Do not grab or strop the razor, stand up.', ['stand_up()']), ('Do not grab the big red block or strop the razor, stand up.', ['stand_up()'])])
+def test_plain_negated_and_noun_controls_unchanged(text, expected):
+    assert _plan(text) == expected
+
+
+def test_stop_still_wins_over_strop():
+    assert _plan('Stop stropping the razor.') == ['stop()']
+
+
+def test_strop_review_controls():
+    assert _plan('Do not only strop the razor, wave hello.') == []
+    assert _plan('Do not ever again strop the razor, wave hello.') == ['wave()']
+    assert _plan('Grab the red block that is now stropped.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that was just stropped.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('The robot strops the razor, wave hello.') == []
+    assert _plan('The robot must strop the razor, wave hello.') == []
+    assert _plan('Grab that freshly stropped red block.') == ['walk_toward(target=red_block)', 'grab()']
