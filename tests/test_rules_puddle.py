@@ -47,3 +47,8 @@ def test_puddle_review_controls():
     assert _plan('The robot puddles the iron, wave hello.') == []
     assert _plan('The robot must puddle the iron, wave hello.') == []
     assert _plan('Grab that freshly puddled red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or puddle the wall.', []), ('Do not merely puddle the wall, wave hello.', []), ('Do not simply puddle the wall, wave hello.', []), ('Do not solely puddle the wall, wave hello.', []), ('Do not grab or puddle the wall, wave hello.', ['wave()']), ('Do not grab the big red block or puddle the wall, wave hello.', ['wave()']), ('Grab the red block, neither wave nor puddle the wall.', ['walk_toward(target=red_block)', 'grab()']), ('Refrain from puddling the wall, wave hello.', ['wave()']), ('Avoid puddling the wall, wave hello.', ['wave()']), ('Skip puddling the wall, wave hello.', ['wave()']), ('The robots puddle seams, wave hello.', []), ('The big robots puddle seams, wave hello.', []), ('The robots quickly puddle seams, wave hello.', []), ('Do not just puddle the seam, wave hello.', ['wave()']), ('Do not now puddle the seam, wave hello.', ['wave()']), ('Grab the red block near the glass puddle bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children puddle hides, wave hello.', []), ('The robots do puddle hides, wave hello.', []), ('Do not grab the block, wave or puddle the wall, stand up.', [])])
+def test_puddle_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
