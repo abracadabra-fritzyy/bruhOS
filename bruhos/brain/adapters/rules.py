@@ -35,8 +35,8 @@ def _chrome(s: str) -> bool:
     does it, so planning the plain action would report success for
     chroming that never happened. A marker negated directly before it
     ("do not chrome", "without chroming", "never chrome", allowing only
-    "ever"/"please"/"again"/an -ly adverb other than "only"/"early"
-    between, so "do not only chrome ..." stays an instruction) is not
+    "ever"/"please"/"again"/an -ly adverb other than "only"/"early"/"merely"/"simply"
+    between, so "do not only/merely chrome ..." stays an instruction) is not
     it; a negator from an earlier clause does not negate it. A
     noun/adjective use is not an instruction either, even with
     modifiers between the article and the marker ("the red chrome bin",
@@ -54,15 +54,15 @@ def _chrome(s: str) -> bool:
     """
     for m in re.finditer(r"\b(?:chrome|chromes|chroming|chromed)\b", s):
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t|shouldn t|mustn t|doesn t|isn t|aren t|wasn t|weren t|hasn t|haven t|hadn t)"
-                     r"\s+(?:(?:ever|please|again|(?!(?:only|early)\b)\w+ly)\s+)*$", s[:m.start()]):
+                     r"\s+(?:(?:ever|please|again|just|now|already|still|(?!(?:only|early|merely|simply)\b)\w+ly)\s+)*$", s[:m.start()]):
             continue
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t|shouldn t|mustn t|doesn t|isn t|aren t|wasn t|weren t|hasn t|haven t|hadn t)"
-                     r"\s+(?:\w+\s+){0,8}?(?:or|nor)\s+(?:(?:ever|please|again|(?!(?:only|early)\b)\w+ly)\s+)*$", s[:m.start()]):
+                     r"\s+(?:(?!(?:then|next|afterwards|afterward|later|finally|first|second|and|but)\b)\w+\s+){0,8}?(?:or|nor)\s+(?:(?:ever|please|again|just|now|already|still|(?!(?:only|early|merely|simply)\b)\w+ly)\s+)*$", s[:m.start()]):
             continue  # negator scoping over a coordinated verb phrase
         if m.group(0) == "chromed" and re.search(r"\b(?:was|were|been|is|are|be|being|get|gets|got|getting)\s+(?:(?:\w+ly|now|already|just|still|recently|newly)\s+)*$", s[:m.start()]):
             continue  # passive description ("was chromed"), never an imperative
-        if m.group(0) != "chromes" and not re.match(r"\s+(?:a|an|the|this|that|these|those|my|your|his|her|its|our|their|it|them|him|me|us)\b", s[m.end():]) and re.search(r"\b(?:a|an|the|this|that|these|those|my|your|his|her|its|our|their)(?:\s+(?!(?:must|should|will|would|can|could|shall|may|might|to|then|and|or|but|block|cube|brick|box|bin|basket|ball|line|hello|please|now|first|next|grab|wave|kick|follow|stand|release|drop|put|place|bring|move|carry|throw|take|get|hold|walk|go|come|approach|look|face|turn|find|locate|search|detect|see|stop|halt|freeze)\b)\w+){0,8}\s+$", s[:m.start()]):
-            continue  # noun/adjective/compound use (never the -s verb form, never before a determiner/pronoun object), not a chrome instruction
+        if m.group(0) != "chromes" and not re.search(r"\b(?!(?:a|an|the|this|that|these|those|my|your|his|her|its|our|their)\b)\w*[^s\s]s\s+(?:(?:\w+ly|now|just|already|still)\s+)?$", s[:m.start()]) and not re.match(r"\s+(?:a|an|the|this|that|these|those|my|your|his|her|its|our|their|it|them|him|me|us)\b", s[m.end():]) and re.search(r"\b(?:a|an|the|this|that|these|those|my|your|his|her|its|our|their)(?:\s+(?!(?:must|should|will|would|can|could|shall|may|might|to|then|and|or|but|block|cube|brick|box|bin|basket|ball|line|hello|please|now|first|next|grab|wave|kick|follow|stand|release|drop|put|place|bring|move|carry|throw|take|get|hold|walk|go|come|approach|look|face|turn|find|locate|search|detect|see|stop|halt|freeze)\b)\w+){0,8}\s+$", s[:m.start()]):
+            continue  # noun/adjective/compound use (never the -s verb form, never after a plural subject head, never before a determiner/pronoun object), not a chrome instruction
         return True
     return False
 

@@ -49,3 +49,8 @@ def test_chrome_review_controls():
 @pytest.mark.parametrize("text,expected", [('The robot chromes the bumper, wave hello.', []), ('The robot must chrome the bumper, wave hello.', []), ('My robot chromes the bumper, wave hello.', []), ('Grab that freshly chromed red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again chrome the bumper, wave hello.', ['wave()']), ('Do not only chrome the bumper, wave hello.', []), ('Grab the red block near the big shiny new red chrome bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just chromed.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now chromed.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_chrome_subject_and_demonstrative_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or chrome the wall.', []), ('Do not merely chrome the wall, wave hello.', []), ('Do not simply chrome the wall, wave hello.', []), ('Do not grab or chrome the wall, wave hello.', ['wave()']), ('Do not grab the big red block or chrome the wall, wave hello.', ['wave()']), ('The robots chrome seams, wave hello.', []), ('The big robots chrome seams, wave hello.', []), ('The robots quickly chrome seams, wave hello.', []), ('Do not just chrome the seam, wave hello.', ['wave()']), ('Do not now chrome the seam, wave hello.', ['wave()']), ('Grab the red block near the glass chrome bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_chrome_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
