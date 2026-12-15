@@ -40,3 +40,8 @@ def test_stop_still_wins_over_hybridize():
 @pytest.mark.parametrize("text,expected", [('The robot hybridizes the plants, wave hello.', []), ('The robot must hybridize the plants, wave hello.', []), ('My robot hybridizes the plants, wave hello.', []), ('Grab that freshly hybridized red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again hybridize the plants, wave hello.', ['wave()']), ('Do not only hybridize the plants, wave hello.', []), ('Grab the red block near the big shiny new red hybridize bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just hybridized.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now hybridized.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_hybridize_subject_and_demonstrative_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or hybridize the wall.', []), ('Do not merely hybridize the wall, wave hello.', []), ('Do not simply hybridize the wall, wave hello.', []), ('Do not grab or hybridize the wall, wave hello.', ['wave()']), ('Do not grab the big red block or hybridize the wall, wave hello.', ['wave()']), ('The robots hybridize seams, wave hello.', []), ('The big robots hybridize seams, wave hello.', []), ('The robots quickly hybridize seams, wave hello.', []), ('Do not just hybridize the seam, wave hello.', ['wave()']), ('Do not now hybridize the seam, wave hello.', ['wave()']), ('Grab the red block near the glass hybridize bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_hybridize_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
