@@ -27,6 +27,46 @@ def _c(skill: str, **args: Any) -> SkillCall:
     return SkillCall(skill, args)
 
 
+def _cremate(s: str) -> bool:
+    """True for a cremate instruction no skill can express.
+
+    No whitelist skill can cremate: wave/walk_toward/grab/kick/follow_line/
+    stand_up/release take no cremate argument, and none of them alone
+    does it, so planning the plain action would report success for
+    cremating that never happened. A marker negated directly before it
+    ("do not cremate", "without cremating", "never cremate", allowing only
+    "ever"/"please"/an -ly adverb other than "only"/"early" between, so
+    "do not only cremate ..." still counts) is not it; a negator from an
+    earlier clause does not negate it. A noun/adjective use is not an
+    instruction either, even with modifiers between the article and the
+    marker ("the red cremate bin", "the freshly cremated red block"): the
+    exemption allows up to eight modifier words after a/an/the or a
+    possessive, but not clause or object words, so "grab the red block, then cremate ..."
+    still counts as an instruction. A passive past participle directly
+    after was/were/been/is/are/be/being/get/gets/got/getting (allowing
+    an -ly adverb or now/already/just/still between, "was freshly
+    cremated", "is now cremated") only describes a state and is never an
+    imperative, and a negator scoping over a coordinated verb phrase
+    ("do not grab or cremate ...", even with a five-word first
+    conjunct, "do not grab the big red block or cremate ...") negates the
+    marker too
+    (see tests/test_rules_cremate.py).
+    """
+    for m in re.finditer(r"\b(?:cremate|cremates|cremating|cremated)\b", s):
+        if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t|shouldn t|mustn t|doesn t|isn t|aren t|wasn t|weren t|hasn t|haven t|hadn t)"
+                     r"\s+(?:(?:ever|please|(?!(?:only|early)\b)\w+ly)\s+)*$", s[:m.start()]):
+            continue
+        if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t|shouldn t|mustn t|doesn t|isn t|aren t|wasn t|weren t|hasn t|haven t|hadn t)"
+                     r"\s+(?:\w+\s+){0,8}?(?:or|nor)\s+(?:(?:ever|please|(?!(?:only|early)\b)\w+ly)\s+)*$", s[:m.start()]):
+            continue  # negator scoping over a coordinated verb phrase
+        if m.group(0) == "cremated" and re.search(r"\b(?:was|were|been|is|are|be|being|get|gets|got|getting)\s+(?:(?:\w+ly|now|already|just|still)\s+)*$", s[:m.start()]):
+            continue  # passive description ("was cremated"), never an imperative
+        if re.search(r"\b(?:a|an|the|my|your|his|her|its|our|their)(?:\s+(?!(?:then|and|or|but|block|cube|brick|box|bin|basket|ball|line|hello|please|now|first|next|grab|wave|kick|follow|stand|release|drop|put|place|bring|move|carry|throw|take|get|hold|walk|go|come|approach|look|face|turn|find|locate|search|detect|see|stop|halt|freeze)\b)\w+){0,8}\s+$", s[:m.start()]):
+            continue  # noun/adjective/compound use, not a cremate instruction
+        return True
+    return False
+
+
 class RulesPlanner(Planner):
     name = "rules"
     version = "rules-0.1"
@@ -37,6 +77,8 @@ class RulesPlanner(Planner):
 
         if has("stop", "halt", "freeze"):
             return [_c("stop")]
+        if _cremate(s):
+            return []
         if has("stand up", "get up", "get back up"):
             return [_c("stand_up")]
 
