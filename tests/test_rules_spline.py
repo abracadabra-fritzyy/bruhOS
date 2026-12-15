@@ -47,3 +47,8 @@ def test_spline_review_controls():
     assert _plan('The robot splines the boards, wave hello.') == []
     assert _plan('The robot must spline the boards, wave hello.') == []
     assert _plan('Grab that freshly splined red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or spline the wall.', []), ('Do not merely spline the wall, wave hello.', []), ('Do not simply spline the wall, wave hello.', []), ('Do not grab or spline the wall, wave hello.', ['wave()']), ('Do not grab the big red block or spline the wall, wave hello.', ['wave()']), ('The robots spline seams, wave hello.', []), ('The big robots spline seams, wave hello.', []), ('The robots quickly spline seams, wave hello.', []), ('Do not just spline the seam, wave hello.', ['wave()']), ('Do not now spline the seam, wave hello.', ['wave()']), ('Grab the red block near the glass spline bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_spline_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
