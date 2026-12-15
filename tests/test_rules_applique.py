@@ -49,3 +49,8 @@ def test_applique_review_controls():
 @pytest.mark.parametrize("text,expected", [('The robot appliques the shirt, wave hello.', []), ('The robot must applique the shirt, wave hello.', []), ('My robot appliques the shirt, wave hello.', []), ('Grab that freshly appliqued red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again applique the shirt, wave hello.', ['wave()']), ('Do not only applique the shirt, wave hello.', []), ('Grab the red block near the big shiny new red applique bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just appliqued.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now appliqued.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_applique_subject_and_demonstrative_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or applique the wall.', []), ('Do not merely applique the wall, wave hello.', []), ('Do not simply applique the wall, wave hello.', []), ('Do not grab or applique the wall, wave hello.', ['wave()']), ('Do not grab the big red block or applique the wall, wave hello.', ['wave()']), ('The robots applique seams, wave hello.', []), ('The big robots applique seams, wave hello.', []), ('The robots quickly applique seams, wave hello.', []), ('Do not just applique the seam, wave hello.', ['wave()']), ('Do not now applique the seam, wave hello.', ['wave()']), ('Grab the red block near the glass applique bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_applique_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
