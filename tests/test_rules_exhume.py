@@ -35,3 +35,8 @@ def test_plain_negated_and_noun_controls_unchanged(text, expected):
 
 def test_stop_still_wins_over_exhume():
     assert _plan('Stop exhuming the body.') == ['stop()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robot exhumes the body, wave hello.', []), ('The robot must exhume the body, wave hello.', []), ('My robot exhumes the body, wave hello.', []), ('Grab that freshly exhumed red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again exhume the body, wave hello.', ['wave()']), ('Do not only exhume the body, wave hello.', []), ('Grab the red block near the big shiny new red exhume bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just exhumed.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now exhumed.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_exhume_subject_and_demonstrative_controls(text, expected):
+    assert _plan(text) == expected
