@@ -1,0 +1,49 @@
+"""Whet instruction must not plan the rest and report success.
+
+No whitelist skill can whet, so planning the rest of the instruction
+would seal a successful episode for whetting that never happened. The
+planner must return no plan instead, while negated ("do not whet",
+"without whetting", coordinated "do not grab or whet"), noun/adjective
+uses -- including modified and compound ones ("the red shiny new bright
+big round small old whet bin", "my red whet bin", "the freshly whetted red block") --
+and passive descriptions ("the red block that was whetted", "was just
+whetted", "that got whetted", "that is getting whetted") plan exactly as
+before, and stop still wins. "Do not only whet ..." stays an
+instruction; "do not ever again whet ..." does not. The noun
+exemption never covers a subject verb phrase ("The robot whets
+the blade", "The robot must whet the blade"), while the demonstrative form
+"Grab that freshly whetted red block" plans the grab.
+"""
+
+import pytest
+
+from bruhos.brain.adapters.rules import RulesPlanner
+from bruhos.sim.kinematic import SimBody
+
+
+def _plan(text):
+    return [str(c) for c in RulesPlanner().plan(text, SimBody().observe(), [])]
+
+
+@pytest.mark.parametrize("text", ['Whet the blade and wave hello.', 'Whetting the blade, grab the red block.', 'Grab the red block, then whet the blade.', 'He whets the blade, wave hello.', 'Never wave, whet the blade and grab the red block.', 'Whet the blade, then stand up.'])
+def test_whet_instruction_plans_nothing(text):
+    assert _plan(text) == []
+
+
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not whet the blade, wave hello.', ['wave()']), ('Without whetting the blade, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never whet the blade, wave hello.', ['wave()']), ('Do not ever whet the blade, wave hello.', ['wave()']), ('Cannot whet the blade, wave hello.', ['wave()']), ("Shouldn't whet the blade, wave hello.", ['wave()']), ('Do not quickly whet the blade, wave hello.', ['wave()']), ('Grab the red block near the whet bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red whet bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the freshly whetted red block.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red shiny new bright big round small old whet bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near my red whet bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was whetted.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was freshly whetted.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that got whetted.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that gets whetted every spring.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is getting whetted.', ['walk_toward(target=red_block)', 'grab()']), ('Do not grab or whet the blade, stand up.', ['stand_up()']), ('Do not grab the big red block or whet the blade, stand up.', ['stand_up()'])])
+def test_plain_negated_and_noun_controls_unchanged(text, expected):
+    assert _plan(text) == expected
+
+
+def test_stop_still_wins_over_whet():
+    assert _plan('Stop whetting the blade.') == ['stop()']
+
+
+def test_whet_review_controls():
+    assert _plan('Do not only whet the blade, wave hello.') == []
+    assert _plan('Do not ever again whet the blade, wave hello.') == ['wave()']
+    assert _plan('Grab the red block that is now whetted.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that was just whetted.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('The robot whets the blade, wave hello.') == []
+    assert _plan('The robot must whet the blade, wave hello.') == []
+    assert _plan('Grab that freshly whetted red block.') == ['walk_toward(target=red_block)', 'grab()']
