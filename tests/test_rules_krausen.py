@@ -47,3 +47,8 @@ def test_krausen_review_controls():
     assert _plan('The robot krausens the beer, wave hello.') == []
     assert _plan('The robot must krausen the beer, wave hello.') == []
     assert _plan('Grab that freshly krausened red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or krausen the wall.', []), ('Do not merely krausen the wall, wave hello.', []), ('Do not simply krausen the wall, wave hello.', []), ('Do not solely krausen the wall, wave hello.', []), ('Do not grab or krausen the wall, wave hello.', ['wave()']), ('Do not grab the big red block or krausen the wall, wave hello.', ['wave()']), ('Grab the red block, neither wave nor krausen the wall.', ['walk_toward(target=red_block)', 'grab()']), ('Refrain from krausening the wall, wave hello.', ['wave()']), ('Avoid krausening the wall, wave hello.', ['wave()']), ('Skip krausening the wall, wave hello.', ['wave()']), ('The robots krausen seams, wave hello.', []), ('The big robots krausen seams, wave hello.', []), ('The robots quickly krausen seams, wave hello.', []), ('Do not just krausen the seam, wave hello.', ['wave()']), ('Do not now krausen the seam, wave hello.', ['wave()']), ('Grab the red block near the glass krausen bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children krausen hides, wave hello.', []), ('The robots do krausen hides, wave hello.', []), ('Do not grab the block, wave or krausen the wall, stand up.', [])])
+def test_krausen_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
