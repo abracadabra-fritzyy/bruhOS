@@ -47,3 +47,8 @@ def test_thermoform_review_controls():
     assert _plan('The robot thermoforms the sheet, wave hello.') == []
     assert _plan('The robot must thermoform the sheet, wave hello.') == []
     assert _plan('Grab that freshly thermoformed red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or thermoform the wall.', []), ('Do not merely thermoform the wall, wave hello.', []), ('Do not simply thermoform the wall, wave hello.', []), ('Do not grab or thermoform the wall, wave hello.', ['wave()']), ('Do not grab the big red block or thermoform the wall, wave hello.', ['wave()']), ('The robots thermoform seams, wave hello.', []), ('The big robots thermoform seams, wave hello.', []), ('The robots quickly thermoform seams, wave hello.', []), ('Do not just thermoform the seam, wave hello.', ['wave()']), ('Do not now thermoform the seam, wave hello.', ['wave()']), ('Grab the red block near the glass thermoform bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children thermoform hides, wave hello.', []), ('The robots do thermoform hides, wave hello.', []), ('Do not grab the block, wave or thermoform the wall, stand up.', [])])
+def test_thermoform_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
