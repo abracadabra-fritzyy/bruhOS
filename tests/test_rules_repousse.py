@@ -47,3 +47,8 @@ def test_repousse_review_controls():
     assert _plan('The robot repousses the sheet, wave hello.') == []
     assert _plan('The robot must repousse the sheet, wave hello.') == []
     assert _plan('Grab that freshly repoussed red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or repousse the wall.', []), ('Do not merely repousse the wall, wave hello.', []), ('Do not simply repousse the wall, wave hello.', []), ('Do not solely repousse the wall, wave hello.', []), ('Do not grab or repousse the wall, wave hello.', ['wave()']), ('Do not grab the big red block or repousse the wall, wave hello.', ['wave()']), ('Grab the red block, neither wave nor repousse the wall.', ['walk_toward(target=red_block)', 'grab()']), ('Refrain from repoussing the wall, wave hello.', ['wave()']), ('Avoid repoussing the wall, wave hello.', ['wave()']), ('Skip repoussing the wall, wave hello.', ['wave()']), ('The robots repousse seams, wave hello.', []), ('The big robots repousse seams, wave hello.', []), ('The robots quickly repousse seams, wave hello.', []), ('Do not just repousse the seam, wave hello.', ['wave()']), ('Do not now repousse the seam, wave hello.', ['wave()']), ('Grab the red block near the glass repousse bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children repousse hides, wave hello.', []), ('The robots do repousse hides, wave hello.', []), ('Do not grab the block, wave or repousse the wall, stand up.', [])])
+def test_repousse_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
