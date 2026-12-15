@@ -47,3 +47,8 @@ def test_backstitch_review_controls():
     assert _plan('The robot backstitches the seam, wave hello.') == []
     assert _plan('The robot must backstitch the seam, wave hello.') == []
     assert _plan('Grab that freshly backstitched red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robots backstitch seams, wave hello.', []), ('The big robots backstitch seams, wave hello.', []), ('The robots quickly backstitch seams, wave hello.', []), ('Do not just backstitch the seam, wave hello.', ['wave()']), ('Do not now backstitch the seam, wave hello.', ['wave()']), ('Grab the red block near the glass backstitch bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_backstitch_plural_subject_and_just_negation_controls(text, expected):
+    assert _plan(text) == expected
