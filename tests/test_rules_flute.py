@@ -47,3 +47,8 @@ def test_flute_review_controls():
     assert _plan('The robot flutes the pastry, wave hello.') == []
     assert _plan('The robot must flute the pastry, wave hello.') == []
     assert _plan('Grab that freshly fluted red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or flute the wall.', []), ('Do not merely flute the wall, wave hello.', []), ('Do not simply flute the wall, wave hello.', []), ('Do not solely flute the wall, wave hello.', []), ('Do not grab or flute the wall, wave hello.', ['wave()']), ('Do not grab the big red block or flute the wall, wave hello.', ['wave()']), ('The robots flute seams, wave hello.', []), ('The big robots flute seams, wave hello.', []), ('The robots quickly flute seams, wave hello.', []), ('Do not just flute the seam, wave hello.', ['wave()']), ('Do not now flute the seam, wave hello.', ['wave()']), ('Grab the red block near the glass flute bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children flute hides, wave hello.', []), ('The robots do flute hides, wave hello.', []), ('Do not grab the block, wave or flute the wall, stand up.', [])])
+def test_flute_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
