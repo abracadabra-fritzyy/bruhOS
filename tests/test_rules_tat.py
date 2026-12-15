@@ -47,3 +47,8 @@ def test_tat_review_controls():
     assert _plan('The robot tats the lace, wave hello.') == []
     assert _plan('The robot must tat the lace, wave hello.') == []
     assert _plan('Grab that freshly tatted red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or tat the wall.', []), ('Do not merely tat the wall, wave hello.', []), ('Do not simply tat the wall, wave hello.', []), ('Do not solely tat the wall, wave hello.', []), ('Do not grab or tat the wall, wave hello.', ['wave()']), ('Do not grab the big red block or tat the wall, wave hello.', ['wave()']), ('The robots tat seams, wave hello.', []), ('The big robots tat seams, wave hello.', []), ('The robots quickly tat seams, wave hello.', []), ('Do not just tat the seam, wave hello.', ['wave()']), ('Do not now tat the seam, wave hello.', ['wave()']), ('Grab the red block near the glass tat bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children tat hides, wave hello.', []), ('The robots do tat hides, wave hello.', []), ('Do not grab the block, wave or tat the wall, stand up.', [])])
+def test_tat_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
