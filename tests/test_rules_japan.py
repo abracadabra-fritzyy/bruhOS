@@ -47,3 +47,8 @@ def test_japan_review_controls():
     assert _plan('The robot japans the tray, wave hello.') == []
     assert _plan('The robot must japan the tray, wave hello.') == []
     assert _plan('Grab that freshly japanned red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or japan the wall.', []), ('Do not merely japan the wall, wave hello.', []), ('Do not simply japan the wall, wave hello.', []), ('Do not solely japan the wall, wave hello.', []), ('Do not grab or japan the wall, wave hello.', ['wave()']), ('Do not grab the big red block or japan the wall, wave hello.', ['wave()']), ('The robots japan seams, wave hello.', []), ('The big robots japan seams, wave hello.', []), ('The robots quickly japan seams, wave hello.', []), ('Do not just japan the seam, wave hello.', ['wave()']), ('Do not now japan the seam, wave hello.', ['wave()']), ('Grab the red block near the glass japan bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children japan hides, wave hello.', []), ('The robots do japan hides, wave hello.', []), ('Do not grab the block, wave or japan the wall, stand up.', [])])
+def test_japan_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
