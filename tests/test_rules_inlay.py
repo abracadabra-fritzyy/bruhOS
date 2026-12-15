@@ -32,3 +32,11 @@ def test_plain_negated_and_noun_controls_unchanged(text, expected):
 
 def test_stop_still_wins_over_inlay():
     assert _plan('Stop inlaying the table.') == ['stop()']
+
+def test_inlay_review_controls():
+    assert _plan('Do not only inlay the wall, wave hello.') == []
+    assert _plan('Do not ever again inlay the wall, wave hello.') == ['wave()']
+    assert _plan('Grab the red block near the red shiny new bright inlay bin.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that is now inlaid.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that was just inlaid.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that got inlaid.') == ['walk_toward(target=red_block)', 'grab()']
