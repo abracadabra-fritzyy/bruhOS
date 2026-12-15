@@ -1,0 +1,54 @@
+"""Padstitch instruction must not plan the rest and report success.
+
+No whitelist skill can padstitch, so planning the rest of the instruction
+would seal a successful episode for padstitching that never happened. The
+planner must return no plan instead, while negated ("do not padstitch",
+"without padstitching", coordinated "do not grab or padstitch"), noun/adjective
+uses -- including modified and compound ones ("the red shiny new bright
+big round small old padstitch bin", "my red padstitch bin", "the freshly padstitched red block") --
+and passive descriptions ("the red block that was padstitched", "was just
+padstitched", "that got padstitched", "that is getting padstitched") plan exactly as
+before, and stop still wins. "Do not only padstitch ..." stays an
+instruction; "do not ever again padstitch ..." does not. The noun
+exemption never covers a subject verb phrase ("The robot padstitches
+the lapel", "The robot must padstitch the lapel"), while the demonstrative form
+"Grab that freshly padstitched red block" plans the grab.
+"""
+
+import pytest
+
+from bruhos.brain.adapters.rules import RulesPlanner
+from bruhos.sim.kinematic import SimBody
+
+
+def _plan(text):
+    return [str(c) for c in RulesPlanner().plan(text, SimBody().observe(), [])]
+
+
+@pytest.mark.parametrize("text", ['Padstitch the lapel and wave hello.', 'Padstitching the lapel, grab the red block.', 'Grab the red block, then padstitch the lapel.', 'He padstitches the lapel, wave hello.', 'Never wave, padstitch the lapel and grab the red block.', 'Padstitch the lapel, then stand up.'])
+def test_padstitch_instruction_plans_nothing(text):
+    assert _plan(text) == []
+
+
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not padstitch the lapel, wave hello.', ['wave()']), ('Without padstitching the lapel, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never padstitch the lapel, wave hello.', ['wave()']), ('Do not ever padstitch the lapel, wave hello.', ['wave()']), ('Cannot padstitch the lapel, wave hello.', ['wave()']), ("Shouldn't padstitch the lapel, wave hello.", ['wave()']), ('Do not quickly padstitch the lapel, wave hello.', ['wave()']), ('Grab the red block near the padstitch bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red padstitch bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the freshly padstitched red block.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red shiny new bright big round small old padstitch bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near my red padstitch bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was padstitched.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was freshly padstitched.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that got padstitched.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that gets padstitched every spring.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is getting padstitched.', ['walk_toward(target=red_block)', 'grab()']), ('Do not grab or padstitch the lapel, stand up.', ['stand_up()']), ('Do not grab the big red block or padstitch the lapel, stand up.', ['stand_up()'])])
+def test_plain_negated_and_noun_controls_unchanged(text, expected):
+    assert _plan(text) == expected
+
+
+def test_stop_still_wins_over_padstitch():
+    assert _plan('Stop padstitching the lapel.') == ['stop()']
+
+
+def test_padstitch_review_controls():
+    assert _plan('Do not only padstitch the lapel, wave hello.') == []
+    assert _plan('Do not ever again padstitch the lapel, wave hello.') == ['wave()']
+    assert _plan('Grab the red block that is now padstitched.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that was just padstitched.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('The robot padstitches the lapel, wave hello.') == []
+    assert _plan('The robot must padstitch the lapel, wave hello.') == []
+    assert _plan('Grab that freshly padstitched red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or padstitch the wall.', []), ('Do not merely padstitch the wall, wave hello.', []), ('Do not simply padstitch the wall, wave hello.', []), ('Do not solely padstitch the wall, wave hello.', []), ('Grab the red block, neither wave nor padstitch the wall.', ['wave()']), ('Refrain from padstitching the wall, wave hello.', ['wave()']), ('Avoid padstitching the wall, wave hello.', ['wave()']), ('Skip padstitching the wall, wave hello.', ['wave()']), ('The robots in the lab padstitch seams, wave hello.', []), ('The robots that work padstitch seams, wave hello.', []), ('The police padstitch trays, wave hello.', []), ('The alumni padstitch trays, wave hello.', []), ('Do not grab the big red block near the blue box or padstitch the wall, stand up.', ['stand_up()']), ('Grab the red block that was quickly and thoroughly padstitched.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block which was very recently padstitched.', ['walk_toward(target=red_block)', 'grab()']), ('Padstitching is slow, wave hello.', ['wave()']), ('Padstitch bins are red, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('The robots padstitch seams, wave hello.', []), ('The big robots padstitch seams, wave hello.', []), ('The robots quickly padstitch seams, wave hello.', []), ('Do not just padstitch the seam, wave hello.', ['wave()']), ('Do not now padstitch the seam, wave hello.', ['wave()']), ('Grab the red block near the glass padstitch bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children padstitch hides, wave hello.', []), ('The robots do padstitch hides, wave hello.', []), ('Do not grab the block, wave or padstitch the wall, stand up.', []), ('The robots often padstitch seams, wave hello.', []), ('The robots together padstitch seams, wave hello.', [])])
+def test_padstitch_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
