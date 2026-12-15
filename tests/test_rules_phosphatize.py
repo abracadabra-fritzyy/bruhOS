@@ -52,3 +52,8 @@ def test_phosphatize_review_controls():
 @pytest.mark.parametrize("text,expected", [('The robots phosphatize seams, wave hello.', []), ('The big robots phosphatize seams, wave hello.', []), ('The robots quickly phosphatize seams, wave hello.', []), ('Do not just phosphatize the seam, wave hello.', ['wave()']), ('Do not now phosphatize the seam, wave hello.', ['wave()']), ('Grab the red block near the glass phosphatize bin.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_phosphatize_plural_subject_and_just_negation_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or phosphatize the wall.', []), ('Do not merely phosphatize the wall, wave hello.', []), ('Do not simply phosphatize the wall, wave hello.', []), ('Do not grab or phosphatize the wall, wave hello.', ['wave()']), ('Do not grab the big red block or phosphatize the wall, wave hello.', ['wave()']), ('The robots phosphatize seams, wave hello.', []), ('The big robots phosphatize seams, wave hello.', []), ('The robots quickly phosphatize seams, wave hello.', []), ('Do not just phosphatize the seam, wave hello.', ['wave()']), ('Do not now phosphatize the seam, wave hello.', ['wave()']), ('Grab the red block near the glass phosphatize bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_phosphatize_clause_boundary_and_merely_controls(text, expected):
+    assert _plan(text) == expected
