@@ -47,3 +47,8 @@ def test_sammy_review_controls():
     assert _plan('The robot sammies the hide, wave hello.') == []
     assert _plan('The robot must sammy the hide, wave hello.') == []
     assert _plan('Grab that freshly sammied red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or sammy the wall.', []), ('Do not merely sammy the wall, wave hello.', []), ('Do not simply sammy the wall, wave hello.', []), ('Do not solely sammy the wall, wave hello.', []), ('Do not grab or sammy the wall, wave hello.', ['wave()']), ('Do not grab the big red block or sammy the wall, wave hello.', ['wave()']), ('Grab the red block, neither wave nor sammy the wall.', ['walk_toward(target=red_block)', 'grab()']), ('Refrain from sammying the wall, wave hello.', ['wave()']), ('Avoid sammying the wall, wave hello.', ['wave()']), ('Skip sammying the wall, wave hello.', ['wave()']), ('The robots sammy seams, wave hello.', []), ('The big robots sammy seams, wave hello.', []), ('The robots quickly sammy seams, wave hello.', []), ('Do not just sammy the seam, wave hello.', ['wave()']), ('Do not now sammy the seam, wave hello.', ['wave()']), ('Grab the red block near the glass sammy bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children sammy hides, wave hello.', []), ('The robots do sammy hides, wave hello.', []), ('Do not grab the block, wave or sammy the wall, stand up.', [])])
+def test_sammy_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
