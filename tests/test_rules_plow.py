@@ -35,3 +35,8 @@ def test_plain_negated_and_noun_controls_unchanged(text, expected):
 
 def test_stop_still_wins_over_plow():
     assert _plan('Stop plowing the field.') == ['stop()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robot plows the field, wave hello.', []), ('The robot must plow the field, wave hello.', []), ('My robot plows the field, wave hello.', []), ('Grab that freshly plowed red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again plow the field, wave hello.', ['wave()']), ('Do not only plow the field, wave hello.', []), ('Grab the red block near the big shiny new red plow bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just plowed.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now plowed.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_plow_subject_and_demonstrative_controls(text, expected):
+    assert _plan(text) == expected
