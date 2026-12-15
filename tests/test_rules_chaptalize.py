@@ -47,3 +47,8 @@ def test_chaptalize_review_controls():
     assert _plan('The robot chaptalizes the must, wave hello.') == []
     assert _plan('The robot must chaptalize the must, wave hello.') == []
     assert _plan('Grab that freshly chaptalized red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or chaptalize the wall.', []), ('Do not merely chaptalize the wall, wave hello.', []), ('Do not simply chaptalize the wall, wave hello.', []), ('Do not solely chaptalize the wall, wave hello.', []), ('Do not grab or chaptalize the wall, wave hello.', ['wave()']), ('Do not grab the big red block or chaptalize the wall, wave hello.', ['wave()']), ('Grab the red block, neither wave nor chaptalize the wall.', ['walk_toward(target=red_block)', 'grab()']), ('Refrain from chaptalizing the wall, wave hello.', ['wave()']), ('Avoid chaptalizing the wall, wave hello.', ['wave()']), ('Skip chaptalizing the wall, wave hello.', ['wave()']), ('The robots chaptalize seams, wave hello.', []), ('The big robots chaptalize seams, wave hello.', []), ('The robots quickly chaptalize seams, wave hello.', []), ('Do not just chaptalize the seam, wave hello.', ['wave()']), ('Do not now chaptalize the seam, wave hello.', ['wave()']), ('Grab the red block near the glass chaptalize bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children chaptalize hides, wave hello.', []), ('The robots do chaptalize hides, wave hello.', []), ('Do not grab the block, wave or chaptalize the wall, stand up.', [])])
+def test_chaptalize_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
