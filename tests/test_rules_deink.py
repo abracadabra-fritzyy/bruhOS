@@ -47,3 +47,8 @@ def test_deink_review_controls():
     assert _plan('The robot deinks the pulp, wave hello.') == []
     assert _plan('The robot must deink the pulp, wave hello.') == []
     assert _plan('Grab that freshly deinked red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or deink the wall.', []), ('Do not merely deink the wall, wave hello.', []), ('Do not simply deink the wall, wave hello.', []), ('Do not solely deink the wall, wave hello.', []), ('Do not grab or deink the wall, wave hello.', ['wave()']), ('Do not grab the big red block or deink the wall, wave hello.', ['wave()']), ('The robots deink seams, wave hello.', []), ('The big robots deink seams, wave hello.', []), ('The robots quickly deink seams, wave hello.', []), ('Do not just deink the seam, wave hello.', ['wave()']), ('Do not now deink the seam, wave hello.', ['wave()']), ('Grab the red block near the glass deink bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children deink hides, wave hello.', []), ('The robots do deink hides, wave hello.', []), ('Do not grab the block, wave or deink the wall, stand up.', [])])
+def test_deink_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
