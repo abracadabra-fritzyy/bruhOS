@@ -47,3 +47,8 @@ def test_assay_review_controls():
     assert _plan('The robot assays the ore, wave hello.') == []
     assert _plan('The robot must assay the ore, wave hello.') == []
     assert _plan('Grab that freshly assayed red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or assay the wall.', []), ('Do not merely assay the wall, wave hello.', []), ('Do not simply assay the wall, wave hello.', []), ('Do not grab or assay the wall, wave hello.', ['wave()']), ('Do not grab the big red block or assay the wall, wave hello.', ['wave()']), ('The robots assay seams, wave hello.', []), ('The big robots assay seams, wave hello.', []), ('The robots quickly assay seams, wave hello.', []), ('Do not just assay the seam, wave hello.', ['wave()']), ('Do not now assay the seam, wave hello.', ['wave()']), ('Grab the red block near the glass assay bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_assay_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
