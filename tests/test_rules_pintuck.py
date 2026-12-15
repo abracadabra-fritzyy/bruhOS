@@ -54,3 +54,8 @@ def test_pintuck_subject_and_demonstrative_controls(text, expected):
 @pytest.mark.parametrize("text,expected", [('The robots pintuck seams, wave hello.', []), ('The big robots pintuck seams, wave hello.', []), ('The robots quickly pintuck seams, wave hello.', []), ('Do not just pintuck the seam, wave hello.', ['wave()']), ('Do not now pintuck the seam, wave hello.', ['wave()']), ('Grab the red block near the glass pintuck bin.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_pintuck_plural_subject_and_just_negation_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or pintuck the wall.', []), ('Do not merely pintuck the wall, wave hello.', []), ('Do not simply pintuck the wall, wave hello.', []), ('Do not grab or pintuck the wall, wave hello.', ['wave()']), ('Do not grab the big red block or pintuck the wall, wave hello.', ['wave()']), ('The robots pintuck seams, wave hello.', []), ('The big robots pintuck seams, wave hello.', []), ('The robots quickly pintuck seams, wave hello.', []), ('Do not just pintuck the seam, wave hello.', ['wave()']), ('Do not now pintuck the seam, wave hello.', ['wave()']), ('Grab the red block near the glass pintuck bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_pintuck_clause_boundary_and_merely_controls(text, expected):
+    assert _plan(text) == expected
