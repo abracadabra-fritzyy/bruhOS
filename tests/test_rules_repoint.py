@@ -32,3 +32,11 @@ def test_plain_negated_and_noun_controls_unchanged(text, expected):
 
 def test_stop_still_wins_over_repoint():
     assert _plan('Stop repointing the wall.') == ['stop()']
+
+def test_repoint_review_controls():
+    assert _plan('Do not only repoint the wall, wave hello.') == []
+    assert _plan('Do not ever again repoint the wall, wave hello.') == ['wave()']
+    assert _plan('Grab the red block near the red shiny new bright repoint bin.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that is now repointed.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that was just repointed.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that got repointed.') == ['walk_toward(target=red_block)', 'grab()']
