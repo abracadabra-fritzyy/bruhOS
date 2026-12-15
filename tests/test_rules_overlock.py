@@ -52,3 +52,8 @@ def test_overlock_review_controls():
 @pytest.mark.parametrize("text,expected", [('The robots overlock seams, wave hello.', []), ('The big robots overlock seams, wave hello.', []), ('The robots quickly overlock seams, wave hello.', []), ('Do not just overlock the seam, wave hello.', ['wave()']), ('Do not now overlock the seam, wave hello.', ['wave()']), ('Grab the red block near the glass overlock bin.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_overlock_plural_subject_and_just_negation_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or overlock the wall.', []), ('Do not merely overlock the wall, wave hello.', []), ('Do not simply overlock the wall, wave hello.', []), ('Do not grab or overlock the wall, wave hello.', ['wave()']), ('Do not grab the big red block or overlock the wall, wave hello.', ['wave()']), ('The robots overlock seams, wave hello.', []), ('The big robots overlock seams, wave hello.', []), ('The robots quickly overlock seams, wave hello.', []), ('Do not just overlock the seam, wave hello.', ['wave()']), ('Do not now overlock the seam, wave hello.', ['wave()']), ('Grab the red block near the glass overlock bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_overlock_clause_boundary_and_merely_controls(text, expected):
+    assert _plan(text) == expected
