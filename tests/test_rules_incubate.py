@@ -47,3 +47,8 @@ def test_incubate_review_controls():
     assert _plan('The robot incubates the eggs, wave hello.') == []
     assert _plan('The robot must incubate the eggs, wave hello.') == []
     assert _plan('Grab that freshly incubated red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or incubate the wall.', []), ('Do not merely incubate the wall, wave hello.', []), ('Do not simply incubate the wall, wave hello.', []), ('Do not grab or incubate the wall, wave hello.', ['wave()']), ('Do not grab the big red block or incubate the wall, wave hello.', ['wave()']), ('The robots incubate seams, wave hello.', []), ('The big robots incubate seams, wave hello.', []), ('The robots quickly incubate seams, wave hello.', []), ('Do not just incubate the seam, wave hello.', ['wave()']), ('Do not now incubate the seam, wave hello.', ['wave()']), ('Grab the red block near the glass incubate bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_incubate_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
