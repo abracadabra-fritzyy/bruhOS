@@ -1,0 +1,54 @@
+"""Needlepoint instruction must not plan the rest and report success.
+
+No whitelist skill can needlepoint, so planning the rest of the instruction
+would seal a successful episode for needlepointing that never happened. The
+planner must return no plan instead, while negated ("do not needlepoint",
+"without needlepointing", coordinated "do not grab or needlepoint"), noun/adjective
+uses -- including modified and compound ones ("the red shiny new bright
+big round small old needlepoint bin", "my red needlepoint bin", "the freshly needlepointed red block") --
+and passive descriptions ("the red block that was needlepointed", "was just
+needlepointed", "that got needlepointed", "that is getting needlepointed") plan exactly as
+before, and stop still wins. "Do not only needlepoint ..." stays an
+instruction; "do not ever again needlepoint ..." does not. The noun
+exemption never covers a subject verb phrase ("The robot needlepoints
+the canvas", "The robot must needlepoint the canvas"), while the demonstrative form
+"Grab that freshly needlepointed red block" plans the grab.
+"""
+
+import pytest
+
+from bruhos.brain.adapters.rules import RulesPlanner
+from bruhos.sim.kinematic import SimBody
+
+
+def _plan(text):
+    return [str(c) for c in RulesPlanner().plan(text, SimBody().observe(), [])]
+
+
+@pytest.mark.parametrize("text", ['Needlepoint the canvas and wave hello.', 'Needlepointing the canvas, grab the red block.', 'Grab the red block, then needlepoint the canvas.', 'He needlepoints the canvas, wave hello.', 'Never wave, needlepoint the canvas and grab the red block.', 'Needlepoint the canvas, then stand up.'])
+def test_needlepoint_instruction_plans_nothing(text):
+    assert _plan(text) == []
+
+
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not needlepoint the canvas, wave hello.', ['wave()']), ('Without needlepointing the canvas, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never needlepoint the canvas, wave hello.', ['wave()']), ('Do not ever needlepoint the canvas, wave hello.', ['wave()']), ('Cannot needlepoint the canvas, wave hello.', ['wave()']), ("Shouldn't needlepoint the canvas, wave hello.", ['wave()']), ('Do not quickly needlepoint the canvas, wave hello.', ['wave()']), ('Grab the red block near the needlepoint bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red needlepoint bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the freshly needlepointed red block.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red shiny new bright big round small old needlepoint bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near my red needlepoint bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was needlepointed.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was freshly needlepointed.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that got needlepointed.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that gets needlepointed every spring.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is getting needlepointed.', ['walk_toward(target=red_block)', 'grab()']), ('Do not grab or needlepoint the canvas, stand up.', ['stand_up()']), ('Do not grab the big red block or needlepoint the canvas, stand up.', ['stand_up()'])])
+def test_plain_negated_and_noun_controls_unchanged(text, expected):
+    assert _plan(text) == expected
+
+
+def test_stop_still_wins_over_needlepoint():
+    assert _plan('Stop needlepointing the canvas.') == ['stop()']
+
+
+def test_needlepoint_review_controls():
+    assert _plan('Do not only needlepoint the canvas, wave hello.') == []
+    assert _plan('Do not ever again needlepoint the canvas, wave hello.') == ['wave()']
+    assert _plan('Grab the red block that is now needlepointed.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that was just needlepointed.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('The robot needlepoints the canvas, wave hello.') == []
+    assert _plan('The robot must needlepoint the canvas, wave hello.') == []
+    assert _plan('Grab that freshly needlepointed red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or needlepoint the wall.', []), ('Do not merely needlepoint the wall, wave hello.', []), ('Do not simply needlepoint the wall, wave hello.', []), ('Do not solely needlepoint the wall, wave hello.', []), ('Grab the red block, neither wave nor needlepoint the wall.', ['wave()']), ('Refrain from needlepointing the wall, wave hello.', ['wave()']), ('Avoid needlepointing the wall, wave hello.', ['wave()']), ('Skip needlepointing the wall, wave hello.', ['wave()']), ('The robots in the lab needlepoint seams, wave hello.', []), ('The robots that work needlepoint seams, wave hello.', []), ('The police needlepoint trays, wave hello.', []), ('The alumni needlepoint trays, wave hello.', []), ('Do not grab the big red block near the blue box or needlepoint the wall, stand up.', ['stand_up()']), ('Grab the red block that was quickly and thoroughly needlepointed.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block which was very recently needlepointed.', ['walk_toward(target=red_block)', 'grab()']), ('Needlepointing is slow, wave hello.', ['wave()']), ('Needlepoint bins are red, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('The robots needlepoint seams, wave hello.', []), ('The big robots needlepoint seams, wave hello.', []), ('The robots quickly needlepoint seams, wave hello.', []), ('Do not just needlepoint the seam, wave hello.', ['wave()']), ('Do not now needlepoint the seam, wave hello.', ['wave()']), ('Grab the red block near the glass needlepoint bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children needlepoint hides, wave hello.', []), ('The robots do needlepoint hides, wave hello.', []), ('Do not grab the block, wave or needlepoint the wall, stand up.', []), ('The robots often needlepoint seams, wave hello.', []), ('The robots together needlepoint seams, wave hello.', [])])
+def test_needlepoint_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
