@@ -47,3 +47,8 @@ def test_screed_review_controls():
     assert _plan('The robot screeds the concrete, wave hello.') == []
     assert _plan('The robot must screed the concrete, wave hello.') == []
     assert _plan('Grab that freshly screeded red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or screed the wall.', []), ('Do not merely screed the wall, wave hello.', []), ('Do not simply screed the wall, wave hello.', []), ('Do not grab or screed the wall, wave hello.', ['wave()']), ('Do not grab the big red block or screed the wall, wave hello.', ['wave()']), ('The robots screed seams, wave hello.', []), ('The big robots screed seams, wave hello.', []), ('The robots quickly screed seams, wave hello.', []), ('Do not just screed the seam, wave hello.', ['wave()']), ('Do not now screed the seam, wave hello.', ['wave()']), ('Grab the red block near the glass screed bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_screed_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
