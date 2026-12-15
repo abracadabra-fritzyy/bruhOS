@@ -47,3 +47,8 @@ def test_brunoise_review_controls():
     assert _plan('The robot brunoises the carrots, wave hello.') == []
     assert _plan('The robot must brunoise the carrots, wave hello.') == []
     assert _plan('Grab that freshly brunoised red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or brunoise the wall.', []), ('Do not merely brunoise the wall, wave hello.', []), ('Do not simply brunoise the wall, wave hello.', []), ('Do not grab or brunoise the wall, wave hello.', ['wave()']), ('Do not grab the big red block or brunoise the wall, wave hello.', ['wave()']), ('The robots brunoise seams, wave hello.', []), ('The big robots brunoise seams, wave hello.', []), ('The robots quickly brunoise seams, wave hello.', []), ('Do not just brunoise the seam, wave hello.', ['wave()']), ('Do not now brunoise the seam, wave hello.', ['wave()']), ('Grab the red block near the glass brunoise bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_brunoise_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
