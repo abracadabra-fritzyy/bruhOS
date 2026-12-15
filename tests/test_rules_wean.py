@@ -47,3 +47,8 @@ def test_wean_review_controls():
     assert _plan('The robot weans the calf, wave hello.') == []
     assert _plan('The robot must wean the calf, wave hello.') == []
     assert _plan('Grab that freshly weaned red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or wean the wall.', []), ('Do not merely wean the wall, wave hello.', []), ('Do not simply wean the wall, wave hello.', []), ('Do not grab or wean the wall, wave hello.', ['wave()']), ('Do not grab the big red block or wean the wall, wave hello.', ['wave()']), ('The robots wean seams, wave hello.', []), ('The big robots wean seams, wave hello.', []), ('The robots quickly wean seams, wave hello.', []), ('Do not just wean the seam, wave hello.', ['wave()']), ('Do not now wean the seam, wave hello.', ['wave()']), ('Grab the red block near the glass wean bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_wean_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
