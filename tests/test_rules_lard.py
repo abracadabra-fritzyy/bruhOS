@@ -47,3 +47,8 @@ def test_lard_review_controls():
     assert _plan('The robot lards the pork, wave hello.') == []
     assert _plan('The robot must lard the pork, wave hello.') == []
     assert _plan('Grab that freshly larded red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or lard the wall.', []), ('Do not merely lard the wall, wave hello.', []), ('Do not simply lard the wall, wave hello.', []), ('Do not solely lard the wall, wave hello.', []), ('Do not grab or lard the wall, wave hello.', ['wave()']), ('Do not grab the big red block or lard the wall, wave hello.', ['wave()']), ('The robots lard seams, wave hello.', []), ('The big robots lard seams, wave hello.', []), ('The robots quickly lard seams, wave hello.', []), ('Do not just lard the seam, wave hello.', ['wave()']), ('Do not now lard the seam, wave hello.', ['wave()']), ('Grab the red block near the glass lard bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children lard hides, wave hello.', []), ('The robots do lard hides, wave hello.', []), ('Do not grab the block, wave or lard the wall, stand up.', [])])
+def test_lard_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
