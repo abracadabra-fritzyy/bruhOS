@@ -1,0 +1,54 @@
+"""Overdye instruction must not plan the rest and report success.
+
+No whitelist skill can overdye, so planning the rest of the instruction
+would seal a successful episode for overdyeing that never happened. The
+planner must return no plan instead, while negated ("do not overdye",
+"without overdyeing", coordinated "do not grab or overdye"), noun/adjective
+uses -- including modified and compound ones ("the red shiny new bright
+big round small old overdye bin", "my red overdye bin", "the freshly overdyed red block") --
+and passive descriptions ("the red block that was overdyed", "was just
+overdyed", "that got overdyed", "that is getting overdyed") plan exactly as
+before, and stop still wins. "Do not only overdye ..." stays an
+instruction; "do not ever again overdye ..." does not. The noun
+exemption never covers a subject verb phrase ("The robot overdyes
+the cloth", "The robot must overdye the cloth"), while the demonstrative form
+"Grab that freshly overdyed red block" plans the grab.
+"""
+
+import pytest
+
+from bruhos.brain.adapters.rules import RulesPlanner
+from bruhos.sim.kinematic import SimBody
+
+
+def _plan(text):
+    return [str(c) for c in RulesPlanner().plan(text, SimBody().observe(), [])]
+
+
+@pytest.mark.parametrize("text", ['Overdye the cloth and wave hello.', 'Overdyeing the cloth, grab the red block.', 'Grab the red block, then overdye the cloth.', 'He overdyes the cloth, wave hello.', 'Never wave, overdye the cloth and grab the red block.', 'Overdye the cloth, then stand up.'])
+def test_overdye_instruction_plans_nothing(text):
+    assert _plan(text) == []
+
+
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not overdye the cloth, wave hello.', ['wave()']), ('Without overdyeing the cloth, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never overdye the cloth, wave hello.', ['wave()']), ('Do not ever overdye the cloth, wave hello.', ['wave()']), ('Cannot overdye the cloth, wave hello.', ['wave()']), ("Shouldn't overdye the cloth, wave hello.", ['wave()']), ('Do not quickly overdye the cloth, wave hello.', ['wave()']), ('Grab the red block near the overdye bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red overdye bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the freshly overdyed red block.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red shiny new bright big round small old overdye bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near my red overdye bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was overdyed.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was freshly overdyed.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that got overdyed.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that gets overdyed every spring.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is getting overdyed.', ['walk_toward(target=red_block)', 'grab()']), ('Do not grab or overdye the cloth, stand up.', ['stand_up()']), ('Do not grab the big red block or overdye the cloth, stand up.', ['stand_up()'])])
+def test_plain_negated_and_noun_controls_unchanged(text, expected):
+    assert _plan(text) == expected
+
+
+def test_stop_still_wins_over_overdye():
+    assert _plan('Stop overdyeing the cloth.') == ['stop()']
+
+
+def test_overdye_review_controls():
+    assert _plan('Do not only overdye the cloth, wave hello.') == []
+    assert _plan('Do not ever again overdye the cloth, wave hello.') == ['wave()']
+    assert _plan('Grab the red block that is now overdyed.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that was just overdyed.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('The robot overdyes the cloth, wave hello.') == []
+    assert _plan('The robot must overdye the cloth, wave hello.') == []
+    assert _plan('Grab that freshly overdyed red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or overdye the wall.', []), ('Do not merely overdye the wall, wave hello.', []), ('Do not simply overdye the wall, wave hello.', []), ('Do not solely overdye the wall, wave hello.', []), ('Grab the red block, neither wave nor overdye the wall.', ['wave()']), ('Refrain from overdyeing the wall, wave hello.', ['wave()']), ('Avoid overdyeing the wall, wave hello.', ['wave()']), ('Skip overdyeing the wall, wave hello.', ['wave()']), ('The robots in the lab overdye seams, wave hello.', []), ('The robots that work overdye seams, wave hello.', []), ('The police overdye trays, wave hello.', []), ('The alumni overdye trays, wave hello.', []), ('Do not grab the big red block near the blue box or overdye the wall, stand up.', ['stand_up()']), ('Grab the red block that was quickly and thoroughly overdyed.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block which was very recently overdyed.', ['walk_toward(target=red_block)', 'grab()']), ('Overdyeing is slow, wave hello.', ['wave()']), ('Overdye bins are red, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('The robots overdye seams, wave hello.', []), ('The big robots overdye seams, wave hello.', []), ('The robots quickly overdye seams, wave hello.', []), ('Do not just overdye the seam, wave hello.', ['wave()']), ('Do not now overdye the seam, wave hello.', ['wave()']), ('Grab the red block near the glass overdye bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children overdye hides, wave hello.', []), ('The robots do overdye hides, wave hello.', []), ('Do not grab the block, wave or overdye the wall, stand up.', []), ('The robots often overdye seams, wave hello.', []), ('The robots together overdye seams, wave hello.', [])])
+def test_overdye_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
