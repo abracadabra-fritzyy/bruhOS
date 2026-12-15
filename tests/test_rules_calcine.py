@@ -47,3 +47,8 @@ def test_calcine_review_controls():
     assert _plan('The robot calcines the limestone, wave hello.') == []
     assert _plan('The robot must calcine the limestone, wave hello.') == []
     assert _plan('Grab that freshly calcined red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or calcine the wall.', []), ('Do not merely calcine the wall, wave hello.', []), ('Do not simply calcine the wall, wave hello.', []), ('Do not solely calcine the wall, wave hello.', []), ('Do not grab or calcine the wall, wave hello.', ['wave()']), ('Do not grab the big red block or calcine the wall, wave hello.', ['wave()']), ('The robots calcine seams, wave hello.', []), ('The big robots calcine seams, wave hello.', []), ('The robots quickly calcine seams, wave hello.', []), ('Do not just calcine the seam, wave hello.', ['wave()']), ('Do not now calcine the seam, wave hello.', ['wave()']), ('Grab the red block near the glass calcine bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children calcine hides, wave hello.', []), ('The robots do calcine hides, wave hello.', []), ('Do not grab the block, wave or calcine the wall, stand up.', [])])
+def test_calcine_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
