@@ -44,3 +44,8 @@ def test_fumigate_review_controls():
     assert _plan('Grab the red block that was just fumigated.') == ['walk_toward(target=red_block)', 'grab()']
     assert _plan('Grab the red block that got fumigated.') == ['walk_toward(target=red_block)', 'grab()']
     assert _plan('Never again fumigate the room, wave hello.') == ['wave()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robot fumigates the room, wave hello.', []), ('The robot must fumigate the room, wave hello.', []), ('My robot fumigates the room, wave hello.', []), ('Grab that freshly fumigated red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again fumigate the room, wave hello.', ['wave()']), ('Do not only fumigate the room, wave hello.', []), ('Grab the red block near the big shiny new red fumigate bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just fumigated.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now fumigated.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_fumigate_subject_and_demonstrative_controls(text, expected):
+    assert _plan(text) == expected
