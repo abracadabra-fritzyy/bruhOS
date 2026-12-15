@@ -52,3 +52,8 @@ def test_nitridize_review_controls():
 @pytest.mark.parametrize("text,expected", [('The robots nitridize seams, wave hello.', []), ('The big robots nitridize seams, wave hello.', []), ('The robots quickly nitridize seams, wave hello.', []), ('Do not just nitridize the seam, wave hello.', ['wave()']), ('Do not now nitridize the seam, wave hello.', ['wave()']), ('Grab the red block near the glass nitridize bin.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_nitridize_plural_subject_and_just_negation_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or nitridize the wall.', []), ('Do not merely nitridize the wall, wave hello.', []), ('Do not simply nitridize the wall, wave hello.', []), ('Do not grab or nitridize the wall, wave hello.', ['wave()']), ('Do not grab the big red block or nitridize the wall, wave hello.', ['wave()']), ('The robots nitridize seams, wave hello.', []), ('The big robots nitridize seams, wave hello.', []), ('The robots quickly nitridize seams, wave hello.', []), ('Do not just nitridize the seam, wave hello.', ['wave()']), ('Do not now nitridize the seam, wave hello.', ['wave()']), ('Grab the red block near the glass nitridize bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_nitridize_clause_boundary_and_merely_controls(text, expected):
+    assert _plan(text) == expected
