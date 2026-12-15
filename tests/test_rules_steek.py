@@ -1,0 +1,54 @@
+"""Steek instruction must not plan the rest and report success.
+
+No whitelist skill can steek, so planning the rest of the instruction
+would seal a successful episode for steeking that never happened. The
+planner must return no plan instead, while negated ("do not steek",
+"without steeking", coordinated "do not grab or steek"), noun/adjective
+uses -- including modified and compound ones ("the red shiny new bright
+big round small old steek bin", "my red steek bin", "the freshly steeked red block") --
+and passive descriptions ("the red block that was steeked", "was just
+steeked", "that got steeked", "that is getting steeked") plan exactly as
+before, and stop still wins. "Do not only steek ..." stays an
+instruction; "do not ever again steek ..." does not. The noun
+exemption never covers a subject verb phrase ("The robot steeks
+the sweater", "The robot must steek the sweater"), while the demonstrative form
+"Grab that freshly steeked red block" plans the grab.
+"""
+
+import pytest
+
+from bruhos.brain.adapters.rules import RulesPlanner
+from bruhos.sim.kinematic import SimBody
+
+
+def _plan(text):
+    return [str(c) for c in RulesPlanner().plan(text, SimBody().observe(), [])]
+
+
+@pytest.mark.parametrize("text", ['Steek the sweater and wave hello.', 'Steeking the sweater, grab the red block.', 'Grab the red block, then steek the sweater.', 'He steeks the sweater, wave hello.', 'Never wave, steek the sweater and grab the red block.', 'Steek the sweater, then stand up.'])
+def test_steek_instruction_plans_nothing(text):
+    assert _plan(text) == []
+
+
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not steek the sweater, wave hello.', ['wave()']), ('Without steeking the sweater, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never steek the sweater, wave hello.', ['wave()']), ('Do not ever steek the sweater, wave hello.', ['wave()']), ('Cannot steek the sweater, wave hello.', ['wave()']), ("Shouldn't steek the sweater, wave hello.", ['wave()']), ('Do not quickly steek the sweater, wave hello.', ['wave()']), ('Grab the red block near the steek bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red steek bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the freshly steeked red block.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red shiny new bright big round small old steek bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near my red steek bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was steeked.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was freshly steeked.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that got steeked.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that gets steeked every spring.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is getting steeked.', ['walk_toward(target=red_block)', 'grab()']), ('Do not grab or steek the sweater, stand up.', ['stand_up()']), ('Do not grab the big red block or steek the sweater, stand up.', ['stand_up()'])])
+def test_plain_negated_and_noun_controls_unchanged(text, expected):
+    assert _plan(text) == expected
+
+
+def test_stop_still_wins_over_steek():
+    assert _plan('Stop steeking the sweater.') == ['stop()']
+
+
+def test_steek_review_controls():
+    assert _plan('Do not only steek the sweater, wave hello.') == []
+    assert _plan('Do not ever again steek the sweater, wave hello.') == ['wave()']
+    assert _plan('Grab the red block that is now steeked.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that was just steeked.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('The robot steeks the sweater, wave hello.') == []
+    assert _plan('The robot must steek the sweater, wave hello.') == []
+    assert _plan('Grab that freshly steeked red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or steek the wall.', []), ('Do not merely steek the wall, wave hello.', []), ('Do not simply steek the wall, wave hello.', []), ('Do not solely steek the wall, wave hello.', []), ('Grab the red block, neither wave nor steek the wall.', ['wave()']), ('Refrain from steeking the wall, wave hello.', ['wave()']), ('Avoid steeking the wall, wave hello.', ['wave()']), ('Skip steeking the wall, wave hello.', ['wave()']), ('The robots in the lab steek seams, wave hello.', []), ('The robots that work steek seams, wave hello.', []), ('The police steek trays, wave hello.', []), ('The alumni steek trays, wave hello.', []), ('Do not grab the big red block near the blue box or steek the wall, stand up.', ['stand_up()']), ('Grab the red block that was quickly and thoroughly steeked.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block which was very recently steeked.', ['walk_toward(target=red_block)', 'grab()']), ('Steeking is slow, wave hello.', ['wave()']), ('Steek bins are red, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('The robots steek seams, wave hello.', []), ('The big robots steek seams, wave hello.', []), ('The robots quickly steek seams, wave hello.', []), ('Do not just steek the seam, wave hello.', ['wave()']), ('Do not now steek the seam, wave hello.', ['wave()']), ('Grab the red block near the glass steek bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children steek hides, wave hello.', []), ('The robots do steek hides, wave hello.', []), ('Do not grab the block, wave or steek the wall, stand up.', []), ('The robots often steek seams, wave hello.', []), ('The robots together steek seams, wave hello.', [])])
+def test_steek_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
