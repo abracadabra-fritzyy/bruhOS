@@ -47,3 +47,8 @@ def test_whipstitch_review_controls():
     assert _plan('The robot whipstitches the seam, wave hello.') == []
     assert _plan('The robot must whipstitch the seam, wave hello.') == []
     assert _plan('Grab that freshly whipstitched red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or whipstitch the wall.', []), ('Do not merely whipstitch the wall, wave hello.', []), ('Do not simply whipstitch the wall, wave hello.', []), ('Do not solely whipstitch the wall, wave hello.', []), ('Do not grab or whipstitch the wall, wave hello.', ['wave()']), ('Do not grab the big red block or whipstitch the wall, wave hello.', ['wave()']), ('The robots whipstitch seams, wave hello.', []), ('The big robots whipstitch seams, wave hello.', []), ('The robots quickly whipstitch seams, wave hello.', []), ('Do not just whipstitch the seam, wave hello.', ['wave()']), ('Do not now whipstitch the seam, wave hello.', ['wave()']), ('Grab the red block near the glass whipstitch bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children whipstitch hides, wave hello.', []), ('The robots do whipstitch hides, wave hello.', []), ('Do not grab the block, wave or whipstitch the wall, stand up.', [])])
+def test_whipstitch_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
