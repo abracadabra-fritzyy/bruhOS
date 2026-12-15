@@ -35,3 +35,8 @@ def test_plain_negated_and_noun_controls_unchanged(text, expected):
 
 def test_stop_still_wins_over_vernalize():
     assert _plan('Stop vernalizing the seedlings.') == ['stop()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robot vernalizes the seedlings, wave hello.', []), ('The robot must vernalize the seedlings, wave hello.', []), ('My robot vernalizes the seedlings, wave hello.', []), ('Grab that freshly vernalized red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again vernalize the seedlings, wave hello.', ['wave()']), ('Do not only vernalize the seedlings, wave hello.', []), ('Grab the red block near the big shiny new red vernalize bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just vernalized.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now vernalized.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_vernalize_subject_and_demonstrative_controls(text, expected):
+    assert _plan(text) == expected
