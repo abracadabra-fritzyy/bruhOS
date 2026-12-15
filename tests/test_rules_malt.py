@@ -1,0 +1,54 @@
+"""Malt instruction must not plan the rest and report success.
+
+No whitelist skill can malt, so planning the rest of the instruction
+would seal a successful episode for malting that never happened. The
+planner must return no plan instead, while negated ("do not malt",
+"without malting", coordinated "do not grab or malt"), noun/adjective
+uses -- including modified and compound ones ("the red shiny new bright
+big round small old malt bin", "my red malt bin", "the freshly malted red block") --
+and passive descriptions ("the red block that was malted", "was just
+malted", "that got malted", "that is getting malted") plan exactly as
+before, and stop still wins. "Do not only malt ..." stays an
+instruction; "do not ever again malt ..." does not. The noun
+exemption never covers a subject verb phrase ("The robot malts
+the barley", "The robot must malt the barley"), while the demonstrative form
+"Grab that freshly malted red block" plans the grab.
+"""
+
+import pytest
+
+from bruhos.brain.adapters.rules import RulesPlanner
+from bruhos.sim.kinematic import SimBody
+
+
+def _plan(text):
+    return [str(c) for c in RulesPlanner().plan(text, SimBody().observe(), [])]
+
+
+@pytest.mark.parametrize("text", ['Malt the barley and wave hello.', 'Malting the barley, grab the red block.', 'Grab the red block, then malt the barley.', 'He malts the barley, wave hello.', 'Never wave, malt the barley and grab the red block.', 'Malt the barley, then stand up.'])
+def test_malt_instruction_plans_nothing(text):
+    assert _plan(text) == []
+
+
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not malt the barley, wave hello.', ['wave()']), ('Without malting the barley, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never malt the barley, wave hello.', ['wave()']), ('Do not ever malt the barley, wave hello.', ['wave()']), ('Cannot malt the barley, wave hello.', ['wave()']), ("Shouldn't malt the barley, wave hello.", ['wave()']), ('Do not quickly malt the barley, wave hello.', ['wave()']), ('Grab the red block near the malt bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red malt bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the freshly malted red block.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red shiny new bright big round small old malt bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near my red malt bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was malted.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was freshly malted.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that got malted.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that gets malted every spring.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is getting malted.', ['walk_toward(target=red_block)', 'grab()']), ('Do not grab or malt the barley, stand up.', ['stand_up()']), ('Do not grab the big red block or malt the barley, stand up.', ['stand_up()'])])
+def test_plain_negated_and_noun_controls_unchanged(text, expected):
+    assert _plan(text) == expected
+
+
+def test_stop_still_wins_over_malt():
+    assert _plan('Stop malting the barley.') == ['stop()']
+
+
+def test_malt_review_controls():
+    assert _plan('Do not only malt the barley, wave hello.') == []
+    assert _plan('Do not ever again malt the barley, wave hello.') == ['wave()']
+    assert _plan('Grab the red block that is now malted.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that was just malted.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('The robot malts the barley, wave hello.') == []
+    assert _plan('The robot must malt the barley, wave hello.') == []
+    assert _plan('Grab that freshly malted red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or malt the wall.', []), ('Do not merely malt the wall, wave hello.', []), ('Do not simply malt the wall, wave hello.', []), ('Do not solely malt the wall, wave hello.', []), ('Grab the red block, neither wave nor malt the wall.', ['wave()']), ('Refrain from malting the wall, wave hello.', ['wave()']), ('Avoid malting the wall, wave hello.', ['wave()']), ('Skip malting the wall, wave hello.', ['wave()']), ('The robots in the lab malt seams, wave hello.', []), ('The robots that work malt seams, wave hello.', []), ('The police malt trays, wave hello.', []), ('The alumni malt trays, wave hello.', []), ('Do not grab the big red block near the blue box or malt the wall, stand up.', ['stand_up()']), ('Grab the red block that was quickly and thoroughly malted.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block which was very recently malted.', ['walk_toward(target=red_block)', 'grab()']), ('Malting is slow, wave hello.', ['wave()']), ('Malt bins are red, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('The robots malt seams, wave hello.', []), ('The big robots malt seams, wave hello.', []), ('The robots quickly malt seams, wave hello.', []), ('Do not just malt the seam, wave hello.', ['wave()']), ('Do not now malt the seam, wave hello.', ['wave()']), ('Grab the red block near the glass malt bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children malt hides, wave hello.', []), ('The robots do malt hides, wave hello.', []), ('Do not grab the block, wave or malt the wall, stand up.', []), ('The robots often malt seams, wave hello.', []), ('The robots together malt seams, wave hello.', [])])
+def test_malt_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
