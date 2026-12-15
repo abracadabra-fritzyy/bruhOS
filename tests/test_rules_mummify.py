@@ -32,3 +32,11 @@ def test_plain_negated_and_noun_controls_unchanged(text, expected):
 
 def test_stop_still_wins_over_mummify():
     assert _plan('Stop mummifying the body.') == ['stop()']
+
+def test_mummify_review_controls():
+    assert _plan('Do not only mummify the wall, wave hello.') == []
+    assert _plan('Do not ever again mummify the wall, wave hello.') == ['wave()']
+    assert _plan('Grab the red block near the red shiny new bright mummify bin.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that is now mummified.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that was just mummified.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that got mummified.') == ['walk_toward(target=red_block)', 'grab()']
