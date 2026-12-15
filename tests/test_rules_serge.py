@@ -54,3 +54,8 @@ def test_serge_subject_and_demonstrative_controls(text, expected):
 @pytest.mark.parametrize("text,expected", [('The robots serge seams, wave hello.', []), ('The big robots serge seams, wave hello.', []), ('The robots quickly serge seams, wave hello.', []), ('Do not just serge the seam, wave hello.', ['wave()']), ('Do not now serge the seam, wave hello.', ['wave()']), ('Grab the red block near the glass serge bin.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_serge_plural_subject_and_just_negation_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or serge the wall.', []), ('Do not merely serge the wall, wave hello.', []), ('Do not simply serge the wall, wave hello.', []), ('Do not grab or serge the wall, wave hello.', ['wave()']), ('Do not grab the big red block or serge the wall, wave hello.', ['wave()']), ('The robots serge seams, wave hello.', []), ('The big robots serge seams, wave hello.', []), ('The robots quickly serge seams, wave hello.', []), ('Do not just serge the seam, wave hello.', ['wave()']), ('Do not now serge the seam, wave hello.', ['wave()']), ('Grab the red block near the glass serge bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_serge_clause_boundary_and_merely_controls(text, expected):
+    assert _plan(text) == expected
