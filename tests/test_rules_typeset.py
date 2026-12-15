@@ -47,3 +47,8 @@ def test_typeset_review_controls():
     assert _plan('The robot typesets the page, wave hello.') == []
     assert _plan('The robot must typeset the page, wave hello.') == []
     assert _plan('Grab that freshly typeset red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or typeset the wall.', []), ('Do not merely typeset the wall, wave hello.', []), ('Do not simply typeset the wall, wave hello.', []), ('Do not grab or typeset the wall, wave hello.', ['wave()']), ('Do not grab the big red block or typeset the wall, wave hello.', ['wave()']), ('The robots typeset seams, wave hello.', []), ('The big robots typeset seams, wave hello.', []), ('The robots quickly typeset seams, wave hello.', []), ('Do not just typeset the seam, wave hello.', ['wave()']), ('Do not now typeset the seam, wave hello.', ['wave()']), ('Grab the red block near the glass typeset bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_typeset_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
