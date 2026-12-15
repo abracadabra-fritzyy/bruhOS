@@ -47,3 +47,8 @@ def test_devein_review_controls():
     assert _plan('The robot deveins the shrimp, wave hello.') == []
     assert _plan('The robot must devein the shrimp, wave hello.') == []
     assert _plan('Grab that freshly deveined red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or devein the wall.', []), ('Do not merely devein the wall, wave hello.', []), ('Do not simply devein the wall, wave hello.', []), ('Do not grab or devein the wall, wave hello.', ['wave()']), ('Do not grab the big red block or devein the wall, wave hello.', ['wave()']), ('The robots devein seams, wave hello.', []), ('The big robots devein seams, wave hello.', []), ('The robots quickly devein seams, wave hello.', []), ('Do not just devein the seam, wave hello.', ['wave()']), ('Do not now devein the seam, wave hello.', ['wave()']), ('Grab the red block near the glass devein bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_devein_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
