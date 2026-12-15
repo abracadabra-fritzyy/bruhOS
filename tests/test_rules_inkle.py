@@ -1,0 +1,54 @@
+"""Inkle instruction must not plan the rest and report success.
+
+No whitelist skill can inkle, so planning the rest of the instruction
+would seal a successful episode for inkling that never happened. The
+planner must return no plan instead, while negated ("do not inkle",
+"without inkling", coordinated "do not grab or inkle"), noun/adjective
+uses -- including modified and compound ones ("the red shiny new bright
+big round small old inkle bin", "my red inkle bin", "the freshly inkled red block") --
+and passive descriptions ("the red block that was inkled", "was just
+inkled", "that got inkled", "that is getting inkled") plan exactly as
+before, and stop still wins. "Do not only inkle ..." stays an
+instruction; "do not ever again inkle ..." does not. The noun
+exemption never covers a subject verb phrase ("The robot inkles
+the band", "The robot must inkle the band"), while the demonstrative form
+"Grab that freshly inkled red block" plans the grab.
+"""
+
+import pytest
+
+from bruhos.brain.adapters.rules import RulesPlanner
+from bruhos.sim.kinematic import SimBody
+
+
+def _plan(text):
+    return [str(c) for c in RulesPlanner().plan(text, SimBody().observe(), [])]
+
+
+@pytest.mark.parametrize("text", ['Inkle the band and wave hello.', 'Inkling the band, grab the red block.', 'Grab the red block, then inkle the band.', 'He inkles the band, wave hello.', 'Never wave, inkle the band and grab the red block.', 'Inkle the band, then stand up.'])
+def test_inkle_instruction_plans_nothing(text):
+    assert _plan(text) == []
+
+
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not inkle the band, wave hello.', ['wave()']), ('Without inkling the band, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never inkle the band, wave hello.', ['wave()']), ('Do not ever inkle the band, wave hello.', ['wave()']), ('Cannot inkle the band, wave hello.', ['wave()']), ("Shouldn't inkle the band, wave hello.", ['wave()']), ('Do not quickly inkle the band, wave hello.', ['wave()']), ('Grab the red block near the inkle bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red inkle bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the freshly inkled red block.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red shiny new bright big round small old inkle bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near my red inkle bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was inkled.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was freshly inkled.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that got inkled.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that gets inkled every spring.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is getting inkled.', ['walk_toward(target=red_block)', 'grab()']), ('Do not grab or inkle the band, stand up.', ['stand_up()']), ('Do not grab the big red block or inkle the band, stand up.', ['stand_up()'])])
+def test_plain_negated_and_noun_controls_unchanged(text, expected):
+    assert _plan(text) == expected
+
+
+def test_stop_still_wins_over_inkle():
+    assert _plan('Stop inkling the band.') == ['stop()']
+
+
+def test_inkle_review_controls():
+    assert _plan('Do not only inkle the band, wave hello.') == []
+    assert _plan('Do not ever again inkle the band, wave hello.') == ['wave()']
+    assert _plan('Grab the red block that is now inkled.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that was just inkled.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('The robot inkles the band, wave hello.') == []
+    assert _plan('The robot must inkle the band, wave hello.') == []
+    assert _plan('Grab that freshly inkled red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or inkle the wall.', []), ('Do not merely inkle the wall, wave hello.', []), ('Do not simply inkle the wall, wave hello.', []), ('Do not solely inkle the wall, wave hello.', []), ('Grab the red block, neither wave nor inkle the wall.', ['wave()']), ('Refrain from inkling the wall, wave hello.', ['wave()']), ('Avoid inkling the wall, wave hello.', ['wave()']), ('Skip inkling the wall, wave hello.', ['wave()']), ('The robots in the lab inkle seams, wave hello.', []), ('The robots that work inkle seams, wave hello.', []), ('The police inkle trays, wave hello.', []), ('The alumni inkle trays, wave hello.', []), ('Do not grab the big red block near the blue box or inkle the wall, stand up.', ['stand_up()']), ('Grab the red block that was quickly and thoroughly inkled.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block which was very recently inkled.', ['walk_toward(target=red_block)', 'grab()']), ('Inkling is slow, wave hello.', ['wave()']), ('Inkle bins are red, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('The robots inkle seams, wave hello.', []), ('The big robots inkle seams, wave hello.', []), ('The robots quickly inkle seams, wave hello.', []), ('Do not just inkle the seam, wave hello.', ['wave()']), ('Do not now inkle the seam, wave hello.', ['wave()']), ('Grab the red block near the glass inkle bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children inkle hides, wave hello.', []), ('The robots do inkle hides, wave hello.', []), ('Do not grab the block, wave or inkle the wall, stand up.', []), ('The robots often inkle seams, wave hello.', []), ('The robots together inkle seams, wave hello.', []), ('Grab the red block near the inkles.', ['walk_toward(target=red_block)', 'grab()']), ('Get the interlining inkled, wave hello.', []), ('Do a inkle wave.', []), ('Do not grab and inkle the wall, wave hello.', ['wave()']), ('Do not under any circumstances inkle the wall, wave hello.', ['wave()']), ('In kle the wall and wave hello.', []), ('Do not in kle the wall, wave hello.', ['wave()']), ('Grab the red block and use the inkle on it.', []), ('Grab the red block and apply the inkle to it.', []), ('Wave hello and pour the inkle on the block.', []), ('Grab the red block near the inkle on the table.', ['walk_toward(target=red_block)', 'grab()']), ('Inkle is slow, wave hello.', ['wave()']), ('Inkle coat is red, wave hello.', ['wave()']), ('The robots in the big red old lab inkle seams, wave hello.', []), ('The robots that work in the big lab inkle seams, wave hello.', []), ('Grab the red block inkled yesterday.', ['walk_toward(target=red_block)', 'grab()']), ('Get the red block inkled, wave hello.', []), ('Grab the red block that remains inkled.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that seems inkled.', ['walk_toward(target=red_block)', 'grab()']), ('Do not grab or wave or inkle the wall, stand up.', ['stand_up()']), ('Do not grab, wave, or inkle the wall, stand up.', ['stand_up()']), ('No more inkling, wave hello.', ['wave()']), ('Instead of inkling, wave hello.', ['wave()']), ('Rather than inkle the wall, wave hello.', ['wave()']), ('Instead of waving, inkle the wall.', []), ('Inkle-free boards are red, wave hello.', ['wave()']), ('Inkling the board is slow, wave hello.', ['wave()']), ('Inkling seams takes time, wave hello.', ['wave()']), ('Inkling the board, grab the red block.', []), ('Ink-le the wall and wave hello.', [])])
+def test_inkle_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
