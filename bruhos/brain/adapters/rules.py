@@ -27,26 +27,24 @@ def _c(skill: str, **args: Any) -> SkillCall:
     return SkillCall(skill, args)
 
 
-def _lock(s: str) -> bool:
-    """True for a lock instruction no skill can express.
+def _hammer(s: str) -> bool:
+    """True for a hammer instruction no skill can express.
 
-    No whitelist skill can lock: wave/walk_toward/grab/kick/follow_line/
-    stand_up/release take no lock argument, and none of them alone
+    No whitelist skill can hammer: wave/walk_toward/grab/kick/follow_line/
+    stand_up/release take no hammer argument, and none of them alone
     does it, so planning the plain action would report success for
-    locking that never happened. A marker negated directly before it
-    ("do not lock", "without locking", "never lock", allowing only
+    hammering that never happened. A marker negated directly before it
+    ("do not hammer", "without hammering", "never hammer", allowing only
     "ever"/"please"/an -ly adverb between) is not it; a negator from an
     earlier clause does not negate it. A noun/adjective use (see the
-    controls in tests/test_rules_lock.py) is not an instruction either.
+    controls in tests/test_rules_hammer.py) is not an instruction either.
     """
-    for m in re.finditer(r"\b(?:lock|locks|locking|locked)\b", s):
+    for m in re.finditer(r"\b(?:hammer|hammers|hammering|hammered)\b", s):
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t|shouldn t|mustn t|doesn t|isn t|aren t|wasn t|weren t|hasn t|haven t|hadn t)"
                      r"\s+(?:(?:ever|please|\w+ly)\s+)*$", s[:m.start()]):
             continue
-        if (m.group() in ('lock', 'locks', 'locked') and re.search(r"\b(?:a|an|the|door)\s+$", s[:m.start()])):
-            continue  # noun/adjective/compound use, not a lock instruction
-        if m.group() == 'lock' and re.match(r"\s+(?:screen)\b", s[m.end():]):
-            continue  # compound noun use (lock screen), not a lock instruction
+        if (m.group() in ('hammer', 'hammers', 'hammered') and re.search(r"\b(?:a|an|the|claw)\s+$", s[:m.start()])):
+            continue  # noun/adjective/compound use, not a hammer instruction
         return True
     return False
 
@@ -61,7 +59,7 @@ class RulesPlanner(Planner):
 
         if has("stop", "halt", "freeze"):
             return [_c("stop")]
-        if _lock(s):
+        if _hammer(s):
             return []
         if has("stand up", "get up", "get back up"):
             return [_c("stand_up")]
