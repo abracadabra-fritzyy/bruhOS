@@ -52,3 +52,8 @@ def test_screed_review_controls():
 @pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or screed the wall.', []), ('Do not merely screed the wall, wave hello.', []), ('Do not simply screed the wall, wave hello.', []), ('Do not grab or screed the wall, wave hello.', ['wave()']), ('Do not grab the big red block or screed the wall, wave hello.', ['wave()']), ('The robots screed seams, wave hello.', []), ('The big robots screed seams, wave hello.', []), ('The robots quickly screed seams, wave hello.', []), ('Do not just screed the seam, wave hello.', ['wave()']), ('Do not now screed the seam, wave hello.', ['wave()']), ('Grab the red block near the glass screed bin.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_screed_plural_subject_clause_boundary_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('The children screed oysters, wave hello.', []), ('The people screed seams, wave hello.', []), ('Do not grab the block, wave or screed the wall, stand up.', []), ('Grab the red block near the red shiny new bright big round small old heavy screed bin.', ['walk_toward(target=red_block)', 'grab()']), ('Do not grab the big red block or screed the wall, wave hello.', ['wave()']), ('Do not wave or screed the wall, stand up.', ['stand_up()'])])
+def test_screed_irregular_plural_comma_clause_modifier_cap(text, expected):
+    assert _plan(text) == expected
