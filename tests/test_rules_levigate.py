@@ -47,3 +47,8 @@ def test_levigate_review_controls():
     assert _plan('The robot levigates the powder, wave hello.') == []
     assert _plan('The robot must levigate the powder, wave hello.') == []
     assert _plan('Grab that freshly levigated red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or levigate the wall.', []), ('Do not merely levigate the wall, wave hello.', []), ('Do not simply levigate the wall, wave hello.', []), ('Do not solely levigate the wall, wave hello.', []), ('Do not grab or levigate the wall, wave hello.', ['wave()']), ('Do not grab the big red block or levigate the wall, wave hello.', ['wave()']), ('The robots levigate seams, wave hello.', []), ('The big robots levigate seams, wave hello.', []), ('The robots quickly levigate seams, wave hello.', []), ('Do not just levigate the seam, wave hello.', ['wave()']), ('Do not now levigate the seam, wave hello.', ['wave()']), ('Grab the red block near the glass levigate bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children levigate hides, wave hello.', []), ('The robots do levigate hides, wave hello.', []), ('Do not grab the block, wave or levigate the wall, stand up.', [])])
+def test_levigate_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
