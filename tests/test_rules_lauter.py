@@ -47,3 +47,8 @@ def test_lauter_review_controls():
     assert _plan('The robot lauters the mash, wave hello.') == []
     assert _plan('The robot must lauter the mash, wave hello.') == []
     assert _plan('Grab that freshly lautered red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or lauter the wall.', []), ('Do not merely lauter the wall, wave hello.', []), ('Do not simply lauter the wall, wave hello.', []), ('Do not solely lauter the wall, wave hello.', []), ('Do not grab or lauter the wall, wave hello.', ['wave()']), ('Do not grab the big red block or lauter the wall, wave hello.', ['wave()']), ('Grab the red block, neither wave nor lauter the wall.', ['walk_toward(target=red_block)', 'grab()']), ('Refrain from lautering the wall, wave hello.', ['wave()']), ('Avoid lautering the wall, wave hello.', ['wave()']), ('Skip lautering the wall, wave hello.', ['wave()']), ('The robots lauter seams, wave hello.', []), ('The big robots lauter seams, wave hello.', []), ('The robots quickly lauter seams, wave hello.', []), ('Do not just lauter the seam, wave hello.', ['wave()']), ('Do not now lauter the seam, wave hello.', ['wave()']), ('Grab the red block near the glass lauter bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children lauter hides, wave hello.', []), ('The robots do lauter hides, wave hello.', []), ('Do not grab the block, wave or lauter the wall, stand up.', [])])
+def test_lauter_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
