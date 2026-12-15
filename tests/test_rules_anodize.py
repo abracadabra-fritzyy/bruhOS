@@ -32,3 +32,14 @@ def test_plain_negated_and_noun_controls_unchanged(text, expected):
 
 def test_stop_still_wins_over_anodize():
     assert _plan('Stop anodizing the metal.') == ['stop()']
+
+def test_anodize_review_controls():
+    assert _plan('Do not only anodize the wall, wave hello.') == []
+    assert _plan('Do not ever again anodize the wall, wave hello.') == ['wave()']
+    assert _plan('Grab the red block near the red shiny new bright anodize bin.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that is now anodized.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that was just anodized.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that got anodized.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Anodise the panel and wave hello.') == []
+    assert _plan('Anodising the panel, grab the red block.') == []
+    assert _plan('Grab the red block that was anodised.') == ['walk_toward(target=red_block)', 'grab()']
