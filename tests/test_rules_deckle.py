@@ -1,0 +1,54 @@
+"""Deckle instruction must not plan the rest and report success.
+
+No whitelist skill can deckle, so planning the rest of the instruction
+would seal a successful episode for deckling that never happened. The
+planner must return no plan instead, while negated ("do not deckle",
+"without deckling", coordinated "do not grab or deckle"), noun/adjective
+uses -- including modified and compound ones ("the red shiny new bright
+big round small old deckle bin", "my red deckle bin", "the freshly deckled red block") --
+and passive descriptions ("the red block that was deckled", "was just
+deckled", "that got deckled", "that is getting deckled") plan exactly as
+before, and stop still wins. "Do not only deckle ..." stays an
+instruction; "do not ever again deckle ..." does not. The noun
+exemption never covers a subject verb phrase ("The robot deckles
+the sheet", "The robot must deckle the sheet"), while the demonstrative form
+"Grab that freshly deckled red block" plans the grab.
+"""
+
+import pytest
+
+from bruhos.brain.adapters.rules import RulesPlanner
+from bruhos.sim.kinematic import SimBody
+
+
+def _plan(text):
+    return [str(c) for c in RulesPlanner().plan(text, SimBody().observe(), [])]
+
+
+@pytest.mark.parametrize("text", ['Deckle the sheet and wave hello.', 'Deckling the sheet, grab the red block.', 'Grab the red block, then deckle the sheet.', 'He deckles the sheet, wave hello.', 'Never wave, deckle the sheet and grab the red block.', 'Deckle the sheet, then stand up.'])
+def test_deckle_instruction_plans_nothing(text):
+    assert _plan(text) == []
+
+
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not deckle the sheet, wave hello.', ['wave()']), ('Without deckling the sheet, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never deckle the sheet, wave hello.', ['wave()']), ('Do not ever deckle the sheet, wave hello.', ['wave()']), ('Cannot deckle the sheet, wave hello.', ['wave()']), ("Shouldn't deckle the sheet, wave hello.", ['wave()']), ('Do not quickly deckle the sheet, wave hello.', ['wave()']), ('Grab the red block near the deckle bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red deckle bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the freshly deckled red block.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red shiny new bright big round small old deckle bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near my red deckle bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was deckled.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was freshly deckled.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that got deckled.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that gets deckled every spring.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is getting deckled.', ['walk_toward(target=red_block)', 'grab()']), ('Do not grab or deckle the sheet, stand up.', ['stand_up()']), ('Do not grab the big red block or deckle the sheet, stand up.', ['stand_up()'])])
+def test_plain_negated_and_noun_controls_unchanged(text, expected):
+    assert _plan(text) == expected
+
+
+def test_stop_still_wins_over_deckle():
+    assert _plan('Stop deckling the sheet.') == ['stop()']
+
+
+def test_deckle_review_controls():
+    assert _plan('Do not only deckle the sheet, wave hello.') == []
+    assert _plan('Do not ever again deckle the sheet, wave hello.') == ['wave()']
+    assert _plan('Grab the red block that is now deckled.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that was just deckled.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('The robot deckles the sheet, wave hello.') == []
+    assert _plan('The robot must deckle the sheet, wave hello.') == []
+    assert _plan('Grab that freshly deckled red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or deckle the wall.', []), ('Do not merely deckle the wall, wave hello.', []), ('Do not simply deckle the wall, wave hello.', []), ('Do not solely deckle the wall, wave hello.', []), ('Grab the red block, neither wave nor deckle the wall.', ['wave()']), ('Refrain from deckling the wall, wave hello.', ['wave()']), ('Avoid deckling the wall, wave hello.', ['wave()']), ('Skip deckling the wall, wave hello.', ['wave()']), ('The robots in the lab deckle seams, wave hello.', []), ('The robots that work deckle seams, wave hello.', []), ('The police deckle trays, wave hello.', []), ('The alumni deckle trays, wave hello.', []), ('Do not grab the big red block near the blue box or deckle the wall, stand up.', ['stand_up()']), ('Grab the red block that was quickly and thoroughly deckled.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block which was very recently deckled.', ['walk_toward(target=red_block)', 'grab()']), ('Deckling is slow, wave hello.', ['wave()']), ('Deckle bins are red, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('The robots deckle seams, wave hello.', []), ('The big robots deckle seams, wave hello.', []), ('The robots quickly deckle seams, wave hello.', []), ('Do not just deckle the seam, wave hello.', ['wave()']), ('Do not now deckle the seam, wave hello.', ['wave()']), ('Grab the red block near the glass deckle bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children deckle hides, wave hello.', []), ('The robots do deckle hides, wave hello.', []), ('Do not grab the block, wave or deckle the wall, stand up.', []), ('The robots often deckle seams, wave hello.', []), ('The robots together deckle seams, wave hello.', [])])
+def test_deckle_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
