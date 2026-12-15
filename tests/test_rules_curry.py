@@ -47,3 +47,8 @@ def test_curry_review_controls():
     assert _plan('The robot curries the leather, wave hello.') == []
     assert _plan('The robot must curry the leather, wave hello.') == []
     assert _plan('Grab that freshly curried red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or curry the wall.', []), ('Do not merely curry the wall, wave hello.', []), ('Do not simply curry the wall, wave hello.', []), ('Do not solely curry the wall, wave hello.', []), ('Do not grab or curry the wall, wave hello.', ['wave()']), ('Do not grab the big red block or curry the wall, wave hello.', ['wave()']), ('The robots curry seams, wave hello.', []), ('The big robots curry seams, wave hello.', []), ('The robots quickly curry seams, wave hello.', []), ('Do not just curry the seam, wave hello.', ['wave()']), ('Do not now curry the seam, wave hello.', ['wave()']), ('Grab the red block near the glass curry bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children curry hides, wave hello.', []), ('The robots do curry hides, wave hello.', []), ('Do not grab the block, wave or curry the wall, stand up.', [])])
+def test_curry_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
