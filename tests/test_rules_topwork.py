@@ -44,3 +44,8 @@ def test_topwork_review_controls():
     assert _plan('Grab the red block that was just topworked.') == ['walk_toward(target=red_block)', 'grab()']
     assert _plan('Grab the red block that got topworked.') == ['walk_toward(target=red_block)', 'grab()']
     assert _plan('Never again topwork the tree, wave hello.') == ['wave()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robot topworks the panel, wave hello.', []), ('The robot must topwork the panel, wave hello.', []), ('My robot topworks the panel, wave hello.', []), ('Grab that freshly topworked red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again topwork the panel, wave hello.', ['wave()']), ('Do not only topwork the panel, wave hello.', []), ('Grab the red block near the big shiny new red topwork bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just topworked.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now topworked.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_topwork_subject_and_demonstrative_controls(text, expected):
+    assert _plan(text) == expected
