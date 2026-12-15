@@ -47,3 +47,8 @@ def test_deboss_review_controls():
     assert _plan('The robot debosses the card, wave hello.') == []
     assert _plan('The robot must deboss the card, wave hello.') == []
     assert _plan('Grab that freshly debossed red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or deboss the wall.', []), ('Do not merely deboss the wall, wave hello.', []), ('Do not simply deboss the wall, wave hello.', []), ('Do not grab or deboss the wall, wave hello.', ['wave()']), ('Do not grab the big red block or deboss the wall, wave hello.', ['wave()']), ('The robots deboss seams, wave hello.', []), ('The big robots deboss seams, wave hello.', []), ('The robots quickly deboss seams, wave hello.', []), ('Do not just deboss the seam, wave hello.', ['wave()']), ('Do not now deboss the seam, wave hello.', ['wave()']), ('Grab the red block near the glass deboss bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_deboss_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
