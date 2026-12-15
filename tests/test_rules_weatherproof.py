@@ -32,3 +32,14 @@ def test_plain_negated_and_noun_controls_unchanged(text, expected):
 
 def test_stop_still_wins_over_weatherproof():
     assert _plan('Stop weatherproofing the deck.') == ['stop()']
+
+def test_weatherproof_review_controls():
+    assert _plan('Do not only weatherproof the wall, wave hello.') == []
+    assert _plan('Do not ever again weatherproof the wall, wave hello.') == ['wave()']
+    assert _plan('Grab the red block near the red shiny new bright weatherproof bin.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that is now weatherproofed.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that was just weatherproofed.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that got weatherproofed.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Weather-proof the wall and wave hello.') == []
+    assert _plan('Weather-proofing the wall, grab the red block.') == []
+    assert _plan('Grab the red block that was weather-proofed.') == ['walk_toward(target=red_block)', 'grab()']
