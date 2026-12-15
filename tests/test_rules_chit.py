@@ -47,3 +47,8 @@ def test_chit_review_controls():
     assert _plan('The robot chits the potatoes, wave hello.') == []
     assert _plan('The robot must chit the potatoes, wave hello.') == []
     assert _plan('Grab that freshly chitted red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robots chit seams, wave hello.', []), ('The big robots chit seams, wave hello.', []), ('The robots quickly chit seams, wave hello.', []), ('Do not just chit the seam, wave hello.', ['wave()']), ('Do not now chit the seam, wave hello.', ['wave()']), ('Grab the red block near the glass chit bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_chit_plural_subject_and_just_negation_controls(text, expected):
+    assert _plan(text) == expected
