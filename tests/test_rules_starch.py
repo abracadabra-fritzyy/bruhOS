@@ -40,3 +40,8 @@ def test_stop_still_wins_over_starch():
 @pytest.mark.parametrize("text,expected", [('The robot starches the shirt, wave hello.', []), ('The robot must starch the shirt, wave hello.', []), ('My robot starches the shirt, wave hello.', []), ('Grab that freshly starched red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again starch the shirt, wave hello.', ['wave()']), ('Do not only starch the shirt, wave hello.', []), ('Grab the red block near the big shiny new red starch bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just starched.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now starched.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_starch_subject_and_demonstrative_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or starch the wall.', []), ('Do not merely starch the wall, wave hello.', []), ('Do not simply starch the wall, wave hello.', []), ('Do not grab or starch the wall, wave hello.', ['wave()']), ('Do not grab the big red block or starch the wall, wave hello.', ['wave()']), ('The robots starch seams, wave hello.', []), ('The big robots starch seams, wave hello.', []), ('The robots quickly starch seams, wave hello.', []), ('Do not just starch the seam, wave hello.', ['wave()']), ('Do not now starch the seam, wave hello.', ['wave()']), ('Grab the red block near the glass starch bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_starch_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
