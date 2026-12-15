@@ -47,3 +47,8 @@ def test_liquate_review_controls():
     assert _plan('The robot liquates the alloy, wave hello.') == []
     assert _plan('The robot must liquate the alloy, wave hello.') == []
     assert _plan('Grab that freshly liquated red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or liquate the wall.', []), ('Do not merely liquate the wall, wave hello.', []), ('Do not simply liquate the wall, wave hello.', []), ('Do not solely liquate the wall, wave hello.', []), ('Do not grab or liquate the wall, wave hello.', ['wave()']), ('Do not grab the big red block or liquate the wall, wave hello.', ['wave()']), ('Grab the red block, neither wave nor liquate the wall.', ['walk_toward(target=red_block)', 'grab()']), ('Refrain from liquating the wall, wave hello.', ['wave()']), ('Avoid liquating the wall, wave hello.', ['wave()']), ('Skip liquating the wall, wave hello.', ['wave()']), ('The robots liquate seams, wave hello.', []), ('The big robots liquate seams, wave hello.', []), ('The robots quickly liquate seams, wave hello.', []), ('Do not just liquate the seam, wave hello.', ['wave()']), ('Do not now liquate the seam, wave hello.', ['wave()']), ('Grab the red block near the glass liquate bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children liquate hides, wave hello.', []), ('The robots do liquate hides, wave hello.', []), ('Do not grab the block, wave or liquate the wall, stand up.', [])])
+def test_liquate_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
