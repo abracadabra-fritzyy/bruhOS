@@ -47,3 +47,8 @@ def test_watermark_review_controls():
     assert _plan('The robot watermarks the paper, wave hello.') == []
     assert _plan('The robot must watermark the paper, wave hello.') == []
     assert _plan('Grab that freshly watermarked red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or watermark the wall.', []), ('Do not merely watermark the wall, wave hello.', []), ('Do not simply watermark the wall, wave hello.', []), ('Do not solely watermark the wall, wave hello.', []), ('Do not grab or watermark the wall, wave hello.', ['wave()']), ('Do not grab the big red block or watermark the wall, wave hello.', ['wave()']), ('The robots watermark seams, wave hello.', []), ('The big robots watermark seams, wave hello.', []), ('The robots quickly watermark seams, wave hello.', []), ('Do not just watermark the seam, wave hello.', ['wave()']), ('Do not now watermark the seam, wave hello.', ['wave()']), ('Grab the red block near the glass watermark bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children watermark hides, wave hello.', []), ('The robots do watermark hides, wave hello.', []), ('Do not grab the block, wave or watermark the wall, stand up.', [])])
+def test_watermark_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
