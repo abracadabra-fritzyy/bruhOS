@@ -47,3 +47,8 @@ def test_miter_review_controls():
     assert _plan('The robot miters the boards, wave hello.') == []
     assert _plan('The robot must miter the boards, wave hello.') == []
     assert _plan('Grab that freshly mitered red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or miter the wall.', []), ('Do not merely miter the wall, wave hello.', []), ('Do not simply miter the wall, wave hello.', []), ('Do not grab or miter the wall, wave hello.', ['wave()']), ('Do not grab the big red block or miter the wall, wave hello.', ['wave()']), ('The robots miter seams, wave hello.', []), ('The big robots miter seams, wave hello.', []), ('The robots quickly miter seams, wave hello.', []), ('Do not just miter the seam, wave hello.', ['wave()']), ('Do not now miter the seam, wave hello.', ['wave()']), ('Grab the red block near the glass miter bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_miter_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
