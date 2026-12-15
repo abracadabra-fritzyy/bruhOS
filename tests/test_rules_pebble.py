@@ -47,3 +47,8 @@ def test_pebble_review_controls():
     assert _plan('The robot pebbles the leather, wave hello.') == []
     assert _plan('The robot must pebble the leather, wave hello.') == []
     assert _plan('Grab that freshly pebbled red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or pebble the wall.', []), ('Do not merely pebble the wall, wave hello.', []), ('Do not simply pebble the wall, wave hello.', []), ('Do not solely pebble the wall, wave hello.', []), ('Do not grab or pebble the wall, wave hello.', ['wave()']), ('Do not grab the big red block or pebble the wall, wave hello.', ['wave()']), ('The robots pebble seams, wave hello.', []), ('The big robots pebble seams, wave hello.', []), ('The robots quickly pebble seams, wave hello.', []), ('Do not just pebble the seam, wave hello.', ['wave()']), ('Do not now pebble the seam, wave hello.', ['wave()']), ('Grab the red block near the glass pebble bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children pebble hides, wave hello.', []), ('The robots do pebble hides, wave hello.', []), ('Do not grab the block, wave or pebble the wall, stand up.', [])])
+def test_pebble_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
