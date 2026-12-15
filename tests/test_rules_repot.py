@@ -47,3 +47,8 @@ def test_repot_review_controls():
     assert _plan('The robot repots the plant, wave hello.') == []
     assert _plan('The robot must repot the plant, wave hello.') == []
     assert _plan('Grab that freshly repotted red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or repot the wall.', []), ('Do not merely repot the wall, wave hello.', []), ('Do not simply repot the wall, wave hello.', []), ('Do not grab or repot the wall, wave hello.', ['wave()']), ('Do not grab the big red block or repot the wall, wave hello.', ['wave()']), ('The robots repot seams, wave hello.', []), ('The big robots repot seams, wave hello.', []), ('The robots quickly repot seams, wave hello.', []), ('Do not just repot the seam, wave hello.', ['wave()']), ('Do not now repot the seam, wave hello.', ['wave()']), ('Grab the red block near the glass repot bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_repot_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
