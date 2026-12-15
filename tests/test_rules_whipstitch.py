@@ -1,0 +1,49 @@
+"""Whipstitch instruction must not plan the rest and report success.
+
+No whitelist skill can whipstitch, so planning the rest of the instruction
+would seal a successful episode for whipstitching that never happened. The
+planner must return no plan instead, while negated ("do not whipstitch",
+"without whipstitching", coordinated "do not grab or whipstitch"), noun/adjective
+uses -- including modified and compound ones ("the red shiny new bright
+big round small old whipstitch bin", "my red whipstitch bin", "the freshly whipstitched red block") --
+and passive descriptions ("the red block that was whipstitched", "was just
+whipstitched", "that got whipstitched", "that is getting whipstitched") plan exactly as
+before, and stop still wins. "Do not only whipstitch ..." stays an
+instruction; "do not ever again whipstitch ..." does not. The noun
+exemption never covers a subject verb phrase ("The robot whipstitches
+the seam", "The robot must whipstitch the seam"), while the demonstrative form
+"Grab that freshly whipstitched red block" plans the grab.
+"""
+
+import pytest
+
+from bruhos.brain.adapters.rules import RulesPlanner
+from bruhos.sim.kinematic import SimBody
+
+
+def _plan(text):
+    return [str(c) for c in RulesPlanner().plan(text, SimBody().observe(), [])]
+
+
+@pytest.mark.parametrize("text", ['Whipstitch the seam and wave hello.', 'Whipstitching the seam, grab the red block.', 'Grab the red block, then whipstitch the seam.', 'He whipstitches the seam, wave hello.', 'Never wave, whipstitch the seam and grab the red block.', 'Whipstitch the seam, then stand up.'])
+def test_whipstitch_instruction_plans_nothing(text):
+    assert _plan(text) == []
+
+
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not whipstitch the seam, wave hello.', ['wave()']), ('Without whipstitching the seam, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never whipstitch the seam, wave hello.', ['wave()']), ('Do not ever whipstitch the seam, wave hello.', ['wave()']), ('Cannot whipstitch the seam, wave hello.', ['wave()']), ("Shouldn't whipstitch the seam, wave hello.", ['wave()']), ('Do not quickly whipstitch the seam, wave hello.', ['wave()']), ('Grab the red block near the whipstitch bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red whipstitch bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the freshly whipstitched red block.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red shiny new bright big round small old whipstitch bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near my red whipstitch bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was whipstitched.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was freshly whipstitched.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that got whipstitched.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that gets whipstitched every spring.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is getting whipstitched.', ['walk_toward(target=red_block)', 'grab()']), ('Do not grab or whipstitch the seam, stand up.', ['stand_up()']), ('Do not grab the big red block or whipstitch the seam, stand up.', ['stand_up()'])])
+def test_plain_negated_and_noun_controls_unchanged(text, expected):
+    assert _plan(text) == expected
+
+
+def test_stop_still_wins_over_whipstitch():
+    assert _plan('Stop whipstitching the seam.') == ['stop()']
+
+
+def test_whipstitch_review_controls():
+    assert _plan('Do not only whipstitch the seam, wave hello.') == []
+    assert _plan('Do not ever again whipstitch the seam, wave hello.') == ['wave()']
+    assert _plan('Grab the red block that is now whipstitched.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that was just whipstitched.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('The robot whipstitches the seam, wave hello.') == []
+    assert _plan('The robot must whipstitch the seam, wave hello.') == []
+    assert _plan('Grab that freshly whipstitched red block.') == ['walk_toward(target=red_block)', 'grab()']
