@@ -47,3 +47,8 @@ def test_ruche_review_controls():
     assert _plan('The robot ruches the fabric, wave hello.') == []
     assert _plan('The robot must ruche the fabric, wave hello.') == []
     assert _plan('Grab that freshly ruched red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robots ruche seams, wave hello.', []), ('The big robots ruche seams, wave hello.', []), ('The robots quickly ruche seams, wave hello.', []), ('Do not just ruche the seam, wave hello.', ['wave()']), ('Do not now ruche the seam, wave hello.', ['wave()']), ('Grab the red block near the glass ruche bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_ruche_plural_subject_and_just_negation_controls(text, expected):
+    assert _plan(text) == expected
