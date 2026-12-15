@@ -52,3 +52,8 @@ def test_truss_review_controls():
 @pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or truss the wall.', []), ('Do not merely truss the wall, wave hello.', []), ('Do not simply truss the wall, wave hello.', []), ('Do not grab or truss the wall, wave hello.', ['wave()']), ('Do not grab the big red block or truss the wall, wave hello.', ['wave()']), ('The robots truss seams, wave hello.', []), ('The big robots truss seams, wave hello.', []), ('The robots quickly truss seams, wave hello.', []), ('Do not just truss the seam, wave hello.', ['wave()']), ('Do not now truss the seam, wave hello.', ['wave()']), ('Grab the red block near the glass truss bin.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_truss_plural_subject_clause_boundary_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('The children truss oysters, wave hello.', []), ('The people truss seams, wave hello.', []), ('Do not grab the block, wave or truss the wall, stand up.', []), ('Grab the red block near the red shiny new bright big round small old heavy truss bin.', ['walk_toward(target=red_block)', 'grab()']), ('Do not grab the big red block or truss the wall, wave hello.', ['wave()']), ('Do not wave or truss the wall, stand up.', ['stand_up()'])])
+def test_truss_irregular_plural_comma_clause_modifier_cap(text, expected):
+    assert _plan(text) == expected
