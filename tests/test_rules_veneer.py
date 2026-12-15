@@ -32,3 +32,13 @@ def test_plain_negated_and_noun_controls_unchanged(text, expected):
 
 def test_stop_still_wins_over_veneer():
     assert _plan('Stop veneering the cabinet.') == ['stop()']
+
+
+def test_veneer_not_only_is_an_instruction():
+    assert _plan('Not only Veneer the cabinet, also wave hello.') == []
+
+
+def test_veneer_four_modifier_noun_now_and_gets_passive_controls():
+    assert _plan('Grab the red block near the big red shiny new veneer bin.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that is now veneered.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that gets veneered.') == ['walk_toward(target=red_block)', 'grab()']
