@@ -47,3 +47,8 @@ def test_masticate_review_controls():
     assert _plan('The robot masticates the rubber, wave hello.') == []
     assert _plan('The robot must masticate the rubber, wave hello.') == []
     assert _plan('Grab that freshly masticated red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or masticate the wall.', []), ('Do not merely masticate the wall, wave hello.', []), ('Do not simply masticate the wall, wave hello.', []), ('Do not grab or masticate the wall, wave hello.', ['wave()']), ('Do not grab the big red block or masticate the wall, wave hello.', ['wave()']), ('The robots masticate seams, wave hello.', []), ('The big robots masticate seams, wave hello.', []), ('The robots quickly masticate seams, wave hello.', []), ('Do not just masticate the seam, wave hello.', ['wave()']), ('Do not now masticate the seam, wave hello.', ['wave()']), ('Grab the red block near the glass masticate bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children masticate hides, wave hello.', []), ('The robots do masticate hides, wave hello.', []), ('Do not grab the block, wave or masticate the wall, stand up.', [])])
+def test_masticate_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
