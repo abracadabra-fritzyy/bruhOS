@@ -32,3 +32,14 @@ def test_plain_negated_and_noun_controls_unchanged(text, expected):
 
 def test_stop_still_wins_over_soundproof():
     assert _plan('Stop soundproofing the room.') == ['stop()']
+
+def test_soundproof_review_controls():
+    assert _plan('Do not only soundproof the wall, wave hello.') == []
+    assert _plan('Do not ever again soundproof the wall, wave hello.') == ['wave()']
+    assert _plan('Grab the red block near the red shiny new bright soundproof bin.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that is now soundproofed.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that was just soundproofed.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that got soundproofed.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Sound-proof the wall and wave hello.') == []
+    assert _plan('Sound-proofing the wall, grab the red block.') == []
+    assert _plan('Grab the red block that was sound-proofed.') == ['walk_toward(target=red_block)', 'grab()']
