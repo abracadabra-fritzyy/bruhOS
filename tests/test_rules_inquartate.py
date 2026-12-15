@@ -47,3 +47,8 @@ def test_inquartate_review_controls():
     assert _plan('The robot inquartates the ore, wave hello.') == []
     assert _plan('The robot must inquartate the ore, wave hello.') == []
     assert _plan('Grab that freshly inquartated red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or inquartate the wall.', []), ('Do not merely inquartate the wall, wave hello.', []), ('Do not simply inquartate the wall, wave hello.', []), ('Do not grab or inquartate the wall, wave hello.', ['wave()']), ('Do not grab the big red block or inquartate the wall, wave hello.', ['wave()']), ('The robots inquartate seams, wave hello.', []), ('The big robots inquartate seams, wave hello.', []), ('The robots quickly inquartate seams, wave hello.', []), ('Do not just inquartate the seam, wave hello.', ['wave()']), ('Do not now inquartate the seam, wave hello.', ['wave()']), ('Grab the red block near the glass inquartate bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_inquartate_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
