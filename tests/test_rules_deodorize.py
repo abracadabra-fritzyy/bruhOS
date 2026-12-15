@@ -47,3 +47,8 @@ def test_deodorize_review_controls():
     assert _plan('The robot deodorizes the room, wave hello.') == []
     assert _plan('The robot must deodorize the room, wave hello.') == []
     assert _plan('Grab that freshly deodorized red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robots deodorize seams, wave hello.', []), ('The big robots deodorize seams, wave hello.', []), ('The robots quickly deodorize seams, wave hello.', []), ('Do not just deodorize the seam, wave hello.', ['wave()']), ('Do not now deodorize the seam, wave hello.', ['wave()']), ('Grab the red block near the glass deodorize bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_deodorize_plural_subject_and_just_negation_controls(text, expected):
+    assert _plan(text) == expected
