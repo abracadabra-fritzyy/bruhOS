@@ -40,3 +40,8 @@ def test_stop_still_wins_over_crossbreed():
 @pytest.mark.parametrize("text,expected", [('The robot crossbreeds the plants, wave hello.', []), ('The robot must crossbreed the plants, wave hello.', []), ('My robot crossbreeds the plants, wave hello.', []), ('Grab that freshly crossbred red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again crossbreed the plants, wave hello.', ['wave()']), ('Do not only crossbreed the plants, wave hello.', []), ('Grab the red block near the big shiny new red crossbreed bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just crossbred.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now crossbred.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_crossbreed_subject_and_demonstrative_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or crossbreed the wall.', []), ('Do not merely crossbreed the wall, wave hello.', []), ('Do not simply crossbreed the wall, wave hello.', []), ('Do not grab or crossbreed the wall, wave hello.', ['wave()']), ('Do not grab the big red block or crossbreed the wall, wave hello.', ['wave()']), ('The robots crossbreed seams, wave hello.', []), ('The big robots crossbreed seams, wave hello.', []), ('The robots quickly crossbreed seams, wave hello.', []), ('Do not just crossbreed the seam, wave hello.', ['wave()']), ('Do not now crossbreed the seam, wave hello.', ['wave()']), ('Grab the red block near the glass crossbreed bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_crossbreed_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
