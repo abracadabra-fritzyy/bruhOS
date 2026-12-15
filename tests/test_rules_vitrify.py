@@ -47,3 +47,8 @@ def test_vitrify_review_controls():
     assert _plan('The robot vitrifies the clay, wave hello.') == []
     assert _plan('The robot must vitrify the clay, wave hello.') == []
     assert _plan('Grab that freshly vitrified red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or vitrify the wall.', []), ('Do not merely vitrify the wall, wave hello.', []), ('Do not simply vitrify the wall, wave hello.', []), ('Do not grab or vitrify the wall, wave hello.', ['wave()']), ('Do not grab the big red block or vitrify the wall, wave hello.', ['wave()']), ('The robots vitrify seams, wave hello.', []), ('The big robots vitrify seams, wave hello.', []), ('The robots quickly vitrify seams, wave hello.', []), ('Do not just vitrify the seam, wave hello.', ['wave()']), ('Do not now vitrify the seam, wave hello.', ['wave()']), ('Grab the red block near the glass vitrify bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_vitrify_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
