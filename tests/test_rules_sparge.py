@@ -47,3 +47,8 @@ def test_sparge_review_controls():
     assert _plan('The robot sparges the mash, wave hello.') == []
     assert _plan('The robot must sparge the mash, wave hello.') == []
     assert _plan('Grab that freshly sparged red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or sparge the wall.', []), ('Do not merely sparge the wall, wave hello.', []), ('Do not simply sparge the wall, wave hello.', []), ('Do not solely sparge the wall, wave hello.', []), ('Do not grab or sparge the wall, wave hello.', ['wave()']), ('Do not grab the big red block or sparge the wall, wave hello.', ['wave()']), ('Grab the red block, neither wave nor sparge the wall.', ['walk_toward(target=red_block)', 'grab()']), ('Refrain from sparging the wall, wave hello.', ['wave()']), ('Avoid sparging the wall, wave hello.', ['wave()']), ('Skip sparging the wall, wave hello.', ['wave()']), ('The robots sparge seams, wave hello.', []), ('The big robots sparge seams, wave hello.', []), ('The robots quickly sparge seams, wave hello.', []), ('Do not just sparge the seam, wave hello.', ['wave()']), ('Do not now sparge the seam, wave hello.', ['wave()']), ('Grab the red block near the glass sparge bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children sparge hides, wave hello.', []), ('The robots do sparge hides, wave hello.', []), ('Do not grab the block, wave or sparge the wall, stand up.', [])])
+def test_sparge_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
