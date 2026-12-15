@@ -35,3 +35,8 @@ def test_plain_negated_and_noun_controls_unchanged(text, expected):
 
 def test_stop_still_wins_over_bulletproof():
     assert _plan('Stop bulletproofing the vest.') == ['stop()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robot bulletproofs the vest, wave hello.', []), ('The robot must bulletproof the vest, wave hello.', []), ('My robot bulletproofs the vest, wave hello.', []), ('Grab that freshly bulletproofed red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again bulletproof the vest, wave hello.', ['wave()']), ('Do not only bulletproof the vest, wave hello.', []), ('Grab the red block near the big shiny new red bulletproof bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just bulletproofed.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now bulletproofed.', ['walk_toward(target=red_block)', 'grab()']), ('Bullet-proof the vest, wave hello.', [])])
+def test_bulletproof_subject_and_demonstrative_controls(text, expected):
+    assert _plan(text) == expected
