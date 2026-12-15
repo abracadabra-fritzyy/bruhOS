@@ -35,8 +35,8 @@ def _dibble(s: str) -> bool:
     does it, so planning the plain action would report success for
     dibbling that never happened. A marker negated directly before it
     ("do not dibble", "without dibbling", "never dibble", allowing only
-    "ever"/"please"/"again"/an -ly adverb other than "only"/"early"
-    between, so "do not only dibble ..." stays an instruction) is not
+    "ever"/"please"/"again"/an -ly adverb other than "only"/"early"/"merely"/"simply"
+    between, so "do not only/merely dibble ..." stays an instruction) is not
     it; a negator from an earlier clause does not negate it. A
     noun/adjective use is not an instruction either, even with
     modifiers between the article and the marker ("the red dibble bin",
@@ -57,10 +57,10 @@ def _dibble(s: str) -> bool:
     """
     for m in re.finditer(r"\b(?:dibble|dibbles|dibbling|dibbled)\b", s):
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t|shouldn t|mustn t|doesn t|isn t|aren t|wasn t|weren t|hasn t|haven t|hadn t)"
-                     r"\s+(?:(?:ever|please|again|just|now|already|still|(?!(?:only|early)\b)\w+ly)\s+)*$", s[:m.start()]):
+                     r"\s+(?:(?:ever|please|again|just|now|already|still|(?!(?:only|early|merely|simply)\b)\w+ly)\s+)*$", s[:m.start()]):
             continue
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t|shouldn t|mustn t|doesn t|isn t|aren t|wasn t|weren t|hasn t|haven t|hadn t)"
-                     r"\s+(?:\w+\s+){0,8}?(?:or|nor)\s+(?:(?:ever|please|again|just|now|already|still|(?!(?:only|early)\b)\w+ly)\s+)*$", s[:m.start()]):
+                     r"\s+(?:(?!(?:then|next|afterwards|afterward|later|finally|first|second|and|but)\b)\w+\s+){0,8}?(?:or|nor)\s+(?:(?:ever|please|again|just|now|already|still|(?!(?:only|early|merely|simply)\b)\w+ly)\s+)*$", s[:m.start()]):
             continue  # negator scoping over a coordinated verb phrase
         if m.group(0) == "dibbled" and re.search(r"\b(?:was|were|been|is|are|be|being|get|gets|got|getting)\s+(?:(?:\w+ly|now|already|just|still|recently|newly)\s+)*$", s[:m.start()]):
             continue  # passive description ("was dibbled"), never an imperative
