@@ -32,3 +32,11 @@ def test_plain_negated_and_noun_controls_unchanged(text, expected):
 
 def test_stop_still_wins_over_husk():
     assert _plan('Stop husking the corn.') == ['stop()']
+
+def test_husk_review_controls():
+    assert _plan('Do not only husk the wall, wave hello.') == []
+    assert _plan('Do not ever again husk the wall, wave hello.') == ['wave()']
+    assert _plan('Grab the red block near the red shiny new bright husk bin.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that is now husked.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that was just husked.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that got husked.') == ['walk_toward(target=red_block)', 'grab()']
