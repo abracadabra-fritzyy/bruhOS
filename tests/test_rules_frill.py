@@ -44,3 +44,8 @@ def test_frill_review_controls():
     assert _plan('Grab the red block that was just frilled.') == ['walk_toward(target=red_block)', 'grab()']
     assert _plan('Grab the red block that got frilled.') == ['walk_toward(target=red_block)', 'grab()']
     assert _plan('Never again frill the dress, wave hello.') == ['wave()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robot frills the vest, wave hello.', []), ('The robot must frill the vest, wave hello.', []), ('My robot frills the vest, wave hello.', []), ('Grab that freshly frilled red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again frill the vest, wave hello.', ['wave()']), ('Do not only frill the vest, wave hello.', []), ('Grab the red block near the big shiny new red frill bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just frilled.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now frilled.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_frill_subject_and_demonstrative_controls(text, expected):
+    assert _plan(text) == expected
