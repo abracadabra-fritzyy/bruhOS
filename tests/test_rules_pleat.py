@@ -49,3 +49,8 @@ def test_pleat_review_controls():
 @pytest.mark.parametrize("text,expected", [('The robot pleats the skirt, wave hello.', []), ('The robot must pleat the skirt, wave hello.', []), ('My robot pleats the skirt, wave hello.', []), ('Grab that freshly pleated red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again pleat the skirt, wave hello.', ['wave()']), ('Do not only pleat the skirt, wave hello.', []), ('Grab the red block near the big shiny new red pleat bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just pleated.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now pleated.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_pleat_subject_and_demonstrative_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or pleat the wall.', []), ('Do not merely pleat the wall, wave hello.', []), ('Do not simply pleat the wall, wave hello.', []), ('Do not grab or pleat the wall, wave hello.', ['wave()']), ('Do not grab the big red block or pleat the wall, wave hello.', ['wave()']), ('The robots pleat seams, wave hello.', []), ('The big robots pleat seams, wave hello.', []), ('The robots quickly pleat seams, wave hello.', []), ('Do not just pleat the seam, wave hello.', ['wave()']), ('Do not now pleat the seam, wave hello.', ['wave()']), ('Grab the red block near the glass pleat bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_pleat_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
