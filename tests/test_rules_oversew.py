@@ -47,3 +47,8 @@ def test_oversew_review_controls():
     assert _plan('The robot oversews the seam, wave hello.') == []
     assert _plan('The robot must oversew the seam, wave hello.') == []
     assert _plan('Grab that freshly oversewn red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or oversew the wall.', []), ('Do not merely oversew the wall, wave hello.', []), ('Do not simply oversew the wall, wave hello.', []), ('Do not solely oversew the wall, wave hello.', []), ('Do not grab or oversew the wall, wave hello.', ['wave()']), ('Do not grab the big red block or oversew the wall, wave hello.', ['wave()']), ('The robots oversew seams, wave hello.', []), ('The big robots oversew seams, wave hello.', []), ('The robots quickly oversew seams, wave hello.', []), ('Do not just oversew the seam, wave hello.', ['wave()']), ('Do not now oversew the seam, wave hello.', ['wave()']), ('Grab the red block near the glass oversew bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children oversew hides, wave hello.', []), ('The robots do oversew hides, wave hello.', []), ('Do not grab the block, wave or oversew the wall, stand up.', [])])
+def test_oversew_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
