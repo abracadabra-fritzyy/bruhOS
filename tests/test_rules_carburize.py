@@ -47,3 +47,8 @@ def test_carburize_review_controls():
     assert _plan('The robot carburizes the steel, wave hello.') == []
     assert _plan('The robot must carburize the steel, wave hello.') == []
     assert _plan('Grab that freshly carburized red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robots carburize seams, wave hello.', []), ('The big robots carburize seams, wave hello.', []), ('The robots quickly carburize seams, wave hello.', []), ('Do not just carburize the seam, wave hello.', ['wave()']), ('Do not now carburize the seam, wave hello.', ['wave()']), ('Grab the red block near the glass carburize bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_carburize_plural_subject_and_just_negation_controls(text, expected):
+    assert _plan(text) == expected
