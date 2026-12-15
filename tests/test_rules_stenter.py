@@ -47,3 +47,8 @@ def test_stenter_review_controls():
     assert _plan('The robot stenters the cloth, wave hello.') == []
     assert _plan('The robot must stenter the cloth, wave hello.') == []
     assert _plan('Grab that freshly stentered red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or stenter the wall.', []), ('Do not merely stenter the wall, wave hello.', []), ('Do not simply stenter the wall, wave hello.', []), ('Do not solely stenter the wall, wave hello.', []), ('Do not grab or stenter the wall, wave hello.', ['wave()']), ('Do not grab the big red block or stenter the wall, wave hello.', ['wave()']), ('Grab the red block, neither wave nor stenter the wall.', ['walk_toward(target=red_block)', 'grab()']), ('Refrain from stentering the wall, wave hello.', ['wave()']), ('Avoid stentering the wall, wave hello.', ['wave()']), ('Skip stentering the wall, wave hello.', ['wave()']), ('The robots stenter seams, wave hello.', []), ('The big robots stenter seams, wave hello.', []), ('The robots quickly stenter seams, wave hello.', []), ('Do not just stenter the seam, wave hello.', ['wave()']), ('Do not now stenter the seam, wave hello.', ['wave()']), ('Grab the red block near the glass stenter bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children stenter hides, wave hello.', []), ('The robots do stenter hides, wave hello.', []), ('Do not grab the block, wave or stenter the wall, stand up.', [])])
+def test_stenter_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
