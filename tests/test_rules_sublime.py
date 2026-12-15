@@ -47,3 +47,8 @@ def test_sublime_review_controls():
     assert _plan('The robot sublimes the sulfur, wave hello.') == []
     assert _plan('The robot must sublime the sulfur, wave hello.') == []
     assert _plan('Grab that freshly sublimed red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or sublime the wall.', []), ('Do not merely sublime the wall, wave hello.', []), ('Do not simply sublime the wall, wave hello.', []), ('Do not grab or sublime the wall, wave hello.', ['wave()']), ('Do not grab the big red block or sublime the wall, wave hello.', ['wave()']), ('The robots sublime seams, wave hello.', []), ('The big robots sublime seams, wave hello.', []), ('The robots quickly sublime seams, wave hello.', []), ('Do not just sublime the seam, wave hello.', ['wave()']), ('Do not now sublime the seam, wave hello.', ['wave()']), ('Grab the red block near the glass sublime bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_sublime_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
