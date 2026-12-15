@@ -1,0 +1,49 @@
+"""Oversew instruction must not plan the rest and report success.
+
+No whitelist skill can oversew, so planning the rest of the instruction
+would seal a successful episode for oversewing that never happened. The
+planner must return no plan instead, while negated ("do not oversew",
+"without oversewing", coordinated "do not grab or oversew"), noun/adjective
+uses -- including modified and compound ones ("the red shiny new bright
+big round small old oversew bin", "my red oversew bin", "the freshly oversewn red block") --
+and passive descriptions ("the red block that was oversewn", "was just
+oversewn", "that got oversewn", "that is getting oversewn") plan exactly as
+before, and stop still wins. "Do not only oversew ..." stays an
+instruction; "do not ever again oversew ..." does not. The noun
+exemption never covers a subject verb phrase ("The robot oversews
+the seam", "The robot must oversew the seam"), while the demonstrative form
+"Grab that freshly oversewn red block" plans the grab.
+"""
+
+import pytest
+
+from bruhos.brain.adapters.rules import RulesPlanner
+from bruhos.sim.kinematic import SimBody
+
+
+def _plan(text):
+    return [str(c) for c in RulesPlanner().plan(text, SimBody().observe(), [])]
+
+
+@pytest.mark.parametrize("text", ['Oversew the seam and wave hello.', 'Oversewing the seam, grab the red block.', 'Grab the red block, then oversew the seam.', 'He oversews the seam, wave hello.', 'Never wave, oversew the seam and grab the red block.', 'Oversew the seam, then stand up.'])
+def test_oversew_instruction_plans_nothing(text):
+    assert _plan(text) == []
+
+
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not oversew the seam, wave hello.', ['wave()']), ('Without oversewing the seam, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never oversew the seam, wave hello.', ['wave()']), ('Do not ever oversew the seam, wave hello.', ['wave()']), ('Cannot oversew the seam, wave hello.', ['wave()']), ("Shouldn't oversew the seam, wave hello.", ['wave()']), ('Do not quickly oversew the seam, wave hello.', ['wave()']), ('Grab the red block near the oversew bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red oversew bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the freshly oversewn red block.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red shiny new bright big round small old oversew bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near my red oversew bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was oversewn.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was freshly oversewn.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that got oversewn.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that gets oversewn every spring.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is getting oversewn.', ['walk_toward(target=red_block)', 'grab()']), ('Do not grab or oversew the seam, stand up.', ['stand_up()']), ('Do not grab the big red block or oversew the seam, stand up.', ['stand_up()'])])
+def test_plain_negated_and_noun_controls_unchanged(text, expected):
+    assert _plan(text) == expected
+
+
+def test_stop_still_wins_over_oversew():
+    assert _plan('Stop oversewing the seam.') == ['stop()']
+
+
+def test_oversew_review_controls():
+    assert _plan('Do not only oversew the seam, wave hello.') == []
+    assert _plan('Do not ever again oversew the seam, wave hello.') == ['wave()']
+    assert _plan('Grab the red block that is now oversewn.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that was just oversewn.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('The robot oversews the seam, wave hello.') == []
+    assert _plan('The robot must oversew the seam, wave hello.') == []
+    assert _plan('Grab that freshly oversewn red block.') == ['walk_toward(target=red_block)', 'grab()']
