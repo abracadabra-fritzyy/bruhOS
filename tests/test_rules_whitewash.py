@@ -47,3 +47,8 @@ def test_whitewash_review_controls():
     assert _plan('The robot whitewashes the fence, wave hello.') == []
     assert _plan('The robot must whitewash the fence, wave hello.') == []
     assert _plan('Grab that freshly whitewashed red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or whitewash the wall.', []), ('Do not merely whitewash the wall, wave hello.', []), ('Do not simply whitewash the wall, wave hello.', []), ('Do not grab or whitewash the wall, wave hello.', ['wave()']), ('Do not grab the big red block or whitewash the wall, wave hello.', ['wave()']), ('The robots whitewash seams, wave hello.', []), ('The big robots whitewash seams, wave hello.', []), ('The robots quickly whitewash seams, wave hello.', []), ('Do not just whitewash the seam, wave hello.', ['wave()']), ('Do not now whitewash the seam, wave hello.', ['wave()']), ('Grab the red block near the glass whitewash bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_whitewash_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
