@@ -47,3 +47,8 @@ def test_elutriate_review_controls():
     assert _plan('The robot elutriates the powder, wave hello.') == []
     assert _plan('The robot must elutriate the powder, wave hello.') == []
     assert _plan('Grab that freshly elutriated red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or elutriate the wall.', []), ('Do not merely elutriate the wall, wave hello.', []), ('Do not simply elutriate the wall, wave hello.', []), ('Do not solely elutriate the wall, wave hello.', []), ('Do not grab or elutriate the wall, wave hello.', ['wave()']), ('Do not grab the big red block or elutriate the wall, wave hello.', ['wave()']), ('The robots elutriate seams, wave hello.', []), ('The big robots elutriate seams, wave hello.', []), ('The robots quickly elutriate seams, wave hello.', []), ('Do not just elutriate the seam, wave hello.', ['wave()']), ('Do not now elutriate the seam, wave hello.', ['wave()']), ('Grab the red block near the glass elutriate bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children elutriate hides, wave hello.', []), ('The robots do elutriate hides, wave hello.', []), ('Do not grab the block, wave or elutriate the wall, stand up.', [])])
+def test_elutriate_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
