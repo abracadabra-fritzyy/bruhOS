@@ -1,0 +1,54 @@
+"""Screenprint instruction must not plan the rest and report success.
+
+No whitelist skill can screenprint, so planning the rest of the instruction
+would seal a successful episode for screenprinting that never happened. The
+planner must return no plan instead, while negated ("do not screenprint",
+"without screenprinting", coordinated "do not grab or screenprint"), noun/adjective
+uses -- including modified and compound ones ("the red shiny new bright
+big round small old screenprint bin", "my red screenprint bin", "the freshly screenprinted red block") --
+and passive descriptions ("the red block that was screenprinted", "was just
+screenprinted", "that got screenprinted", "that is getting screenprinted") plan exactly as
+before, and stop still wins. "Do not only screenprint ..." stays an
+instruction; "do not ever again screenprint ..." does not. The noun
+exemption never covers a subject verb phrase ("The robot screenprints
+the cloth", "The robot must screenprint the cloth"), while the demonstrative form
+"Grab that freshly screenprinted red block" plans the grab.
+"""
+
+import pytest
+
+from bruhos.brain.adapters.rules import RulesPlanner
+from bruhos.sim.kinematic import SimBody
+
+
+def _plan(text):
+    return [str(c) for c in RulesPlanner().plan(text, SimBody().observe(), [])]
+
+
+@pytest.mark.parametrize("text", ['Screenprint the cloth and wave hello.', 'Screenprinting the cloth, grab the red block.', 'Grab the red block, then screenprint the cloth.', 'He screenprints the cloth, wave hello.', 'Never wave, screenprint the cloth and grab the red block.', 'Screenprint the cloth, then stand up.'])
+def test_screenprint_instruction_plans_nothing(text):
+    assert _plan(text) == []
+
+
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not screenprint the cloth, wave hello.', ['wave()']), ('Without screenprinting the cloth, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never screenprint the cloth, wave hello.', ['wave()']), ('Do not ever screenprint the cloth, wave hello.', ['wave()']), ('Cannot screenprint the cloth, wave hello.', ['wave()']), ("Shouldn't screenprint the cloth, wave hello.", ['wave()']), ('Do not quickly screenprint the cloth, wave hello.', ['wave()']), ('Grab the red block near the screenprint bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red screenprint bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the freshly screenprinted red block.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red shiny new bright big round small old screenprint bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near my red screenprint bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was screenprinted.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was freshly screenprinted.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that got screenprinted.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that gets screenprinted every spring.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is getting screenprinted.', ['walk_toward(target=red_block)', 'grab()']), ('Do not grab or screenprint the cloth, stand up.', ['stand_up()']), ('Do not grab the big red block or screenprint the cloth, stand up.', ['stand_up()'])])
+def test_plain_negated_and_noun_controls_unchanged(text, expected):
+    assert _plan(text) == expected
+
+
+def test_stop_still_wins_over_screenprint():
+    assert _plan('Stop screenprinting the cloth.') == ['stop()']
+
+
+def test_screenprint_review_controls():
+    assert _plan('Do not only screenprint the cloth, wave hello.') == []
+    assert _plan('Do not ever again screenprint the cloth, wave hello.') == ['wave()']
+    assert _plan('Grab the red block that is now screenprinted.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that was just screenprinted.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('The robot screenprints the cloth, wave hello.') == []
+    assert _plan('The robot must screenprint the cloth, wave hello.') == []
+    assert _plan('Grab that freshly screenprinted red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or screenprint the wall.', []), ('Do not merely screenprint the wall, wave hello.', []), ('Do not simply screenprint the wall, wave hello.', []), ('Do not solely screenprint the wall, wave hello.', []), ('Grab the red block, neither wave nor screenprint the wall.', ['wave()']), ('Refrain from screenprinting the wall, wave hello.', ['wave()']), ('Avoid screenprinting the wall, wave hello.', ['wave()']), ('Skip screenprinting the wall, wave hello.', ['wave()']), ('The robots in the lab screenprint seams, wave hello.', []), ('The robots that work screenprint seams, wave hello.', []), ('The police screenprint trays, wave hello.', []), ('The alumni screenprint trays, wave hello.', []), ('Do not grab the big red block near the blue box or screenprint the wall, stand up.', ['stand_up()']), ('Grab the red block that was quickly and thoroughly screenprinted.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block which was very recently screenprinted.', ['walk_toward(target=red_block)', 'grab()']), ('Screenprinting is slow, wave hello.', ['wave()']), ('Screenprint bins are red, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('The robots screenprint seams, wave hello.', []), ('The big robots screenprint seams, wave hello.', []), ('The robots quickly screenprint seams, wave hello.', []), ('Do not just screenprint the seam, wave hello.', ['wave()']), ('Do not now screenprint the seam, wave hello.', ['wave()']), ('Grab the red block near the glass screenprint bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children screenprint hides, wave hello.', []), ('The robots do screenprint hides, wave hello.', []), ('Do not grab the block, wave or screenprint the wall, stand up.', []), ('The robots often screenprint seams, wave hello.', []), ('The robots together screenprint seams, wave hello.', [])])
+def test_screenprint_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
