@@ -47,3 +47,8 @@ def test_chromate_review_controls():
     assert _plan('The robot chromates the steel, wave hello.') == []
     assert _plan('The robot must chromate the steel, wave hello.') == []
     assert _plan('Grab that freshly chromated red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robots chromate seams, wave hello.', []), ('The big robots chromate seams, wave hello.', []), ('The robots quickly chromate seams, wave hello.', []), ('Do not just chromate the seam, wave hello.', ['wave()']), ('Do not now chromate the seam, wave hello.', ['wave()']), ('Grab the red block near the glass chromate bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_chromate_plural_subject_and_just_negation_controls(text, expected):
+    assert _plan(text) == expected
