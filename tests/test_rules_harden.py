@@ -44,3 +44,8 @@ def test_harden_review_controls():
     assert _plan('Grab the red block that was just hardened.') == ['walk_toward(target=red_block)', 'grab()']
     assert _plan('Grab the red block that got hardened.') == ['walk_toward(target=red_block)', 'grab()']
     assert _plan('Never again harden the steel, wave hello.') == ['wave()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robot hardens the clay, wave hello.', []), ('The robot must harden the clay, wave hello.', []), ('My robot hardens the clay, wave hello.', []), ('Grab that freshly hardened red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again harden the clay, wave hello.', ['wave()']), ('Do not only harden the clay, wave hello.', []), ('Grab the red block near the big shiny new red harden bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just hardened.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now hardened.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_harden_subject_and_demonstrative_controls(text, expected):
+    assert _plan(text) == expected
