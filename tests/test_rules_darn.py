@@ -32,3 +32,13 @@ def test_plain_negated_and_noun_controls_unchanged(text, expected):
 
 def test_stop_still_wins_over_darn():
     assert _plan('Stop darning the socks.') == ['stop()']
+
+def test_darn_review_controls():
+    assert _plan('Do not only darn the wall, wave hello.') == []
+    assert _plan('Do not ever again darn the wall, wave hello.') == ['wave()']
+    assert _plan('Grab the red block near the red shiny new bright darn bin.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that is now darned.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that was just darned.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that got darned.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Darn it, wave hello.') == ['wave()']
+    assert _plan('Darn the sock and wave hello.') == []
