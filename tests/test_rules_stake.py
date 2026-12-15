@@ -44,3 +44,8 @@ def test_stake_review_controls():
     assert _plan('Grab the red block that was just staked.') == ['walk_toward(target=red_block)', 'grab()']
     assert _plan('Grab the red block that got staked.') == ['walk_toward(target=red_block)', 'grab()']
     assert _plan('Never again stake the plant, wave hello.') == ['wave()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robot stakes the plant, wave hello.', []), ('The robot must stake the plant, wave hello.', []), ('My robot stakes the plant, wave hello.', []), ('Grab that freshly staked red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again stake the plant, wave hello.', ['wave()']), ('Do not only stake the plant, wave hello.', []), ('Grab the red block near the big shiny new red stake bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just staked.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now staked.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_stake_subject_and_demonstrative_controls(text, expected):
+    assert _plan(text) == expected
