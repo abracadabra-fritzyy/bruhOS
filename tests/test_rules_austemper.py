@@ -47,3 +47,8 @@ def test_austemper_review_controls():
     assert _plan('The robot austempers the steel, wave hello.') == []
     assert _plan('The robot must austemper the steel, wave hello.') == []
     assert _plan('Grab that freshly austempered red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or austemper the wall.', []), ('Do not merely austemper the wall, wave hello.', []), ('Do not simply austemper the wall, wave hello.', []), ('Do not solely austemper the wall, wave hello.', []), ('Do not grab or austemper the wall, wave hello.', ['wave()']), ('Do not grab the big red block or austemper the wall, wave hello.', ['wave()']), ('Grab the red block, neither wave nor austemper the wall.', ['walk_toward(target=red_block)', 'grab()']), ('Refrain from austempering the wall, wave hello.', ['wave()']), ('Avoid austempering the wall, wave hello.', ['wave()']), ('Skip austempering the wall, wave hello.', ['wave()']), ('The robots austemper seams, wave hello.', []), ('The big robots austemper seams, wave hello.', []), ('The robots quickly austemper seams, wave hello.', []), ('Do not just austemper the seam, wave hello.', ['wave()']), ('Do not now austemper the seam, wave hello.', ['wave()']), ('Grab the red block near the glass austemper bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children austemper hides, wave hello.', []), ('The robots do austemper hides, wave hello.', []), ('Do not grab the block, wave or austemper the wall, stand up.', [])])
+def test_austemper_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
