@@ -54,3 +54,8 @@ def test_passivate_subject_and_demonstrative_controls(text, expected):
 @pytest.mark.parametrize("text,expected", [('The robots passivate seams, wave hello.', []), ('The big robots passivate seams, wave hello.', []), ('The robots quickly passivate seams, wave hello.', []), ('Do not just passivate the seam, wave hello.', ['wave()']), ('Do not now passivate the seam, wave hello.', ['wave()']), ('Grab the red block near the glass passivate bin.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_passivate_plural_subject_and_just_negation_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or passivate the wall.', []), ('Do not merely passivate the wall, wave hello.', []), ('Do not simply passivate the wall, wave hello.', []), ('Do not grab or passivate the wall, wave hello.', ['wave()']), ('Do not grab the big red block or passivate the wall, wave hello.', ['wave()']), ('The robots passivate seams, wave hello.', []), ('The big robots passivate seams, wave hello.', []), ('The robots quickly passivate seams, wave hello.', []), ('Do not just passivate the seam, wave hello.', ['wave()']), ('Do not now passivate the seam, wave hello.', ['wave()']), ('Grab the red block near the glass passivate bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_passivate_clause_boundary_and_merely_controls(text, expected):
+    assert _plan(text) == expected
