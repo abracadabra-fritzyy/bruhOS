@@ -47,3 +47,8 @@ def test_couch_review_controls():
     assert _plan('The robot couches the thread, wave hello.') == []
     assert _plan('The robot must couch the thread, wave hello.') == []
     assert _plan('Grab that freshly couched red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or couch the wall.', []), ('Do not merely couch the wall, wave hello.', []), ('Do not simply couch the wall, wave hello.', []), ('Do not solely couch the wall, wave hello.', []), ('Do not grab or couch the wall, wave hello.', ['wave()']), ('Do not grab the big red block or couch the wall, wave hello.', ['wave()']), ('The robots couch seams, wave hello.', []), ('The big robots couch seams, wave hello.', []), ('The robots quickly couch seams, wave hello.', []), ('Do not just couch the seam, wave hello.', ['wave()']), ('Do not now couch the seam, wave hello.', ['wave()']), ('Grab the red block near the glass couch bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children couch hides, wave hello.', []), ('The robots do couch hides, wave hello.', []), ('Do not grab the block, wave or couch the wall, stand up.', [])])
+def test_couch_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
