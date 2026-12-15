@@ -47,3 +47,8 @@ def test_hackle_review_controls():
     assert _plan('The robot hackles the flax, wave hello.') == []
     assert _plan('The robot must hackle the flax, wave hello.') == []
     assert _plan('Grab that freshly hackled red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or hackle the wall.', []), ('Do not merely hackle the wall, wave hello.', []), ('Do not simply hackle the wall, wave hello.', []), ('Do not solely hackle the wall, wave hello.', []), ('Do not grab or hackle the wall, wave hello.', ['wave()']), ('Do not grab the big red block or hackle the wall, wave hello.', ['wave()']), ('The robots hackle seams, wave hello.', []), ('The big robots hackle seams, wave hello.', []), ('The robots quickly hackle seams, wave hello.', []), ('Do not just hackle the seam, wave hello.', ['wave()']), ('Do not now hackle the seam, wave hello.', ['wave()']), ('Grab the red block near the glass hackle bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children hackle hides, wave hello.', []), ('The robots do hackle hides, wave hello.', []), ('Do not grab the block, wave or hackle the wall, stand up.', [])])
+def test_hackle_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
