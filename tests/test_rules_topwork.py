@@ -49,3 +49,8 @@ def test_topwork_review_controls():
 @pytest.mark.parametrize("text,expected", [('The robot topworks the panel, wave hello.', []), ('The robot must topwork the panel, wave hello.', []), ('My robot topworks the panel, wave hello.', []), ('Grab that freshly topworked red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again topwork the panel, wave hello.', ['wave()']), ('Do not only topwork the panel, wave hello.', []), ('Grab the red block near the big shiny new red topwork bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just topworked.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now topworked.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_topwork_subject_and_demonstrative_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('The robots topwork seams, wave hello.', []), ('The big robots topwork seams, wave hello.', []), ('The robots quickly topwork seams, wave hello.', []), ('Do not just topwork the seam, wave hello.', ['wave()']), ('Do not now topwork the seam, wave hello.', ['wave()']), ('Grab the red block near the glass topwork bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_topwork_plural_subject_and_just_negation_controls(text, expected):
+    assert _plan(text) == expected
