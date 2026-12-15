@@ -47,3 +47,8 @@ def test_vulcanize_review_controls():
     assert _plan('The robot vulcanizes the rubber, wave hello.') == []
     assert _plan('The robot must vulcanize the rubber, wave hello.') == []
     assert _plan('Grab that freshly vulcanized red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or vulcanize the wall.', []), ('Do not merely vulcanize the wall, wave hello.', []), ('Do not simply vulcanize the wall, wave hello.', []), ('Do not grab or vulcanize the wall, wave hello.', ['wave()']), ('Do not grab the big red block or vulcanize the wall, wave hello.', ['wave()']), ('The robots vulcanize seams, wave hello.', []), ('The big robots vulcanize seams, wave hello.', []), ('The robots quickly vulcanize seams, wave hello.', []), ('Do not just vulcanize the seam, wave hello.', ['wave()']), ('Do not now vulcanize the seam, wave hello.', ['wave()']), ('Grab the red block near the glass vulcanize bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children vulcanize hides, wave hello.', []), ('The robots do vulcanize hides, wave hello.', []), ('Do not grab the block, wave or vulcanize the wall, stand up.', [])])
+def test_vulcanize_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
