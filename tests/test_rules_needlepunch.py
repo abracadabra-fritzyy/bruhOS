@@ -1,0 +1,54 @@
+"""Needlepunch instruction must not plan the rest and report success.
+
+No whitelist skill can needlepunch, so planning the rest of the instruction
+would seal a successful episode for needlepunching that never happened. The
+planner must return no plan instead, while negated ("do not needlepunch",
+"without needlepunching", coordinated "do not grab or needlepunch"), noun/adjective
+uses -- including modified and compound ones ("the red shiny new bright
+big round small old needlepunch bin", "my red needlepunch bin", "the freshly needlepunched red block") --
+and passive descriptions ("the red block that was needlepunched", "was just
+needlepunched", "that got needlepunched", "that is getting needlepunched") plan exactly as
+before, and stop still wins. "Do not only needlepunch ..." stays an
+instruction; "do not ever again needlepunch ..." does not. The noun
+exemption never covers a subject verb phrase ("The robot needlepunches
+the cloth", "The robot must needlepunch the cloth"), while the demonstrative form
+"Grab that freshly needlepunched red block" plans the grab.
+"""
+
+import pytest
+
+from bruhos.brain.adapters.rules import RulesPlanner
+from bruhos.sim.kinematic import SimBody
+
+
+def _plan(text):
+    return [str(c) for c in RulesPlanner().plan(text, SimBody().observe(), [])]
+
+
+@pytest.mark.parametrize("text", ['Needlepunch the cloth and wave hello.', 'Needlepunching the cloth, grab the red block.', 'Grab the red block, then needlepunch the cloth.', 'He needlepunches the cloth, wave hello.', 'Never wave, needlepunch the cloth and grab the red block.', 'Needlepunch the cloth, then stand up.'])
+def test_needlepunch_instruction_plans_nothing(text):
+    assert _plan(text) == []
+
+
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not needlepunch the cloth, wave hello.', ['wave()']), ('Without needlepunching the cloth, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never needlepunch the cloth, wave hello.', ['wave()']), ('Do not ever needlepunch the cloth, wave hello.', ['wave()']), ('Cannot needlepunch the cloth, wave hello.', ['wave()']), ("Shouldn't needlepunch the cloth, wave hello.", ['wave()']), ('Do not quickly needlepunch the cloth, wave hello.', ['wave()']), ('Grab the red block near the needlepunch bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red needlepunch bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the freshly needlepunched red block.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red shiny new bright big round small old needlepunch bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near my red needlepunch bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was needlepunched.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was freshly needlepunched.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that got needlepunched.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that gets needlepunched every spring.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is getting needlepunched.', ['walk_toward(target=red_block)', 'grab()']), ('Do not grab or needlepunch the cloth, stand up.', ['stand_up()']), ('Do not grab the big red block or needlepunch the cloth, stand up.', ['stand_up()'])])
+def test_plain_negated_and_noun_controls_unchanged(text, expected):
+    assert _plan(text) == expected
+
+
+def test_stop_still_wins_over_needlepunch():
+    assert _plan('Stop needlepunching the cloth.') == ['stop()']
+
+
+def test_needlepunch_review_controls():
+    assert _plan('Do not only needlepunch the cloth, wave hello.') == []
+    assert _plan('Do not ever again needlepunch the cloth, wave hello.') == ['wave()']
+    assert _plan('Grab the red block that is now needlepunched.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that was just needlepunched.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('The robot needlepunches the cloth, wave hello.') == []
+    assert _plan('The robot must needlepunch the cloth, wave hello.') == []
+    assert _plan('Grab that freshly needlepunched red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or needlepunch the wall.', []), ('Do not merely needlepunch the wall, wave hello.', []), ('Do not simply needlepunch the wall, wave hello.', []), ('Do not solely needlepunch the wall, wave hello.', []), ('Grab the red block, neither wave nor needlepunch the wall.', ['wave()']), ('Refrain from needlepunching the wall, wave hello.', ['wave()']), ('Avoid needlepunching the wall, wave hello.', ['wave()']), ('Skip needlepunching the wall, wave hello.', ['wave()']), ('The robots in the lab needlepunch seams, wave hello.', []), ('The robots that work needlepunch seams, wave hello.', []), ('The police needlepunch trays, wave hello.', []), ('The alumni needlepunch trays, wave hello.', []), ('Do not grab the big red block near the blue box or needlepunch the wall, stand up.', ['stand_up()']), ('Grab the red block that was quickly and thoroughly needlepunched.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block which was very recently needlepunched.', ['walk_toward(target=red_block)', 'grab()']), ('Needlepunching is slow, wave hello.', ['wave()']), ('Needlepunch bins are red, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('The robots needlepunch seams, wave hello.', []), ('The big robots needlepunch seams, wave hello.', []), ('The robots quickly needlepunch seams, wave hello.', []), ('Do not just needlepunch the seam, wave hello.', ['wave()']), ('Do not now needlepunch the seam, wave hello.', ['wave()']), ('Grab the red block near the glass needlepunch bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children needlepunch hides, wave hello.', []), ('The robots do needlepunch hides, wave hello.', []), ('Do not grab the block, wave or needlepunch the wall, stand up.', []), ('The robots often needlepunch seams, wave hello.', []), ('The robots together needlepunch seams, wave hello.', [])])
+def test_needlepunch_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
