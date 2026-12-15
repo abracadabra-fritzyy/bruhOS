@@ -47,3 +47,8 @@ def test_skim_review_controls():
     assert _plan('The robot skims the milk, wave hello.') == []
     assert _plan('The robot must skim the milk, wave hello.') == []
     assert _plan('Grab that freshly skimmed red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or skim the wall.', []), ('Do not merely skim the wall, wave hello.', []), ('Do not simply skim the wall, wave hello.', []), ('Do not grab or skim the wall, wave hello.', ['wave()']), ('Do not grab the big red block or skim the wall, wave hello.', ['wave()']), ('The robots skim seams, wave hello.', []), ('The big robots skim seams, wave hello.', []), ('The robots quickly skim seams, wave hello.', []), ('Do not just skim the seam, wave hello.', ['wave()']), ('Do not now skim the seam, wave hello.', ['wave()']), ('Grab the red block near the glass skim bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_skim_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
