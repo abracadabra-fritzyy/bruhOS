@@ -32,3 +32,11 @@ def test_plain_negated_and_noun_controls_unchanged(text, expected):
 
 def test_stop_still_wins_over_winnow():
     assert _plan('Stop winnowing the grain.') == ['stop()']
+
+def test_winnow_review_controls():
+    assert _plan('Do not only winnow the wall, wave hello.') == []
+    assert _plan('Do not ever again winnow the wall, wave hello.') == ['wave()']
+    assert _plan('Grab the red block near the red shiny new bright winnow bin.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that is now winnowed.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that was just winnowed.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that got winnowed.') == ['walk_toward(target=red_block)', 'grab()']
