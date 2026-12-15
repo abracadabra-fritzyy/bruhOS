@@ -32,3 +32,14 @@ def test_plain_negated_and_noun_controls_unchanged(text, expected):
 
 def test_stop_still_wins_over_underline():
     assert _plan('Stop underlining the passage.') == ['stop()']
+
+
+def test_underline_not_only_is_an_instruction():
+    assert _plan('Not only Underline the cabinet, also wave hello.') == []
+
+
+def test_underline_four_modifier_noun_now_and_gets_passive_controls():
+    assert _plan('Grab the red block near the big red shiny new underline bin.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that is now underlined.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that gets underlined.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Do not grab the big red block or underline the thing, stand up.') == ['stand_up()']
