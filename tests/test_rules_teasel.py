@@ -47,3 +47,8 @@ def test_teasel_review_controls():
     assert _plan('The robot teasels the cloth, wave hello.') == []
     assert _plan('The robot must teasel the cloth, wave hello.') == []
     assert _plan('Grab that freshly teaseled red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or teasel the wall.', []), ('Do not merely teasel the wall, wave hello.', []), ('Do not simply teasel the wall, wave hello.', []), ('Do not grab or teasel the wall, wave hello.', ['wave()']), ('Do not grab the big red block or teasel the wall, wave hello.', ['wave()']), ('The robots teasel seams, wave hello.', []), ('The big robots teasel seams, wave hello.', []), ('The robots quickly teasel seams, wave hello.', []), ('Do not just teasel the seam, wave hello.', ['wave()']), ('Do not now teasel the seam, wave hello.', ['wave()']), ('Grab the red block near the glass teasel bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_teasel_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
