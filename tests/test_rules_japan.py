@@ -1,0 +1,49 @@
+"""Japan instruction must not plan the rest and report success.
+
+No whitelist skill can japan, so planning the rest of the instruction
+would seal a successful episode for japanning that never happened. The
+planner must return no plan instead, while negated ("do not japan",
+"without japanning", coordinated "do not grab or japan"), noun/adjective
+uses -- including modified and compound ones ("the red shiny new bright
+big round small old japan bin", "my red japan bin", "the freshly japanned red block") --
+and passive descriptions ("the red block that was japanned", "was just
+japanned", "that got japanned", "that is getting japanned") plan exactly as
+before, and stop still wins. "Do not only japan ..." stays an
+instruction; "do not ever again japan ..." does not. The noun
+exemption never covers a subject verb phrase ("The robot japans
+the tray", "The robot must japan the tray"), while the demonstrative form
+"Grab that freshly japanned red block" plans the grab.
+"""
+
+import pytest
+
+from bruhos.brain.adapters.rules import RulesPlanner
+from bruhos.sim.kinematic import SimBody
+
+
+def _plan(text):
+    return [str(c) for c in RulesPlanner().plan(text, SimBody().observe(), [])]
+
+
+@pytest.mark.parametrize("text", ['Japan the tray and wave hello.', 'Japanning the tray, grab the red block.', 'Grab the red block, then japan the tray.', 'He japans the tray, wave hello.', 'Never wave, japan the tray and grab the red block.', 'Japan the tray, then stand up.'])
+def test_japan_instruction_plans_nothing(text):
+    assert _plan(text) == []
+
+
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not japan the tray, wave hello.', ['wave()']), ('Without japanning the tray, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never japan the tray, wave hello.', ['wave()']), ('Do not ever japan the tray, wave hello.', ['wave()']), ('Cannot japan the tray, wave hello.', ['wave()']), ("Shouldn't japan the tray, wave hello.", ['wave()']), ('Do not quickly japan the tray, wave hello.', ['wave()']), ('Grab the red block near the japan bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red japan bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the freshly japanned red block.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red shiny new bright big round small old japan bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near my red japan bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was japanned.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was freshly japanned.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that got japanned.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that gets japanned every spring.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is getting japanned.', ['walk_toward(target=red_block)', 'grab()']), ('Do not grab or japan the tray, stand up.', ['stand_up()']), ('Do not grab the big red block or japan the tray, stand up.', ['stand_up()'])])
+def test_plain_negated_and_noun_controls_unchanged(text, expected):
+    assert _plan(text) == expected
+
+
+def test_stop_still_wins_over_japan():
+    assert _plan('Stop japanning the tray.') == ['stop()']
+
+
+def test_japan_review_controls():
+    assert _plan('Do not only japan the tray, wave hello.') == []
+    assert _plan('Do not ever again japan the tray, wave hello.') == ['wave()']
+    assert _plan('Grab the red block that is now japanned.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that was just japanned.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('The robot japans the tray, wave hello.') == []
+    assert _plan('The robot must japan the tray, wave hello.') == []
+    assert _plan('Grab that freshly japanned red block.') == ['walk_toward(target=red_block)', 'grab()']
