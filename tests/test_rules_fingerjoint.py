@@ -1,0 +1,54 @@
+"""Fingerjoint instruction must not plan the rest and report success.
+
+No whitelist skill can fingerjoint, so planning the rest of the instruction
+would seal a successful episode for fingerjointing that never happened. The
+planner must return no plan instead, while negated ("do not fingerjoint",
+"without fingerjointing", coordinated "do not grab or fingerjoint"), noun/adjective
+uses -- including modified and compound ones ("the red shiny new bright
+big round small old fingerjoint bin", "my red fingerjoint bin", "the freshly fingerjointed red block") --
+and passive descriptions ("the red block that was fingerjointed", "was just
+fingerjointed", "that got fingerjointed", "that is getting fingerjointed") plan exactly as
+before, and stop still wins. "Do not only fingerjoint ..." stays an
+instruction; "do not ever again fingerjoint ..." does not. The noun
+exemption never covers a subject verb phrase ("The robot fingerjoints
+the board", "The robot must fingerjoint the board"), while the demonstrative form
+"Grab that freshly fingerjointed red block" plans the grab.
+"""
+
+import pytest
+
+from bruhos.brain.adapters.rules import RulesPlanner
+from bruhos.sim.kinematic import SimBody
+
+
+def _plan(text):
+    return [str(c) for c in RulesPlanner().plan(text, SimBody().observe(), [])]
+
+
+@pytest.mark.parametrize("text", ['Fingerjoint the board and wave hello.', 'Fingerjointing the board, grab the red block.', 'Grab the red block, then fingerjoint the board.', 'He fingerjoints the board, wave hello.', 'Never wave, fingerjoint the board and grab the red block.', 'Fingerjoint the board, then stand up.'])
+def test_fingerjoint_instruction_plans_nothing(text):
+    assert _plan(text) == []
+
+
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not fingerjoint the board, wave hello.', ['wave()']), ('Without fingerjointing the board, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never fingerjoint the board, wave hello.', ['wave()']), ('Do not ever fingerjoint the board, wave hello.', ['wave()']), ('Cannot fingerjoint the board, wave hello.', ['wave()']), ("Shouldn't fingerjoint the board, wave hello.", ['wave()']), ('Do not quickly fingerjoint the board, wave hello.', ['wave()']), ('Grab the red block near the fingerjoint bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red fingerjoint bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the freshly fingerjointed red block.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red shiny new bright big round small old fingerjoint bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near my red fingerjoint bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was fingerjointed.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was freshly fingerjointed.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that got fingerjointed.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that gets fingerjointed every spring.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is getting fingerjointed.', ['walk_toward(target=red_block)', 'grab()']), ('Do not grab or fingerjoint the board, stand up.', ['stand_up()']), ('Do not grab the big red block or fingerjoint the board, stand up.', ['stand_up()'])])
+def test_plain_negated_and_noun_controls_unchanged(text, expected):
+    assert _plan(text) == expected
+
+
+def test_stop_still_wins_over_fingerjoint():
+    assert _plan('Stop fingerjointing the board.') == ['stop()']
+
+
+def test_fingerjoint_review_controls():
+    assert _plan('Do not only fingerjoint the board, wave hello.') == []
+    assert _plan('Do not ever again fingerjoint the board, wave hello.') == ['wave()']
+    assert _plan('Grab the red block that is now fingerjointed.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that was just fingerjointed.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('The robot fingerjoints the board, wave hello.') == []
+    assert _plan('The robot must fingerjoint the board, wave hello.') == []
+    assert _plan('Grab that freshly fingerjointed red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or fingerjoint the wall.', []), ('Do not merely fingerjoint the wall, wave hello.', []), ('Do not simply fingerjoint the wall, wave hello.', []), ('Do not solely fingerjoint the wall, wave hello.', []), ('Grab the red block, neither wave nor fingerjoint the wall.', ['wave()']), ('Refrain from fingerjointing the wall, wave hello.', ['wave()']), ('Avoid fingerjointing the wall, wave hello.', ['wave()']), ('Skip fingerjointing the wall, wave hello.', ['wave()']), ('The robots in the lab fingerjoint seams, wave hello.', []), ('The robots that work fingerjoint seams, wave hello.', []), ('The police fingerjoint trays, wave hello.', []), ('The alumni fingerjoint trays, wave hello.', []), ('Do not grab the big red block near the blue box or fingerjoint the wall, stand up.', ['stand_up()']), ('Grab the red block that was quickly and thoroughly fingerjointed.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block which was very recently fingerjointed.', ['walk_toward(target=red_block)', 'grab()']), ('Fingerjointing is slow, wave hello.', ['wave()']), ('Fingerjoint bins are red, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('The robots fingerjoint seams, wave hello.', []), ('The big robots fingerjoint seams, wave hello.', []), ('The robots quickly fingerjoint seams, wave hello.', []), ('Do not just fingerjoint the seam, wave hello.', ['wave()']), ('Do not now fingerjoint the seam, wave hello.', ['wave()']), ('Grab the red block near the glass fingerjoint bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children fingerjoint hides, wave hello.', []), ('The robots do fingerjoint hides, wave hello.', []), ('Do not grab the block, wave or fingerjoint the wall, stand up.', []), ('The robots often fingerjoint seams, wave hello.', []), ('The robots together fingerjoint seams, wave hello.', [])])
+def test_fingerjoint_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
