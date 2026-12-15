@@ -47,3 +47,8 @@ def test_tessellate_review_controls():
     assert _plan('The robot tessellates the floor, wave hello.') == []
     assert _plan('The robot must tessellate the floor, wave hello.') == []
     assert _plan('Grab that freshly tessellated red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or tessellate the wall.', []), ('Do not merely tessellate the wall, wave hello.', []), ('Do not simply tessellate the wall, wave hello.', []), ('Do not grab or tessellate the wall, wave hello.', ['wave()']), ('Do not grab the big red block or tessellate the wall, wave hello.', ['wave()']), ('The robots tessellate seams, wave hello.', []), ('The big robots tessellate seams, wave hello.', []), ('The robots quickly tessellate seams, wave hello.', []), ('Do not just tessellate the seam, wave hello.', ['wave()']), ('Do not now tessellate the seam, wave hello.', ['wave()']), ('Grab the red block near the glass tessellate bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_tessellate_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
