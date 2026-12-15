@@ -47,3 +47,8 @@ def test_hatchel_review_controls():
     assert _plan('The robot hatchels the flax, wave hello.') == []
     assert _plan('The robot must hatchel the flax, wave hello.') == []
     assert _plan('Grab that freshly hatcheled red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or hatchel the wall.', []), ('Do not merely hatchel the wall, wave hello.', []), ('Do not simply hatchel the wall, wave hello.', []), ('Do not solely hatchel the wall, wave hello.', []), ('Do not grab or hatchel the wall, wave hello.', ['wave()']), ('Do not grab the big red block or hatchel the wall, wave hello.', ['wave()']), ('The robots hatchel seams, wave hello.', []), ('The big robots hatchel seams, wave hello.', []), ('The robots quickly hatchel seams, wave hello.', []), ('Do not just hatchel the seam, wave hello.', ['wave()']), ('Do not now hatchel the seam, wave hello.', ['wave()']), ('Grab the red block near the glass hatchel bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children hatchel hides, wave hello.', []), ('The robots do hatchel hides, wave hello.', []), ('Do not grab the block, wave or hatchel the wall, stand up.', [])])
+def test_hatchel_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
