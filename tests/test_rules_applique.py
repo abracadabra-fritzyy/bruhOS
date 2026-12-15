@@ -44,3 +44,8 @@ def test_applique_review_controls():
     assert _plan('Grab the red block that was just appliqued.') == ['walk_toward(target=red_block)', 'grab()']
     assert _plan('Grab the red block that got appliqued.') == ['walk_toward(target=red_block)', 'grab()']
     assert _plan('Never again applique the patch, wave hello.') == ['wave()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robot appliques the shirt, wave hello.', []), ('The robot must applique the shirt, wave hello.', []), ('My robot appliques the shirt, wave hello.', []), ('Grab that freshly appliqued red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again applique the shirt, wave hello.', ['wave()']), ('Do not only applique the shirt, wave hello.', []), ('Grab the red block near the big shiny new red applique bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just appliqued.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now appliqued.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_applique_subject_and_demonstrative_controls(text, expected):
+    assert _plan(text) == expected
