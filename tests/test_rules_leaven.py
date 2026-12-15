@@ -47,3 +47,8 @@ def test_leaven_review_controls():
     assert _plan('The robot leavens the dough, wave hello.') == []
     assert _plan('The robot must leaven the dough, wave hello.') == []
     assert _plan('Grab that freshly leavened red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or leaven the wall.', []), ('Do not merely leaven the wall, wave hello.', []), ('Do not simply leaven the wall, wave hello.', []), ('Do not grab or leaven the wall, wave hello.', ['wave()']), ('Do not grab the big red block or leaven the wall, wave hello.', ['wave()']), ('The robots leaven seams, wave hello.', []), ('The big robots leaven seams, wave hello.', []), ('The robots quickly leaven seams, wave hello.', []), ('Do not just leaven the seam, wave hello.', ['wave()']), ('Do not now leaven the seam, wave hello.', ['wave()']), ('Grab the red block near the glass leaven bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_leaven_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
