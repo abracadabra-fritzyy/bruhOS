@@ -32,3 +32,8 @@ def test_plain_negated_and_noun_controls_unchanged(text, expected):
 
 def test_stop_still_wins_over_graft():
     assert _plan('Stop grafting the branch.') == ['stop()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robot grafts the branch, wave hello.', []), ('The robot must graft the branch, wave hello.', []), ('My robot grafts the branch, wave hello.', []), ('Grab that freshly grafted red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again graft the branch, wave hello.', ['wave()']), ('Do not only graft the branch, wave hello.', []), ('Grab the red block near the big shiny new red graft bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just grafted.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now grafted.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_graft_subject_and_demonstrative_controls(text, expected):
+    assert _plan(text) == expected
