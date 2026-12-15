@@ -47,3 +47,8 @@ def test_homogenize_review_controls():
     assert _plan('The robot homogenizes the milk, wave hello.') == []
     assert _plan('The robot must homogenize the milk, wave hello.') == []
     assert _plan('Grab that freshly homogenized red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robots homogenize seams, wave hello.', []), ('The big robots homogenize seams, wave hello.', []), ('The robots quickly homogenize seams, wave hello.', []), ('Do not just homogenize the seam, wave hello.', ['wave()']), ('Do not now homogenize the seam, wave hello.', ['wave()']), ('Grab the red block near the glass homogenize bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_homogenize_plural_subject_and_just_negation_controls(text, expected):
+    assert _plan(text) == expected
