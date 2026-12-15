@@ -1,0 +1,54 @@
+"""Chinecolle instruction must not plan the rest and report success.
+
+No whitelist skill can chinecolle, so planning the rest of the instruction
+would seal a successful episode for chinecolling that never happened. The
+planner must return no plan instead, while negated ("do not chinecolle",
+"without chinecolling", coordinated "do not grab or chinecolle"), noun/adjective
+uses -- including modified and compound ones ("the red shiny new bright
+big round small old chinecolle bin", "my red chinecolle bin", "the freshly chinecolled red block") --
+and passive descriptions ("the red block that was chinecolled", "was just
+chinecolled", "that got chinecolled", "that is getting chinecolled") plan exactly as
+before, and stop still wins. "Do not only chinecolle ..." stays an
+instruction; "do not ever again chinecolle ..." does not. The noun
+exemption never covers a subject verb phrase ("The robot chinecolles
+the sheet", "The robot must chinecolle the sheet"), while the demonstrative form
+"Grab that freshly chinecolled red block" plans the grab.
+"""
+
+import pytest
+
+from bruhos.brain.adapters.rules import RulesPlanner
+from bruhos.sim.kinematic import SimBody
+
+
+def _plan(text):
+    return [str(c) for c in RulesPlanner().plan(text, SimBody().observe(), [])]
+
+
+@pytest.mark.parametrize("text", ['Chinecolle the sheet and wave hello.', 'Chinecolling the sheet, grab the red block.', 'Grab the red block, then chinecolle the sheet.', 'He chinecolles the sheet, wave hello.', 'Never wave, chinecolle the sheet and grab the red block.', 'Chinecolle the sheet, then stand up.'])
+def test_chinecolle_instruction_plans_nothing(text):
+    assert _plan(text) == []
+
+
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not chinecolle the sheet, wave hello.', ['wave()']), ('Without chinecolling the sheet, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never chinecolle the sheet, wave hello.', ['wave()']), ('Do not ever chinecolle the sheet, wave hello.', ['wave()']), ('Cannot chinecolle the sheet, wave hello.', ['wave()']), ("Shouldn't chinecolle the sheet, wave hello.", ['wave()']), ('Do not quickly chinecolle the sheet, wave hello.', ['wave()']), ('Grab the red block near the chinecolle bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red chinecolle bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the freshly chinecolled red block.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red shiny new bright big round small old chinecolle bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near my red chinecolle bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was chinecolled.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was freshly chinecolled.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that got chinecolled.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that gets chinecolled every spring.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is getting chinecolled.', ['walk_toward(target=red_block)', 'grab()']), ('Do not grab or chinecolle the sheet, stand up.', ['stand_up()']), ('Do not grab the big red block or chinecolle the sheet, stand up.', ['stand_up()'])])
+def test_plain_negated_and_noun_controls_unchanged(text, expected):
+    assert _plan(text) == expected
+
+
+def test_stop_still_wins_over_chinecolle():
+    assert _plan('Stop chinecolling the sheet.') == ['stop()']
+
+
+def test_chinecolle_review_controls():
+    assert _plan('Do not only chinecolle the sheet, wave hello.') == []
+    assert _plan('Do not ever again chinecolle the sheet, wave hello.') == ['wave()']
+    assert _plan('Grab the red block that is now chinecolled.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that was just chinecolled.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('The robot chinecolles the sheet, wave hello.') == []
+    assert _plan('The robot must chinecolle the sheet, wave hello.') == []
+    assert _plan('Grab that freshly chinecolled red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or chinecolle the wall.', []), ('Do not merely chinecolle the wall, wave hello.', []), ('Do not simply chinecolle the wall, wave hello.', []), ('Do not solely chinecolle the wall, wave hello.', []), ('Grab the red block, neither wave nor chinecolle the wall.', ['wave()']), ('Refrain from chinecolling the wall, wave hello.', ['wave()']), ('Avoid chinecolling the wall, wave hello.', ['wave()']), ('Skip chinecolling the wall, wave hello.', ['wave()']), ('The robots in the lab chinecolle seams, wave hello.', []), ('The robots that work chinecolle seams, wave hello.', []), ('The police chinecolle trays, wave hello.', []), ('The alumni chinecolle trays, wave hello.', []), ('Do not grab the big red block near the blue box or chinecolle the wall, stand up.', ['stand_up()']), ('Grab the red block that was quickly and thoroughly chinecolled.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block which was very recently chinecolled.', ['walk_toward(target=red_block)', 'grab()']), ('Chinecolling is slow, wave hello.', ['wave()']), ('Chinecolle bins are red, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('The robots chinecolle seams, wave hello.', []), ('The big robots chinecolle seams, wave hello.', []), ('The robots quickly chinecolle seams, wave hello.', []), ('Do not just chinecolle the seam, wave hello.', ['wave()']), ('Do not now chinecolle the seam, wave hello.', ['wave()']), ('Grab the red block near the glass chinecolle bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children chinecolle hides, wave hello.', []), ('The robots do chinecolle hides, wave hello.', []), ('Do not grab the block, wave or chinecolle the wall, stand up.', []), ('The robots often chinecolle seams, wave hello.', []), ('The robots together chinecolle seams, wave hello.', []), ('Grab the red block near the chinecolles.', ['walk_toward(target=red_block)', 'grab()']), ('Get the interlining chinecolled, wave hello.', []), ('Do a chinecolle wave.', []), ('Do not grab and chinecolle the wall, wave hello.', ['wave()']), ('Do not under any circumstances chinecolle the wall, wave hello.', ['wave()']), ('Ch inecolle the wall and wave hello.', []), ('Do not ch inecolle the wall, wave hello.', ['wave()']), ('Grab the red block and use the chinecolle on it.', []), ('Grab the red block and apply the chinecolle to it.', []), ('Wave hello and pour the chinecolle on the block.', []), ('Grab the red block near the chinecolle on the table.', ['walk_toward(target=red_block)', 'grab()']), ('Chinecolle is slow, wave hello.', ['wave()']), ('Chinecolle coat is red, wave hello.', ['wave()']), ('The robots in the big red old lab chinecolle seams, wave hello.', []), ('The robots that work in the big lab chinecolle seams, wave hello.', []), ('Grab the red block chinecolled yesterday.', ['walk_toward(target=red_block)', 'grab()']), ('Get the red block chinecolled, wave hello.', []), ('Grab the red block that remains chinecolled.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that seems chinecolled.', ['walk_toward(target=red_block)', 'grab()']), ('Do not grab or wave or chinecolle the wall, stand up.', ['stand_up()']), ('Do not grab, wave, or chinecolle the wall, stand up.', ['stand_up()']), ('No more chinecolling, wave hello.', ['wave()']), ('Instead of chinecolling, wave hello.', ['wave()']), ('Rather than chinecolle the wall, wave hello.', ['wave()']), ('Instead of waving, chinecolle the wall.', []), ('Chinecolle-free boards are red, wave hello.', ['wave()']), ('Chinecolling the board is slow, wave hello.', ['wave()']), ('Chinecolling seams takes time, wave hello.', ['wave()']), ('Chinecolling the board, grab the red block.', []), ('Chi-necolle the wall and wave hello.', []), ('Do a chinecolle.', []), ('Make a chinecolle.', []), ('Perform a chinecolle.', []), ('Give it a chinecolle.', []), ('Do a chinecolle on the seam, wave hello.', []), ('Do a quick chinecolle, wave hello.', []), ('Do not do a chinecolle, wave hello.', ['wave()']), ('Never give it a chinecolle, wave hello.', ['wave()']), ('Grab the chinecolle bin.', ['walk_toward(target=box)', 'grab()']), ('Make a chinecolle bin, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('The robot chinecolle pots, wave hello.', []), ('The robot chinecolle cloth, wave hello.', []), ('The big robot chinecolle pots, wave hello.', []), ('It chinecolle pots, wave hello.', []), ('The red chinecolle pots are red, wave hello.', ['wave()']), ('The chinecolle pots are red, wave hello.', ['wave()']), ('The robot chinecolle bin is red, wave hello.', ['wave()']), ('Do not grab or wave hello or chinecolle the wall, stand up.', ['stand_up()']), ('Do not grab or kick the ball or chinecolle the wall, stand up.', ['stand_up()']), ('Do not grab, wave hello, or chinecolle the wall, stand up.', ['stand_up()']), ('Do not grab, kick the ball, or chinecolle the wall, stand up.', ['stand_up()']), ('Do not grab or wave hello, chinecolle the wall.', [])])
+def test_chinecolle_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
