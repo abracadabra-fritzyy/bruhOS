@@ -47,3 +47,8 @@ def test_austenitize_review_controls():
     assert _plan('The robot austenitizes the steel, wave hello.') == []
     assert _plan('The robot must austenitize the steel, wave hello.') == []
     assert _plan('Grab that freshly austenitized red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or austenitize the wall.', []), ('Do not merely austenitize the wall, wave hello.', []), ('Do not simply austenitize the wall, wave hello.', []), ('Do not solely austenitize the wall, wave hello.', []), ('Do not grab or austenitize the wall, wave hello.', ['wave()']), ('Do not grab the big red block or austenitize the wall, wave hello.', ['wave()']), ('Grab the red block, neither wave nor austenitize the wall.', ['walk_toward(target=red_block)', 'grab()']), ('Refrain from austenitizing the wall, wave hello.', ['wave()']), ('Avoid austenitizing the wall, wave hello.', ['wave()']), ('Skip austenitizing the wall, wave hello.', ['wave()']), ('The robots austenitize seams, wave hello.', []), ('The big robots austenitize seams, wave hello.', []), ('The robots quickly austenitize seams, wave hello.', []), ('Do not just austenitize the seam, wave hello.', ['wave()']), ('Do not now austenitize the seam, wave hello.', ['wave()']), ('Grab the red block near the glass austenitize bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children austenitize hides, wave hello.', []), ('The robots do austenitize hides, wave hello.', []), ('Do not grab the block, wave or austenitize the wall, stand up.', [])])
+def test_austenitize_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
