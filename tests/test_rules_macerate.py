@@ -47,3 +47,8 @@ def test_macerate_review_controls():
     assert _plan('The robot macerates the herbs, wave hello.') == []
     assert _plan('The robot must macerate the herbs, wave hello.') == []
     assert _plan('Grab that freshly macerated red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or macerate the wall.', []), ('Do not merely macerate the wall, wave hello.', []), ('Do not simply macerate the wall, wave hello.', []), ('Do not solely macerate the wall, wave hello.', []), ('Do not grab or macerate the wall, wave hello.', ['wave()']), ('Do not grab the big red block or macerate the wall, wave hello.', ['wave()']), ('The robots macerate seams, wave hello.', []), ('The big robots macerate seams, wave hello.', []), ('The robots quickly macerate seams, wave hello.', []), ('Do not just macerate the seam, wave hello.', ['wave()']), ('Do not now macerate the seam, wave hello.', ['wave()']), ('Grab the red block near the glass macerate bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children macerate hides, wave hello.', []), ('The robots do macerate hides, wave hello.', []), ('Do not grab the block, wave or macerate the wall, stand up.', [])])
+def test_macerate_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
