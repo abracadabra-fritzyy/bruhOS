@@ -47,3 +47,8 @@ def test_mercerize_review_controls():
     assert _plan('The robot mercerizes the cloth, wave hello.') == []
     assert _plan('The robot must mercerize the cloth, wave hello.') == []
     assert _plan('Grab that freshly mercerized red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or mercerize the wall.', []), ('Do not merely mercerize the wall, wave hello.', []), ('Do not simply mercerize the wall, wave hello.', []), ('Do not grab or mercerize the wall, wave hello.', ['wave()']), ('Do not grab the big red block or mercerize the wall, wave hello.', ['wave()']), ('The robots mercerize seams, wave hello.', []), ('The big robots mercerize seams, wave hello.', []), ('The robots quickly mercerize seams, wave hello.', []), ('Do not just mercerize the seam, wave hello.', ['wave()']), ('Do not now mercerize the seam, wave hello.', ['wave()']), ('Grab the red block near the glass mercerize bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children mercerize hides, wave hello.', []), ('The robots do mercerize hides, wave hello.', []), ('Do not grab the block, wave or mercerize the wall, stand up.', [])])
+def test_mercerize_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
