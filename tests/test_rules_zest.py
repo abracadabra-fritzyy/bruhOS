@@ -52,3 +52,8 @@ def test_zest_review_controls():
 @pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or zest the wall.', []), ('Do not merely zest the wall, wave hello.', []), ('Do not simply zest the wall, wave hello.', []), ('Do not grab or zest the wall, wave hello.', ['wave()']), ('Do not grab the big red block or zest the wall, wave hello.', ['wave()']), ('The robots zest seams, wave hello.', []), ('The big robots zest seams, wave hello.', []), ('The robots quickly zest seams, wave hello.', []), ('Do not just zest the seam, wave hello.', ['wave()']), ('Do not now zest the seam, wave hello.', ['wave()']), ('Grab the red block near the glass zest bin.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_zest_plural_subject_clause_boundary_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('The children zest oysters, wave hello.', []), ('The people zest seams, wave hello.', []), ('Do not grab the block, wave or zest the wall, stand up.', []), ('Grab the red block near the red shiny new bright big round small old heavy zest bin.', ['walk_toward(target=red_block)', 'grab()']), ('Do not grab the big red block or zest the wall, wave hello.', ['wave()']), ('Do not wave or zest the wall, stand up.', ['stand_up()'])])
+def test_zest_irregular_plural_comma_clause_modifier_cap(text, expected):
+    assert _plan(text) == expected
