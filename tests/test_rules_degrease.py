@@ -1,0 +1,54 @@
+"""Degrease instruction must not plan the rest and report success.
+
+No whitelist skill can degrease, so planning the rest of the instruction
+would seal a successful episode for degreasing that never happened. The
+planner must return no plan instead, while negated ("do not degrease",
+"without degreasing", coordinated "do not grab or degrease"), noun/adjective
+uses -- including modified and compound ones ("the red shiny new bright
+big round small old degrease bin", "my red degrease bin", "the freshly degreased red block") --
+and passive descriptions ("the red block that was degreased", "was just
+degreased", "that got degreased", "that is getting degreased") plan exactly as
+before, and stop still wins. "Do not only degrease ..." stays an
+instruction; "do not ever again degrease ..." does not. The noun
+exemption never covers a subject verb phrase ("The robot degreases
+the steel", "The robot must degrease the steel"), while the demonstrative form
+"Grab that freshly degreased red block" plans the grab.
+"""
+
+import pytest
+
+from bruhos.brain.adapters.rules import RulesPlanner
+from bruhos.sim.kinematic import SimBody
+
+
+def _plan(text):
+    return [str(c) for c in RulesPlanner().plan(text, SimBody().observe(), [])]
+
+
+@pytest.mark.parametrize("text", ['Degrease the steel and wave hello.', 'Degreasing the steel, grab the red block.', 'Grab the red block, then degrease the steel.', 'He degreases the steel, wave hello.', 'Never wave, degrease the steel and grab the red block.', 'Degrease the steel, then stand up.'])
+def test_degrease_instruction_plans_nothing(text):
+    assert _plan(text) == []
+
+
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not degrease the steel, wave hello.', ['wave()']), ('Without degreasing the steel, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never degrease the steel, wave hello.', ['wave()']), ('Do not ever degrease the steel, wave hello.', ['wave()']), ('Cannot degrease the steel, wave hello.', ['wave()']), ("Shouldn't degrease the steel, wave hello.", ['wave()']), ('Do not quickly degrease the steel, wave hello.', ['wave()']), ('Grab the red block near the degrease bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red degrease bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the freshly degreased red block.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red shiny new bright big round small old degrease bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near my red degrease bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was degreased.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was freshly degreased.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that got degreased.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that gets degreased every spring.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is getting degreased.', ['walk_toward(target=red_block)', 'grab()']), ('Do not grab or degrease the steel, stand up.', ['stand_up()']), ('Do not grab the big red block or degrease the steel, stand up.', ['stand_up()'])])
+def test_plain_negated_and_noun_controls_unchanged(text, expected):
+    assert _plan(text) == expected
+
+
+def test_stop_still_wins_over_degrease():
+    assert _plan('Stop degreasing the steel.') == ['stop()']
+
+
+def test_degrease_review_controls():
+    assert _plan('Do not only degrease the steel, wave hello.') == []
+    assert _plan('Do not ever again degrease the steel, wave hello.') == ['wave()']
+    assert _plan('Grab the red block that is now degreased.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that was just degreased.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('The robot degreases the steel, wave hello.') == []
+    assert _plan('The robot must degrease the steel, wave hello.') == []
+    assert _plan('Grab that freshly degreased red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or degrease the wall.', []), ('Do not merely degrease the wall, wave hello.', []), ('Do not simply degrease the wall, wave hello.', []), ('Do not solely degrease the wall, wave hello.', []), ('Grab the red block, neither wave nor degrease the wall.', ['wave()']), ('Refrain from degreasing the wall, wave hello.', ['wave()']), ('Avoid degreasing the wall, wave hello.', ['wave()']), ('Skip degreasing the wall, wave hello.', ['wave()']), ('The robots in the lab degrease seams, wave hello.', []), ('The robots that work degrease seams, wave hello.', []), ('The police degrease trays, wave hello.', []), ('The alumni degrease trays, wave hello.', []), ('Do not grab the big red block near the blue box or degrease the wall, stand up.', ['stand_up()']), ('Grab the red block that was quickly and thoroughly degreased.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block which was very recently degreased.', ['walk_toward(target=red_block)', 'grab()']), ('Degreasing is slow, wave hello.', ['wave()']), ('Degrease bins are red, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('The robots degrease seams, wave hello.', []), ('The big robots degrease seams, wave hello.', []), ('The robots quickly degrease seams, wave hello.', []), ('Do not just degrease the seam, wave hello.', ['wave()']), ('Do not now degrease the seam, wave hello.', ['wave()']), ('Grab the red block near the glass degrease bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children degrease hides, wave hello.', []), ('The robots do degrease hides, wave hello.', []), ('Do not grab the block, wave or degrease the wall, stand up.', []), ('The robots often degrease seams, wave hello.', []), ('The robots together degrease seams, wave hello.', [])])
+def test_degrease_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
