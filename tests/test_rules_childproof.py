@@ -35,3 +35,8 @@ def test_plain_negated_and_noun_controls_unchanged(text, expected):
 
 def test_stop_still_wins_over_childproof():
     assert _plan('Stop childproofing the cabinet.') == ['stop()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robot childproofs the cabinet, wave hello.', []), ('The robot must childproof the cabinet, wave hello.', []), ('My robot childproofs the cabinet, wave hello.', []), ('Grab that freshly childproofed red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again childproof the cabinet, wave hello.', ['wave()']), ('Do not only childproof the cabinet, wave hello.', []), ('Grab the red block near the big shiny new red childproof bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just childproofed.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now childproofed.', ['walk_toward(target=red_block)', 'grab()']), ('Child-proof the cabinet, wave hello.', [])])
+def test_childproof_subject_and_demonstrative_controls(text, expected):
+    assert _plan(text) == expected
