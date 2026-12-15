@@ -32,3 +32,8 @@ def test_plain_negated_and_noun_controls_unchanged(text, expected):
 
 def test_stop_still_wins_over_espalier():
     assert _plan('Stop espaliering the pear tree.') == ['stop()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robot espaliers the pear tree, wave hello.', []), ('The robot must espalier the pear tree, wave hello.', []), ('My robot espaliers the pear tree, wave hello.', []), ('Grab that freshly espaliered red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again espalier the pear tree, wave hello.', ['wave()']), ('Do not only espalier the pear tree, wave hello.', []), ('Grab the red block near the big shiny new red espalier bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just espaliered.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now espaliered.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_espalier_subject_and_demonstrative_controls(text, expected):
+    assert _plan(text) == expected
