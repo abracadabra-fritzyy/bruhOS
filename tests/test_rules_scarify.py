@@ -32,3 +32,8 @@ def test_plain_negated_and_noun_controls_unchanged(text, expected):
 
 def test_stop_still_wins_over_scarify():
     assert _plan('Stop scarifying the lawn.') == ['stop()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robot scarifies the lawn, wave hello.', []), ('The robot must scarify the lawn, wave hello.', []), ('My robot scarifies the lawn, wave hello.', []), ('Grab that freshly scarified red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again scarify the lawn, wave hello.', ['wave()']), ('Do not only scarify the lawn, wave hello.', []), ('Grab the red block near the big shiny new red scarify bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just scarified.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now scarified.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_scarify_subject_and_demonstrative_controls(text, expected):
+    assert _plan(text) == expected
