@@ -52,3 +52,8 @@ def test_mordant_review_controls():
 @pytest.mark.parametrize("text,expected", [('The robots mordant seams, wave hello.', []), ('The big robots mordant seams, wave hello.', []), ('The robots quickly mordant seams, wave hello.', []), ('Do not just mordant the seam, wave hello.', ['wave()']), ('Do not now mordant the seam, wave hello.', ['wave()']), ('Grab the red block near the glass mordant bin.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_mordant_plural_subject_and_just_negation_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or mordant the wall.', []), ('Do not merely mordant the wall, wave hello.', []), ('Do not simply mordant the wall, wave hello.', []), ('Do not grab or mordant the wall, wave hello.', ['wave()']), ('Do not grab the big red block or mordant the wall, wave hello.', ['wave()']), ('The robots mordant seams, wave hello.', []), ('The big robots mordant seams, wave hello.', []), ('The robots quickly mordant seams, wave hello.', []), ('Do not just mordant the seam, wave hello.', ['wave()']), ('Do not now mordant the seam, wave hello.', ['wave()']), ('Grab the red block near the glass mordant bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_mordant_clause_boundary_and_merely_controls(text, expected):
+    assert _plan(text) == expected
