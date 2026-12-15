@@ -47,3 +47,8 @@ def test_supercalender_review_controls():
     assert _plan('The robot supercalenders the paper, wave hello.') == []
     assert _plan('The robot must supercalender the paper, wave hello.') == []
     assert _plan('Grab that freshly supercalendered red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or supercalender the wall.', []), ('Do not merely supercalender the wall, wave hello.', []), ('Do not simply supercalender the wall, wave hello.', []), ('Do not solely supercalender the wall, wave hello.', []), ('Do not grab or supercalender the wall, wave hello.', ['wave()']), ('Do not grab the big red block or supercalender the wall, wave hello.', ['wave()']), ('The robots supercalender seams, wave hello.', []), ('The big robots supercalender seams, wave hello.', []), ('The robots quickly supercalender seams, wave hello.', []), ('Do not just supercalender the seam, wave hello.', ['wave()']), ('Do not now supercalender the seam, wave hello.', ['wave()']), ('Grab the red block near the glass supercalender bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children supercalender hides, wave hello.', []), ('The robots do supercalender hides, wave hello.', []), ('Do not grab the block, wave or supercalender the wall, stand up.', [])])
+def test_supercalender_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
