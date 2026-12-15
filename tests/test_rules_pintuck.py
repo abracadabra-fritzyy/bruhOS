@@ -44,3 +44,8 @@ def test_pintuck_review_controls():
     assert _plan('Grab the red block that was just pintucked.') == ['walk_toward(target=red_block)', 'grab()']
     assert _plan('Grab the red block that got pintucked.') == ['walk_toward(target=red_block)', 'grab()']
     assert _plan('Never again pintuck the blouse, wave hello.') == ['wave()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robot pintucks the panel, wave hello.', []), ('The robot must pintuck the panel, wave hello.', []), ('My robot pintucks the panel, wave hello.', []), ('Grab that freshly pintucked red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again pintuck the panel, wave hello.', ['wave()']), ('Do not only pintuck the panel, wave hello.', []), ('Grab the red block near the big shiny new red pintuck bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just pintucked.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now pintucked.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_pintuck_subject_and_demonstrative_controls(text, expected):
+    assert _plan(text) == expected
