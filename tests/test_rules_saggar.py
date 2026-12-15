@@ -1,0 +1,49 @@
+"""Saggar instruction must not plan the rest and report success.
+
+No whitelist skill can saggar, so planning the rest of the instruction
+would seal a successful episode for saggaring that never happened. The
+planner must return no plan instead, while negated ("do not saggar",
+"without saggaring", coordinated "do not grab or saggar"), noun/adjective
+uses -- including modified and compound ones ("the red shiny new bright
+big round small old saggar bin", "my red saggar bin", "the freshly saggared red block") --
+and passive descriptions ("the red block that was saggared", "was just
+saggared", "that got saggared", "that is getting saggared") plan exactly as
+before, and stop still wins. "Do not only saggar ..." stays an
+instruction; "do not ever again saggar ..." does not. The noun
+exemption never covers a subject verb phrase ("The robot saggars
+the pot", "The robot must saggar the pot"), while the demonstrative form
+"Grab that freshly saggared red block" plans the grab.
+"""
+
+import pytest
+
+from bruhos.brain.adapters.rules import RulesPlanner
+from bruhos.sim.kinematic import SimBody
+
+
+def _plan(text):
+    return [str(c) for c in RulesPlanner().plan(text, SimBody().observe(), [])]
+
+
+@pytest.mark.parametrize("text", ['Saggar the pot and wave hello.', 'Saggaring the pot, grab the red block.', 'Grab the red block, then saggar the pot.', 'He saggars the pot, wave hello.', 'Never wave, saggar the pot and grab the red block.', 'Saggar the pot, then stand up.'])
+def test_saggar_instruction_plans_nothing(text):
+    assert _plan(text) == []
+
+
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not saggar the pot, wave hello.', ['wave()']), ('Without saggaring the pot, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never saggar the pot, wave hello.', ['wave()']), ('Do not ever saggar the pot, wave hello.', ['wave()']), ('Cannot saggar the pot, wave hello.', ['wave()']), ("Shouldn't saggar the pot, wave hello.", ['wave()']), ('Do not quickly saggar the pot, wave hello.', ['wave()']), ('Grab the red block near the saggar bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red saggar bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the freshly saggared red block.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red shiny new bright big round small old saggar bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near my red saggar bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was saggared.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was freshly saggared.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that got saggared.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that gets saggared every spring.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is getting saggared.', ['walk_toward(target=red_block)', 'grab()']), ('Do not grab or saggar the pot, stand up.', ['stand_up()']), ('Do not grab the big red block or saggar the pot, stand up.', ['stand_up()'])])
+def test_plain_negated_and_noun_controls_unchanged(text, expected):
+    assert _plan(text) == expected
+
+
+def test_stop_still_wins_over_saggar():
+    assert _plan('Stop saggaring the pot.') == ['stop()']
+
+
+def test_saggar_review_controls():
+    assert _plan('Do not only saggar the pot, wave hello.') == []
+    assert _plan('Do not ever again saggar the pot, wave hello.') == ['wave()']
+    assert _plan('Grab the red block that is now saggared.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that was just saggared.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('The robot saggars the pot, wave hello.') == []
+    assert _plan('The robot must saggar the pot, wave hello.') == []
+    assert _plan('Grab that freshly saggared red block.') == ['walk_toward(target=red_block)', 'grab()']
