@@ -40,3 +40,8 @@ def test_stop_still_wins_over_topdress():
 @pytest.mark.parametrize("text,expected", [('The robot topdresses the lawn, wave hello.', []), ('The robot must topdress the lawn, wave hello.', []), ('My robot topdresses the lawn, wave hello.', []), ('Grab that freshly topdressed red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again topdress the lawn, wave hello.', ['wave()']), ('Do not only topdress the lawn, wave hello.', []), ('Grab the red block near the big shiny new red topdress bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just topdressed.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now topdressed.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_topdress_subject_and_demonstrative_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or topdress the wall.', []), ('Do not merely topdress the wall, wave hello.', []), ('Do not simply topdress the wall, wave hello.', []), ('Do not grab or topdress the wall, wave hello.', ['wave()']), ('Do not grab the big red block or topdress the wall, wave hello.', ['wave()']), ('The robots topdress seams, wave hello.', []), ('The big robots topdress seams, wave hello.', []), ('The robots quickly topdress seams, wave hello.', []), ('Do not just topdress the seam, wave hello.', ['wave()']), ('Do not now topdress the seam, wave hello.', ['wave()']), ('Grab the red block near the glass topdress bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_topdress_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
