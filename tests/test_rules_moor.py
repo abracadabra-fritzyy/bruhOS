@@ -32,3 +32,11 @@ def test_plain_negated_and_noun_controls_unchanged(text, expected):
 
 def test_stop_still_wins_over_moor():
     assert _plan('Stop mooring the boat.') == ['stop()']
+
+def test_moor_review_controls():
+    assert _plan('Do not only moor the wall, wave hello.') == []
+    assert _plan('Do not ever again moor the wall, wave hello.') == ['wave()']
+    assert _plan('Grab the red block near the red shiny new bright moor bin.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that is now moored.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that was just moored.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that got moored.') == ['walk_toward(target=red_block)', 'grab()']
