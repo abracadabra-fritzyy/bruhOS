@@ -52,3 +52,8 @@ def test_spatchcock_review_controls():
 @pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or spatchcock the wall.', []), ('Do not merely spatchcock the wall, wave hello.', []), ('Do not simply spatchcock the wall, wave hello.', []), ('Do not grab or spatchcock the wall, wave hello.', ['wave()']), ('Do not grab the big red block or spatchcock the wall, wave hello.', ['wave()']), ('The robots spatchcock seams, wave hello.', []), ('The big robots spatchcock seams, wave hello.', []), ('The robots quickly spatchcock seams, wave hello.', []), ('Do not just spatchcock the seam, wave hello.', ['wave()']), ('Do not now spatchcock the seam, wave hello.', ['wave()']), ('Grab the red block near the glass spatchcock bin.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_spatchcock_plural_subject_clause_boundary_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('The children spatchcock oysters, wave hello.', []), ('The people spatchcock seams, wave hello.', []), ('Do not grab the block, wave or spatchcock the wall, stand up.', []), ('Grab the red block near the red shiny new bright big round small old heavy spatchcock bin.', ['walk_toward(target=red_block)', 'grab()']), ('Do not grab the big red block or spatchcock the wall, wave hello.', ['wave()']), ('Do not wave or spatchcock the wall, stand up.', ['stand_up()'])])
+def test_spatchcock_irregular_plural_comma_clause_modifier_cap(text, expected):
+    assert _plan(text) == expected
