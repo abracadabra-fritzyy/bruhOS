@@ -47,3 +47,8 @@ def test_singe_review_controls():
     assert _plan('The robot singes the cloth, wave hello.') == []
     assert _plan('The robot must singe the cloth, wave hello.') == []
     assert _plan('Grab that freshly singed red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or singe the wall.', []), ('Do not merely singe the wall, wave hello.', []), ('Do not simply singe the wall, wave hello.', []), ('Do not grab or singe the wall, wave hello.', ['wave()']), ('Do not grab the big red block or singe the wall, wave hello.', ['wave()']), ('The robots singe seams, wave hello.', []), ('The big robots singe seams, wave hello.', []), ('The robots quickly singe seams, wave hello.', []), ('Do not just singe the seam, wave hello.', ['wave()']), ('Do not now singe the seam, wave hello.', ['wave()']), ('Grab the red block near the glass singe bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_singe_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
