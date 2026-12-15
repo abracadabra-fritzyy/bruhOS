@@ -47,3 +47,8 @@ def test_croze_review_controls():
     assert _plan('The robot crozes the stave, wave hello.') == []
     assert _plan('The robot must croze the stave, wave hello.') == []
     assert _plan('Grab that freshly crozed red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or croze the wall.', []), ('Do not merely croze the wall, wave hello.', []), ('Do not simply croze the wall, wave hello.', []), ('Do not grab or croze the wall, wave hello.', ['wave()']), ('Do not grab the big red block or croze the wall, wave hello.', ['wave()']), ('The robots croze seams, wave hello.', []), ('The big robots croze seams, wave hello.', []), ('The robots quickly croze seams, wave hello.', []), ('Do not just croze the seam, wave hello.', ['wave()']), ('Do not now croze the seam, wave hello.', ['wave()']), ('Grab the red block near the glass croze bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children croze hides, wave hello.', []), ('The robots do croze hides, wave hello.', []), ('Do not grab the block, wave or croze the wall, stand up.', [])])
+def test_croze_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
