@@ -47,3 +47,8 @@ def test_scumble_review_controls():
     assert _plan('The robot scumbles the painting, wave hello.') == []
     assert _plan('The robot must scumble the painting, wave hello.') == []
     assert _plan('Grab that freshly scumbled red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Grab the painting that scumbles, wave hello.', ['grab()']), ('Grab the painting which scumbles, wave hello.', ['grab()']), ('The robot scumbles the painting, wave hello.', [])])
+def test_scumble_relative_clause_description(text, expected):
+    assert _plan(text) == expected

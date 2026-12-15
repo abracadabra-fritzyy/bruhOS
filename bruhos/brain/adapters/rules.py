@@ -43,7 +43,7 @@ def _scumble(s: str) -> bool:
     "the freshly scumbled red block", "that freshly scumbled red block"):
     the exemption allows up to eight modifier words after a/an/the, a
     demonstrative or a possessive, but not clause, modal or object
-    words, and it never applies to the third-person -s form or when a
+    words, and it never applies to the third-person -s form (except a relative-clause description directly after that/which, "grab the painting that scumbles") or when a
     determiner/pronoun object follows, so a subject verb phrase
     ("the robot scumbles the painting", "the robot must scumble the painting") and
     "grab the red block, then scumble ..." still count as instructions. A passive past participle directly after
@@ -64,6 +64,8 @@ def _scumble(s: str) -> bool:
             continue  # negator scoping over a coordinated verb phrase
         if m.group(0) == "scumbled" and re.search(r"\b(?:was|were|been|is|are|be|being|get|gets|got|getting)\s+(?:(?:\w+ly|now|already|just|still|recently|newly)\s+)*$", s[:m.start()]):
             continue  # passive description ("was scumbled"), never an imperative
+        if re.search(r"\b(?:that|which)\s+$", s[:m.start()]):
+            continue  # relative-clause description of the object noun ("grab the painting that scumbles"), not an instruction
         if m.group(0) != "scumbles" and not re.match(r"\s+(?:a|an|the|this|that|these|those|my|your|his|her|its|our|their|it|them|him|me|us)\b", s[m.end():]) and re.search(r"\b(?:a|an|the|this|that|these|those|my|your|his|her|its|our|their)(?:\s+(?!(?:must|should|will|would|can|could|shall|may|might|to|then|and|or|but|block|cube|brick|box|bin|basket|ball|line|hello|please|now|first|next|grab|wave|kick|follow|stand|release|drop|put|place|bring|move|carry|throw|take|get|hold|walk|go|come|approach|look|face|turn|find|locate|search|detect|see|stop|halt|freeze)\b)\w+){0,8}\s+$", s[:m.start()]):
             continue  # noun/adjective/compound use (never the -s verb form, never before a determiner/pronoun object), not a scumble instruction
         return True
