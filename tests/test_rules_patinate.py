@@ -44,3 +44,8 @@ def test_patinate_review_controls():
     assert _plan('Grab the red block that was just patinated.') == ['walk_toward(target=red_block)', 'grab()']
     assert _plan('Grab the red block that got patinated.') == ['walk_toward(target=red_block)', 'grab()']
     assert _plan('Never again patinate the bronze, wave hello.') == ['wave()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robot patinates the panel, wave hello.', []), ('The robot must patinate the panel, wave hello.', []), ('My robot patinates the panel, wave hello.', []), ('Grab that freshly patinated red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again patinate the panel, wave hello.', ['wave()']), ('Do not only patinate the panel, wave hello.', []), ('Grab the red block near the big shiny new red patinate bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just patinated.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now patinated.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_patinate_subject_and_demonstrative_controls(text, expected):
+    assert _plan(text) == expected
