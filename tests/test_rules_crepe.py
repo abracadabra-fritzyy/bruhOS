@@ -47,3 +47,8 @@ def test_crepe_review_controls():
     assert _plan('The robot crepes the paper, wave hello.') == []
     assert _plan('The robot must crepe the paper, wave hello.') == []
     assert _plan('Grab that freshly creped red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or crepe the wall.', []), ('Do not merely crepe the wall, wave hello.', []), ('Do not simply crepe the wall, wave hello.', []), ('Do not solely crepe the wall, wave hello.', []), ('Do not grab or crepe the wall, wave hello.', ['wave()']), ('Do not grab the big red block or crepe the wall, wave hello.', ['wave()']), ('The robots crepe seams, wave hello.', []), ('The big robots crepe seams, wave hello.', []), ('The robots quickly crepe seams, wave hello.', []), ('Do not just crepe the seam, wave hello.', ['wave()']), ('Do not now crepe the seam, wave hello.', ['wave()']), ('Grab the red block near the glass crepe bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children crepe hides, wave hello.', []), ('The robots do crepe hides, wave hello.', []), ('Do not grab the block, wave or crepe the wall, stand up.', [])])
+def test_crepe_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
