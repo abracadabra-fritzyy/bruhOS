@@ -47,3 +47,8 @@ def test_delime_review_controls():
     assert _plan('The robot delimes the hide, wave hello.') == []
     assert _plan('The robot must delime the hide, wave hello.') == []
     assert _plan('Grab that freshly delimed red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or delime the wall.', []), ('Do not merely delime the wall, wave hello.', []), ('Do not simply delime the wall, wave hello.', []), ('Do not grab or delime the wall, wave hello.', ['wave()']), ('Do not grab the big red block or delime the wall, wave hello.', ['wave()']), ('The robots delime seams, wave hello.', []), ('The big robots delime seams, wave hello.', []), ('The robots quickly delime seams, wave hello.', []), ('Do not just delime the seam, wave hello.', ['wave()']), ('Do not now delime the seam, wave hello.', ['wave()']), ('Grab the red block near the glass delime bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children delime hides, wave hello.', []), ('The robots do delime hides, wave hello.', []), ('Do not grab the block, wave or delime the wall, stand up.', [])])
+def test_delime_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
