@@ -47,3 +47,8 @@ def test_saponify_review_controls():
     assert _plan('The robot saponifies the oil, wave hello.') == []
     assert _plan('The robot must saponify the oil, wave hello.') == []
     assert _plan('Grab that freshly saponified red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or saponify the wall.', []), ('Do not merely saponify the wall, wave hello.', []), ('Do not simply saponify the wall, wave hello.', []), ('Do not grab or saponify the wall, wave hello.', ['wave()']), ('Do not grab the big red block or saponify the wall, wave hello.', ['wave()']), ('The robots saponify seams, wave hello.', []), ('The big robots saponify seams, wave hello.', []), ('The robots quickly saponify seams, wave hello.', []), ('Do not just saponify the seam, wave hello.', ['wave()']), ('Do not now saponify the seam, wave hello.', ['wave()']), ('Grab the red block near the glass saponify bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children saponify hides, wave hello.', []), ('The robots do saponify hides, wave hello.', []), ('Do not grab the block, wave or saponify the wall, stand up.', [])])
+def test_saponify_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
