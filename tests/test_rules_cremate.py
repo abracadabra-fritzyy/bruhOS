@@ -35,3 +35,8 @@ def test_plain_negated_and_noun_controls_unchanged(text, expected):
 
 def test_stop_still_wins_over_cremate():
     assert _plan('Stop cremating the body.') == ['stop()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robot cremates the body, wave hello.', []), ('The robot must cremate the body, wave hello.', []), ('My robot cremates the body, wave hello.', []), ('Grab that freshly cremated red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again cremate the body, wave hello.', ['wave()']), ('Do not only cremate the body, wave hello.', []), ('Grab the red block near the big shiny new red cremate bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just cremated.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now cremated.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_cremate_subject_and_demonstrative_controls(text, expected):
+    assert _plan(text) == expected
