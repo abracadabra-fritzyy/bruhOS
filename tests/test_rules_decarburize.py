@@ -47,3 +47,8 @@ def test_decarburize_review_controls():
     assert _plan('The robot decarburizes the steel, wave hello.') == []
     assert _plan('The robot must decarburize the steel, wave hello.') == []
     assert _plan('Grab that freshly decarburized red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or decarburize the wall.', []), ('Do not merely decarburize the wall, wave hello.', []), ('Do not simply decarburize the wall, wave hello.', []), ('Do not solely decarburize the wall, wave hello.', []), ('Do not grab or decarburize the wall, wave hello.', ['wave()']), ('Do not grab the big red block or decarburize the wall, wave hello.', ['wave()']), ('Grab the red block, neither wave nor decarburize the wall.', ['walk_toward(target=red_block)', 'grab()']), ('Refrain from decarburizing the wall, wave hello.', ['wave()']), ('Avoid decarburizing the wall, wave hello.', ['wave()']), ('Skip decarburizing the wall, wave hello.', ['wave()']), ('The robots decarburize seams, wave hello.', []), ('The big robots decarburize seams, wave hello.', []), ('The robots quickly decarburize seams, wave hello.', []), ('Do not just decarburize the seam, wave hello.', ['wave()']), ('Do not now decarburize the seam, wave hello.', ['wave()']), ('Grab the red block near the glass decarburize bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children decarburize hides, wave hello.', []), ('The robots do decarburize hides, wave hello.', []), ('Do not grab the block, wave or decarburize the wall, stand up.', [])])
+def test_decarburize_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
