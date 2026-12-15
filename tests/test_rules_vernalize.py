@@ -40,3 +40,8 @@ def test_stop_still_wins_over_vernalize():
 @pytest.mark.parametrize("text,expected", [('The robot vernalizes the seedlings, wave hello.', []), ('The robot must vernalize the seedlings, wave hello.', []), ('My robot vernalizes the seedlings, wave hello.', []), ('Grab that freshly vernalized red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again vernalize the seedlings, wave hello.', ['wave()']), ('Do not only vernalize the seedlings, wave hello.', []), ('Grab the red block near the big shiny new red vernalize bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just vernalized.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now vernalized.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_vernalize_subject_and_demonstrative_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or vernalize the wall.', []), ('Do not merely vernalize the wall, wave hello.', []), ('Do not simply vernalize the wall, wave hello.', []), ('Do not grab or vernalize the wall, wave hello.', ['wave()']), ('Do not grab the big red block or vernalize the wall, wave hello.', ['wave()']), ('The robots vernalize seams, wave hello.', []), ('The big robots vernalize seams, wave hello.', []), ('The robots quickly vernalize seams, wave hello.', []), ('Do not just vernalize the seam, wave hello.', ['wave()']), ('Do not now vernalize the seam, wave hello.', ['wave()']), ('Grab the red block near the glass vernalize bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_vernalize_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
