@@ -47,3 +47,8 @@ def test_crosshatch_review_controls():
     assert _plan('The robot crosshatches the drawing, wave hello.') == []
     assert _plan('The robot must crosshatch the drawing, wave hello.') == []
     assert _plan('Grab that freshly crosshatched red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or crosshatch the wall.', []), ('Do not merely crosshatch the wall, wave hello.', []), ('Do not simply crosshatch the wall, wave hello.', []), ('Do not grab or crosshatch the wall, wave hello.', ['wave()']), ('Do not grab the big red block or crosshatch the wall, wave hello.', ['wave()']), ('The robots crosshatch seams, wave hello.', []), ('The big robots crosshatch seams, wave hello.', []), ('The robots quickly crosshatch seams, wave hello.', []), ('Do not just crosshatch the seam, wave hello.', ['wave()']), ('Do not now crosshatch the seam, wave hello.', ['wave()']), ('Grab the red block near the glass crosshatch bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_crosshatch_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
