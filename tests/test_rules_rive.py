@@ -47,3 +47,8 @@ def test_rive_review_controls():
     assert _plan('The robot rives the timber, wave hello.') == []
     assert _plan('The robot must rive the timber, wave hello.') == []
     assert _plan('Grab that freshly riven red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or rive the wall.', []), ('Do not merely rive the wall, wave hello.', []), ('Do not simply rive the wall, wave hello.', []), ('Do not grab or rive the wall, wave hello.', ['wave()']), ('Do not grab the big red block or rive the wall, wave hello.', ['wave()']), ('The robots rive seams, wave hello.', []), ('The big robots rive seams, wave hello.', []), ('The robots quickly rive seams, wave hello.', []), ('Do not just rive the seam, wave hello.', ['wave()']), ('Do not now rive the seam, wave hello.', ['wave()']), ('Grab the red block near the glass rive bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_rive_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
