@@ -47,3 +47,8 @@ def test_descale_review_controls():
     assert _plan('The robot descales the kettle, wave hello.') == []
     assert _plan('The robot must descale the kettle, wave hello.') == []
     assert _plan('Grab that freshly descaled red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robots descale seams, wave hello.', []), ('The big robots descale seams, wave hello.', []), ('The robots quickly descale seams, wave hello.', []), ('Do not just descale the seam, wave hello.', ['wave()']), ('Do not now descale the seam, wave hello.', ['wave()']), ('Grab the red block near the glass descale bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_descale_plural_subject_and_just_negation_controls(text, expected):
+    assert _plan(text) == expected
