@@ -47,3 +47,8 @@ def test_welt_review_controls():
     assert _plan('The robot welts the shoe, wave hello.') == []
     assert _plan('The robot must welt the shoe, wave hello.') == []
     assert _plan('Grab that freshly welted red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or welt the wall.', []), ('Do not merely welt the wall, wave hello.', []), ('Do not simply welt the wall, wave hello.', []), ('Do not solely welt the wall, wave hello.', []), ('Do not grab or welt the wall, wave hello.', ['wave()']), ('Do not grab the big red block or welt the wall, wave hello.', ['wave()']), ('The robots welt seams, wave hello.', []), ('The big robots welt seams, wave hello.', []), ('The robots quickly welt seams, wave hello.', []), ('Do not just welt the seam, wave hello.', ['wave()']), ('Do not now welt the seam, wave hello.', ['wave()']), ('Grab the red block near the glass welt bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children welt hides, wave hello.', []), ('The robots do welt hides, wave hello.', []), ('Do not grab the block, wave or welt the wall, stand up.', [])])
+def test_welt_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
