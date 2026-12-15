@@ -47,3 +47,8 @@ def test_mordant_review_controls():
     assert _plan('The robot mordants the wool, wave hello.') == []
     assert _plan('The robot must mordant the wool, wave hello.') == []
     assert _plan('Grab that freshly mordanted red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robots mordant seams, wave hello.', []), ('The big robots mordant seams, wave hello.', []), ('The robots quickly mordant seams, wave hello.', []), ('Do not just mordant the seam, wave hello.', ['wave()']), ('Do not now mordant the seam, wave hello.', ['wave()']), ('Grab the red block near the glass mordant bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_mordant_plural_subject_and_just_negation_controls(text, expected):
+    assert _plan(text) == expected
