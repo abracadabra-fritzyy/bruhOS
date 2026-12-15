@@ -35,3 +35,8 @@ def test_plain_negated_and_noun_controls_unchanged(text, expected):
 
 def test_stop_still_wins_over_shatterproof():
     assert _plan('Stop shatterproofing the window.') == ['stop()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robot shatterproofs the window, wave hello.', []), ('The robot must shatterproof the window, wave hello.', []), ('My robot shatterproofs the window, wave hello.', []), ('Grab that freshly shatterproofed red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again shatterproof the window, wave hello.', ['wave()']), ('Do not only shatterproof the window, wave hello.', []), ('Grab the red block near the big shiny new red shatterproof bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just shatterproofed.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now shatterproofed.', ['walk_toward(target=red_block)', 'grab()']), ('Shatter-proof the window, wave hello.', [])])
+def test_shatterproof_subject_and_demonstrative_controls(text, expected):
+    assert _plan(text) == expected
