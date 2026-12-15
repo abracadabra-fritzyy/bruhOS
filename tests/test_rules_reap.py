@@ -32,3 +32,8 @@ def test_plain_negated_and_noun_controls_unchanged(text, expected):
 
 def test_stop_still_wins_over_reap():
     assert _plan('Stop reaping the wheat.') == ['stop()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robot reaps the wheat, wave hello.', []), ('The robot must reap the wheat, wave hello.', []), ('My robot reaps the wheat, wave hello.', []), ('Grab that freshly reaped red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again reap the wheat, wave hello.', ['wave()']), ('Do not only reap the wheat, wave hello.', []), ('Grab the red block near the big shiny new red reap bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just reaped.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now reaped.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_reap_subject_and_demonstrative_controls(text, expected):
+    assert _plan(text) == expected
