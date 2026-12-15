@@ -47,3 +47,8 @@ def test_dovetail_review_controls():
     assert _plan('The robot dovetails the boards, wave hello.') == []
     assert _plan('The robot must dovetail the boards, wave hello.') == []
     assert _plan('Grab that freshly dovetailed red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or dovetail the wall.', []), ('Do not merely dovetail the wall, wave hello.', []), ('Do not simply dovetail the wall, wave hello.', []), ('Do not grab or dovetail the wall, wave hello.', ['wave()']), ('Do not grab the big red block or dovetail the wall, wave hello.', ['wave()']), ('The robots dovetail seams, wave hello.', []), ('The big robots dovetail seams, wave hello.', []), ('The robots quickly dovetail seams, wave hello.', []), ('Do not just dovetail the seam, wave hello.', ['wave()']), ('Do not now dovetail the seam, wave hello.', ['wave()']), ('Grab the red block near the glass dovetail bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_dovetail_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
