@@ -47,3 +47,8 @@ def test_whet_review_controls():
     assert _plan('The robot whets the blade, wave hello.') == []
     assert _plan('The robot must whet the blade, wave hello.') == []
     assert _plan('Grab that freshly whetted red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or whet the wall.', []), ('Do not merely whet the wall, wave hello.', []), ('Do not simply whet the wall, wave hello.', []), ('Do not solely whet the wall, wave hello.', []), ('Do not grab or whet the wall, wave hello.', ['wave()']), ('Do not grab the big red block or whet the wall, wave hello.', ['wave()']), ('The robots whet seams, wave hello.', []), ('The big robots whet seams, wave hello.', []), ('The robots quickly whet seams, wave hello.', []), ('Do not just whet the seam, wave hello.', ['wave()']), ('Do not now whet the seam, wave hello.', ['wave()']), ('Grab the red block near the glass whet bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children whet hides, wave hello.', []), ('The robots do whet hides, wave hello.', []), ('Do not grab the block, wave or whet the wall, stand up.', [])])
+def test_whet_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
