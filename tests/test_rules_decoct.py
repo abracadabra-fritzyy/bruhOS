@@ -47,3 +47,8 @@ def test_decoct_review_controls():
     assert _plan('The robot decocts the herbs, wave hello.') == []
     assert _plan('The robot must decoct the herbs, wave hello.') == []
     assert _plan('Grab that freshly decocted red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or decoct the wall.', []), ('Do not merely decoct the wall, wave hello.', []), ('Do not simply decoct the wall, wave hello.', []), ('Do not solely decoct the wall, wave hello.', []), ('Do not grab or decoct the wall, wave hello.', ['wave()']), ('Do not grab the big red block or decoct the wall, wave hello.', ['wave()']), ('The robots decoct seams, wave hello.', []), ('The big robots decoct seams, wave hello.', []), ('The robots quickly decoct seams, wave hello.', []), ('Do not just decoct the seam, wave hello.', ['wave()']), ('Do not now decoct the seam, wave hello.', ['wave()']), ('Grab the red block near the glass decoct bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children decoct hides, wave hello.', []), ('The robots do decoct hides, wave hello.', []), ('Do not grab the block, wave or decoct the wall, stand up.', [])])
+def test_decoct_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
