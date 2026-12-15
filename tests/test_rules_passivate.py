@@ -44,3 +44,8 @@ def test_passivate_review_controls():
     assert _plan('Grab the red block that was just passivated.') == ['walk_toward(target=red_block)', 'grab()']
     assert _plan('Grab the red block that got passivated.') == ['walk_toward(target=red_block)', 'grab()']
     assert _plan('Never again passivate the steel, wave hello.') == ['wave()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robot passivates the panel, wave hello.', []), ('The robot must passivate the panel, wave hello.', []), ('My robot passivates the panel, wave hello.', []), ('Grab that freshly passivated red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again passivate the panel, wave hello.', ['wave()']), ('Do not only passivate the panel, wave hello.', []), ('Grab the red block near the big shiny new red passivate bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just passivated.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now passivated.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_passivate_subject_and_demonstrative_controls(text, expected):
+    assert _plan(text) == expected
