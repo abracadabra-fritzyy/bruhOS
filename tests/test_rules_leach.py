@@ -47,3 +47,8 @@ def test_leach_review_controls():
     assert _plan('The robot leaches the ore, wave hello.') == []
     assert _plan('The robot must leach the ore, wave hello.') == []
     assert _plan('Grab that freshly leached red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or leach the wall.', []), ('Do not merely leach the wall, wave hello.', []), ('Do not simply leach the wall, wave hello.', []), ('Do not solely leach the wall, wave hello.', []), ('Do not grab or leach the wall, wave hello.', ['wave()']), ('Do not grab the big red block or leach the wall, wave hello.', ['wave()']), ('The robots leach seams, wave hello.', []), ('The big robots leach seams, wave hello.', []), ('The robots quickly leach seams, wave hello.', []), ('Do not just leach the seam, wave hello.', ['wave()']), ('Do not now leach the seam, wave hello.', ['wave()']), ('Grab the red block near the glass leach bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children leach hides, wave hello.', []), ('The robots do leach hides, wave hello.', []), ('Do not grab the block, wave or leach the wall, stand up.', [])])
+def test_leach_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
