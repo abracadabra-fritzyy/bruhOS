@@ -49,3 +49,8 @@ def test_bead_review_controls():
 @pytest.mark.parametrize("text,expected", [('The robot beads the dress, wave hello.', []), ('The robot must bead the dress, wave hello.', []), ('My robot beads the dress, wave hello.', []), ('Grab that freshly beaded red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again bead the dress, wave hello.', ['wave()']), ('Do not only bead the dress, wave hello.', []), ('Grab the red block near the big shiny new red bead bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just beaded.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now beaded.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_bead_subject_and_demonstrative_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or bead the wall.', []), ('Do not merely bead the wall, wave hello.', []), ('Do not simply bead the wall, wave hello.', []), ('Do not grab or bead the wall, wave hello.', ['wave()']), ('Do not grab the big red block or bead the wall, wave hello.', ['wave()']), ('The robots bead seams, wave hello.', []), ('The big robots bead seams, wave hello.', []), ('The robots quickly bead seams, wave hello.', []), ('Do not just bead the seam, wave hello.', ['wave()']), ('Do not now bead the seam, wave hello.', ['wave()']), ('Grab the red block near the glass bead bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_bead_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
