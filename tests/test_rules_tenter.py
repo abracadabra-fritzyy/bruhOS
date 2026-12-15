@@ -47,3 +47,8 @@ def test_tenter_review_controls():
     assert _plan('The robot tenters the cloth, wave hello.') == []
     assert _plan('The robot must tenter the cloth, wave hello.') == []
     assert _plan('Grab that freshly tentered red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or tenter the wall.', []), ('Do not merely tenter the wall, wave hello.', []), ('Do not simply tenter the wall, wave hello.', []), ('Do not solely tenter the wall, wave hello.', []), ('Do not grab or tenter the wall, wave hello.', ['wave()']), ('Do not grab the big red block or tenter the wall, wave hello.', ['wave()']), ('Grab the red block, neither wave nor tenter the wall.', ['walk_toward(target=red_block)', 'grab()']), ('Refrain from tentering the wall, wave hello.', ['wave()']), ('Avoid tentering the wall, wave hello.', ['wave()']), ('Skip tentering the wall, wave hello.', ['wave()']), ('The robots tenter seams, wave hello.', []), ('The big robots tenter seams, wave hello.', []), ('The robots quickly tenter seams, wave hello.', []), ('Do not just tenter the seam, wave hello.', ['wave()']), ('Do not now tenter the seam, wave hello.', ['wave()']), ('Grab the red block near the glass tenter bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children tenter hides, wave hello.', []), ('The robots do tenter hides, wave hello.', []), ('Do not grab the block, wave or tenter the wall, stand up.', [])])
+def test_tenter_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
