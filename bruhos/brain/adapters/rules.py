@@ -27,6 +27,49 @@ def _c(skill: str, **args: Any) -> SkillCall:
     return SkillCall(skill, args)
 
 
+def _parkerize(s: str) -> bool:
+    """True for a parkerize instruction no skill can express.
+
+    No whitelist skill can parkerize: wave/walk_toward/grab/kick/follow_line/
+    stand_up/release take no parkerize argument, and none of them alone
+    does it, so planning the plain action would report success for
+    parkerizing that never happened. A marker negated directly before it
+    ("do not parkerize", "without parkerizing", "never parkerize", allowing only
+    "ever"/"please"/"again"/an -ly adverb other than "only"/"early"
+    between, so "do not only parkerize ..." stays an instruction) is not
+    it; a negator from an earlier clause does not negate it. A
+    noun/adjective use is not an instruction either, even with
+    modifiers between the article and the marker ("the red parkerize bin",
+    "the freshly parkerized red block", "that freshly parkerized red block"):
+    the exemption allows up to eight modifier words after a/an/the, a
+    demonstrative or a possessive, but not clause, modal or object
+    words, and it never applies to the third-person -s form or when a
+    determiner/pronoun object follows, so a subject verb phrase
+    ("the robot parkerizes the steel", "the robot must parkerize the steel") and
+    "grab the red block, then parkerize ..." still count as instructions. A passive past participle directly after
+    was/were/been/is/are/be/being/get/gets/got/getting (allowing an
+    -ly adverb or now/already/just/still/recently/newly between,
+    "was just parkerized") only describes a state and is never an
+    imperative, and a negator scoping over a coordinated verb phrase
+    ("do not grab or parkerize ...", even with a five-word first
+    conjunct, "do not grab the big red block or parkerize ...") negates
+    the marker too (see tests/test_rules_parkerize.py).
+    """
+    for m in re.finditer(r"\b(?:parkerize|parkerizes|parkerizing|parkerized)\b", s):
+        if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t|shouldn t|mustn t|doesn t|isn t|aren t|wasn t|weren t|hasn t|haven t|hadn t)"
+                     r"\s+(?:(?:ever|please|again|(?!(?:only|early)\b)\w+ly)\s+)*$", s[:m.start()]):
+            continue
+        if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t|shouldn t|mustn t|doesn t|isn t|aren t|wasn t|weren t|hasn t|haven t|hadn t)"
+                     r"\s+(?:\w+\s+){0,8}?(?:or|nor)\s+(?:(?:ever|please|again|(?!(?:only|early)\b)\w+ly)\s+)*$", s[:m.start()]):
+            continue  # negator scoping over a coordinated verb phrase
+        if m.group(0) == "parkerized" and re.search(r"\b(?:was|were|been|is|are|be|being|get|gets|got|getting)\s+(?:(?:\w+ly|now|already|just|still|recently|newly)\s+)*$", s[:m.start()]):
+            continue  # passive description ("was parkerized"), never an imperative
+        if m.group(0) != "parkerizes" and not re.match(r"\s+(?:a|an|the|this|that|these|those|my|your|his|her|its|our|their|it|them|him|me|us)\b", s[m.end():]) and re.search(r"\b(?:a|an|the|this|that|these|those|my|your|his|her|its|our|their)(?:\s+(?!(?:must|should|will|would|can|could|shall|may|might|to|then|and|or|but|block|cube|brick|box|bin|basket|ball|line|hello|please|now|first|next|grab|wave|kick|follow|stand|release|drop|put|place|bring|move|carry|throw|take|get|hold|walk|go|come|approach|look|face|turn|find|locate|search|detect|see|stop|halt|freeze)\b)\w+){0,8}\s+$", s[:m.start()]):
+            continue  # noun/adjective/compound use (never the -s verb form, never before a determiner/pronoun object), not a parkerize instruction
+        return True
+    return False
+
+
 class RulesPlanner(Planner):
     name = "rules"
     version = "rules-0.1"
@@ -37,6 +80,8 @@ class RulesPlanner(Planner):
 
         if has("stop", "halt", "freeze"):
             return [_c("stop")]
+        if _parkerize(s):
+            return []
         if has("stand up", "get up", "get back up"):
             return [_c("stand_up")]
 
