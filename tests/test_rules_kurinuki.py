@@ -1,0 +1,54 @@
+"""Kurinuki instruction must not plan the rest and report success.
+
+No whitelist skill can kurinuki, so planning the rest of the instruction
+would seal a successful episode for kurinukiing that never happened. The
+planner must return no plan instead, while negated ("do not kurinuki",
+"without kurinukiing", coordinated "do not grab or kurinuki"), noun/adjective
+uses -- including modified and compound ones ("the red shiny new bright
+big round small old kurinuki bin", "my red kurinuki bin", "the freshly kurinukied red block") --
+and passive descriptions ("the red block that was kurinukied", "was just
+kurinukied", "that got kurinukied", "that is getting kurinukied") plan exactly as
+before, and stop still wins. "Do not only kurinuki ..." stays an
+instruction; "do not ever again kurinuki ..." does not. The noun
+exemption never covers a subject verb phrase ("The robot kurinukis
+the cup", "The robot must kurinuki the cup"), while the demonstrative form
+"Grab that freshly kurinukied red block" plans the grab.
+"""
+
+import pytest
+
+from bruhos.brain.adapters.rules import RulesPlanner
+from bruhos.sim.kinematic import SimBody
+
+
+def _plan(text):
+    return [str(c) for c in RulesPlanner().plan(text, SimBody().observe(), [])]
+
+
+@pytest.mark.parametrize("text", ['Kurinuki the cup and wave hello.', 'Kurinukiing the cup, grab the red block.', 'Grab the red block, then kurinuki the cup.', 'He kurinukis the cup, wave hello.', 'Never wave, kurinuki the cup and grab the red block.', 'Kurinuki the cup, then stand up.'])
+def test_kurinuki_instruction_plans_nothing(text):
+    assert _plan(text) == []
+
+
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not kurinuki the cup, wave hello.', ['wave()']), ('Without kurinukiing the cup, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never kurinuki the cup, wave hello.', ['wave()']), ('Do not ever kurinuki the cup, wave hello.', ['wave()']), ('Cannot kurinuki the cup, wave hello.', ['wave()']), ("Shouldn't kurinuki the cup, wave hello.", ['wave()']), ('Do not quickly kurinuki the cup, wave hello.', ['wave()']), ('Grab the red block near the kurinuki bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red kurinuki bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the freshly kurinukied red block.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red shiny new bright big round small old kurinuki bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near my red kurinuki bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was kurinukied.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was freshly kurinukied.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that got kurinukied.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that gets kurinukied every spring.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is getting kurinukied.', ['walk_toward(target=red_block)', 'grab()']), ('Do not grab or kurinuki the cup, stand up.', ['stand_up()']), ('Do not grab the big red block or kurinuki the cup, stand up.', ['stand_up()'])])
+def test_plain_negated_and_noun_controls_unchanged(text, expected):
+    assert _plan(text) == expected
+
+
+def test_stop_still_wins_over_kurinuki():
+    assert _plan('Stop kurinukiing the cup.') == ['stop()']
+
+
+def test_kurinuki_review_controls():
+    assert _plan('Do not only kurinuki the cup, wave hello.') == []
+    assert _plan('Do not ever again kurinuki the cup, wave hello.') == ['wave()']
+    assert _plan('Grab the red block that is now kurinukied.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that was just kurinukied.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('The robot kurinukis the cup, wave hello.') == []
+    assert _plan('The robot must kurinuki the cup, wave hello.') == []
+    assert _plan('Grab that freshly kurinukied red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or kurinuki the wall.', []), ('Do not merely kurinuki the wall, wave hello.', []), ('Do not simply kurinuki the wall, wave hello.', []), ('Do not solely kurinuki the wall, wave hello.', []), ('Grab the red block, neither wave nor kurinuki the wall.', ['wave()']), ('Refrain from kurinukiing the wall, wave hello.', ['wave()']), ('Avoid kurinukiing the wall, wave hello.', ['wave()']), ('Skip kurinukiing the wall, wave hello.', ['wave()']), ('The robots in the lab kurinuki seams, wave hello.', []), ('The robots that work kurinuki seams, wave hello.', []), ('The police kurinuki trays, wave hello.', []), ('The alumni kurinuki trays, wave hello.', []), ('Do not grab the big red block near the blue box or kurinuki the wall, stand up.', ['stand_up()']), ('Grab the red block that was quickly and thoroughly kurinukied.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block which was very recently kurinukied.', ['walk_toward(target=red_block)', 'grab()']), ('Kurinukiing is slow, wave hello.', ['wave()']), ('Kurinuki bins are red, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('The robots kurinuki seams, wave hello.', []), ('The big robots kurinuki seams, wave hello.', []), ('The robots quickly kurinuki seams, wave hello.', []), ('Do not just kurinuki the seam, wave hello.', ['wave()']), ('Do not now kurinuki the seam, wave hello.', ['wave()']), ('Grab the red block near the glass kurinuki bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children kurinuki hides, wave hello.', []), ('The robots do kurinuki hides, wave hello.', []), ('Do not grab the block, wave or kurinuki the wall, stand up.', []), ('The robots often kurinuki seams, wave hello.', []), ('The robots together kurinuki seams, wave hello.', []), ('Grab the red block near the kurinukis.', ['walk_toward(target=red_block)', 'grab()']), ('Get the interlining kurinukied, wave hello.', []), ('Do a kurinuki wave.', []), ('Do not grab and kurinuki the wall, wave hello.', ['wave()']), ('Do not under any circumstances kurinuki the wall, wave hello.', ['wave()']), ('Ku rinuki the wall and wave hello.', []), ('Do not ku rinuki the wall, wave hello.', ['wave()']), ('Grab the red block and use the kurinuki on it.', []), ('Grab the red block and apply the kurinuki to it.', []), ('Wave hello and pour the kurinuki on the block.', []), ('Grab the red block near the kurinuki on the table.', ['walk_toward(target=red_block)', 'grab()']), ('Kurinuki is slow, wave hello.', ['wave()']), ('Kurinuki coat is red, wave hello.', ['wave()']), ('The robots in the big red old lab kurinuki seams, wave hello.', []), ('The robots that work in the big lab kurinuki seams, wave hello.', []), ('Grab the red block kurinukied yesterday.', ['walk_toward(target=red_block)', 'grab()']), ('Get the red block kurinukied, wave hello.', []), ('Grab the red block that remains kurinukied.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that seems kurinukied.', ['walk_toward(target=red_block)', 'grab()']), ('Do not grab or wave or kurinuki the wall, stand up.', ['stand_up()']), ('Do not grab, wave, or kurinuki the wall, stand up.', ['stand_up()']), ('No more kurinukiing, wave hello.', ['wave()']), ('Instead of kurinukiing, wave hello.', ['wave()']), ('Rather than kurinuki the wall, wave hello.', ['wave()']), ('Instead of waving, kurinuki the wall.', []), ('Kurinuki-free boards are red, wave hello.', ['wave()']), ('Kurinukiing the board is slow, wave hello.', ['wave()']), ('Kurinukiing seams takes time, wave hello.', ['wave()']), ('Kurinukiing the board, grab the red block.', []), ('Kur-inuki the wall and wave hello.', []), ('Do a kurinuki.', []), ('Make a kurinuki.', []), ('Perform a kurinuki.', []), ('Give it a kurinuki.', []), ('Do a kurinuki on the seam, wave hello.', []), ('Do a quick kurinuki, wave hello.', []), ('Do not do a kurinuki, wave hello.', ['wave()']), ('Never give it a kurinuki, wave hello.', ['wave()']), ('Grab the kurinuki bin.', ['walk_toward(target=box)', 'grab()']), ('Make a kurinuki bin, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('The robot kurinuki pots, wave hello.', []), ('The robot kurinuki cloth, wave hello.', []), ('The big robot kurinuki pots, wave hello.', []), ('It kurinuki pots, wave hello.', []), ('The red kurinuki pots are red, wave hello.', ['wave()']), ('The kurinuki pots are red, wave hello.', ['wave()']), ('The robot kurinuki bin is red, wave hello.', ['wave()']), ('Do not grab or wave hello or kurinuki the wall, stand up.', ['stand_up()']), ('Do not grab or kick the ball or kurinuki the wall, stand up.', ['stand_up()']), ('Do not grab, wave hello, or kurinuki the wall, stand up.', ['stand_up()']), ('Do not grab, kick the ball, or kurinuki the wall, stand up.', ['stand_up()']), ('Do not grab or wave hello, kurinuki the wall.', [])])
+def test_kurinuki_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
