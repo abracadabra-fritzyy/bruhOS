@@ -52,3 +52,8 @@ def test_backstitch_review_controls():
 @pytest.mark.parametrize("text,expected", [('The robots backstitch seams, wave hello.', []), ('The big robots backstitch seams, wave hello.', []), ('The robots quickly backstitch seams, wave hello.', []), ('Do not just backstitch the seam, wave hello.', ['wave()']), ('Do not now backstitch the seam, wave hello.', ['wave()']), ('Grab the red block near the glass backstitch bin.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_backstitch_plural_subject_and_just_negation_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or backstitch the wall.', []), ('Do not merely backstitch the wall, wave hello.', []), ('Do not simply backstitch the wall, wave hello.', []), ('Do not grab or backstitch the wall, wave hello.', ['wave()']), ('Do not grab the big red block or backstitch the wall, wave hello.', ['wave()']), ('The robots backstitch seams, wave hello.', []), ('The big robots backstitch seams, wave hello.', []), ('The robots quickly backstitch seams, wave hello.', []), ('Do not just backstitch the seam, wave hello.', ['wave()']), ('Do not now backstitch the seam, wave hello.', ['wave()']), ('Grab the red block near the glass backstitch bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_backstitch_clause_boundary_and_merely_controls(text, expected):
+    assert _plan(text) == expected
