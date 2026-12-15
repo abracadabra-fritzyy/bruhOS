@@ -49,3 +49,8 @@ def test_frill_review_controls():
 @pytest.mark.parametrize("text,expected", [('The robot frills the vest, wave hello.', []), ('The robot must frill the vest, wave hello.', []), ('My robot frills the vest, wave hello.', []), ('Grab that freshly frilled red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again frill the vest, wave hello.', ['wave()']), ('Do not only frill the vest, wave hello.', []), ('Grab the red block near the big shiny new red frill bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just frilled.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now frilled.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_frill_subject_and_demonstrative_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or frill the wall.', []), ('Do not merely frill the wall, wave hello.', []), ('Do not simply frill the wall, wave hello.', []), ('Do not grab or frill the wall, wave hello.', ['wave()']), ('Do not grab the big red block or frill the wall, wave hello.', ['wave()']), ('The robots frill seams, wave hello.', []), ('The big robots frill seams, wave hello.', []), ('The robots quickly frill seams, wave hello.', []), ('Do not just frill the seam, wave hello.', ['wave()']), ('Do not now frill the seam, wave hello.', ['wave()']), ('Grab the red block near the glass frill bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_frill_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
