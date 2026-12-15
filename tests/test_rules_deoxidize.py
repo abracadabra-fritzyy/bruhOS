@@ -49,3 +49,8 @@ def test_deoxidize_review_controls():
 @pytest.mark.parametrize("text,expected", [('The robot deoxidizes the panel, wave hello.', []), ('The robot must deoxidize the panel, wave hello.', []), ('My robot deoxidizes the panel, wave hello.', []), ('Grab that freshly deoxidised red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again deoxidize the panel, wave hello.', ['wave()']), ('Do not only deoxidize the panel, wave hello.', []), ('Grab the red block near the big shiny new red deoxidize bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just deoxidised.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now deoxidised.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_deoxidize_subject_and_demonstrative_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('The robots deoxidize seams, wave hello.', []), ('The big robots deoxidize seams, wave hello.', []), ('The robots quickly deoxidize seams, wave hello.', []), ('Do not just deoxidize the seam, wave hello.', ['wave()']), ('Do not now deoxidize the seam, wave hello.', ['wave()']), ('Grab the red block near the glass deoxidize bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_deoxidize_plural_subject_and_just_negation_controls(text, expected):
+    assert _plan(text) == expected
