@@ -44,3 +44,8 @@ def test_serge_review_controls():
     assert _plan('Grab the red block that was just serged.') == ['walk_toward(target=red_block)', 'grab()']
     assert _plan('Grab the red block that got serged.') == ['walk_toward(target=red_block)', 'grab()']
     assert _plan('Never again serge the seam, wave hello.') == ['wave()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robot serges the panel, wave hello.', []), ('The robot must serge the panel, wave hello.', []), ('My robot serges the panel, wave hello.', []), ('Grab that freshly serged red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again serge the panel, wave hello.', ['wave()']), ('Do not only serge the panel, wave hello.', []), ('Grab the red block near the big shiny new red serge bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just serged.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now serged.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_serge_subject_and_demonstrative_controls(text, expected):
+    assert _plan(text) == expected
