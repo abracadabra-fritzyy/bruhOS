@@ -50,16 +50,16 @@ def _gild(s: str) -> bool:
     marker too
     (see tests/test_rules_gild.py).
     """
-    for m in re.finditer(r"\b(?:gild|gilds|gilding|gilded)\b", s):
+    for m in re.finditer(r"\b(?:gild|gilds|gilding|gilded|gilt)\b", s):
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t|shouldn t|mustn t|doesn t|isn t|aren t|wasn t|weren t|hasn t|haven t|hadn t)"
-                     r"\s+(?:(?:ever|please|\w+ly)\s+)*$", s[:m.start()]):
+                     r"\s+(?:(?:ever|please|again|(?!(?:only|early)\b)\w+ly)\s+)*$", s[:m.start()]):
             continue
         if re.search(r"\b(?:not|never|no|without|don t|do not|cannot|can t|won t|shouldn t|mustn t|doesn t|isn t|aren t|wasn t|weren t|hasn t|haven t|hadn t)"
-                     r"\s+(?:\w+\s+){0,8}?(?:or|nor)\s+(?:(?:ever|please|\w+ly)\s+)*$", s[:m.start()]):
+                     r"\s+(?:\w+\s+){0,8}?(?:or|nor)\s+(?:(?:ever|please|again|(?!(?:only|early)\b)\w+ly)\s+)*$", s[:m.start()]):
             continue  # negator scoping over a coordinated verb phrase
-        if m.group(0) == "gilded" and re.search(r"\b(?:was|were|been|is|are|be|being|get|gets|got|getting)\s+(?:\w+ly\s+)*$", s[:m.start()]):
+        if m.group(0) in ("gilded", "gilt") and re.search(r"\b(?:was|were|been|is|are|be|being|get|gets|got|getting)\s+(?:(?:\w+ly|now|already|just|still|recently|newly)\s+)*$", s[:m.start()]):
             continue  # passive description ("was gilded"), never an imperative
-        if re.search(r"\b(?:a|an|the|my|your|his|her|its|our|their)(?:\s+(?!(?:then|and|or|but|block|cube|brick|box|bin|basket|ball|line|hello|please|now|first|next|grab|wave|kick|follow|stand|release|drop|put|place|bring|move|carry|throw|take|get|hold|walk|go|come|approach|look|face|turn|find|locate|search|detect|see|stop|halt|freeze)\b)\w+){0,3}\s+$", s[:m.start()]):
+        if re.search(r"\b(?:a|an|the|my|your|his|her|its|our|their)(?:\s+(?!(?:then|and|or|but|block|cube|brick|box|bin|basket|ball|line|hello|please|now|first|next|grab|wave|kick|follow|stand|release|drop|put|place|bring|move|carry|throw|take|get|hold|walk|go|come|approach|look|face|turn|find|locate|search|detect|see|stop|halt|freeze)\b)\w+){0,8}\s+$", s[:m.start()]):
             continue  # noun/adjective/compound use, not a gild instruction
         return True
     return False

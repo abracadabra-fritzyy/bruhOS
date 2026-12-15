@@ -32,3 +32,13 @@ def test_plain_negated_and_noun_controls_unchanged(text, expected):
 
 def test_stop_still_wins_over_gild():
     assert _plan('Stop gilding the frame.') == ['stop()']
+
+def test_gild_review_controls():
+    assert _plan('Do not only gild the wall, wave hello.') == []
+    assert _plan('Do not ever again gild the wall, wave hello.') == ['wave()']
+    assert _plan('Grab the red block near the red shiny new bright gild bin.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that is now gilded.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that was just gilded.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that got gilded.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Gilt the frame and wave hello.') == []
+    assert _plan('Grab the red block that was gilt.') == ['walk_toward(target=red_block)', 'grab()']
