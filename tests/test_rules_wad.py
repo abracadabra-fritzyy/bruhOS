@@ -1,0 +1,54 @@
+"""Wad instruction must not plan the rest and report success.
+
+No whitelist skill can wad, so planning the rest of the instruction
+would seal a successful episode for wadding that never happened. The
+planner must return no plan instead, while negated ("do not wad",
+"without wadding", coordinated "do not grab or wad"), noun/adjective
+uses -- including modified and compound ones ("the red shiny new bright
+big round small old wad bin", "my red wad bin", "the freshly wadded red block") --
+and passive descriptions ("the red block that was wadded", "was just
+wadded", "that got wadded", "that is getting wadded") plan exactly as
+before, and stop still wins. "Do not only wad ..." stays an
+instruction; "do not ever again wad ..." does not. The noun
+exemption never covers a subject verb phrase ("The robot wads
+the pots", "The robot must wad the pots"), while the demonstrative form
+"Grab that freshly wadded red block" plans the grab.
+"""
+
+import pytest
+
+from bruhos.brain.adapters.rules import RulesPlanner
+from bruhos.sim.kinematic import SimBody
+
+
+def _plan(text):
+    return [str(c) for c in RulesPlanner().plan(text, SimBody().observe(), [])]
+
+
+@pytest.mark.parametrize("text", ['Wad the pots and wave hello.', 'Wadding the pots, grab the red block.', 'Grab the red block, then wad the pots.', 'He wads the pots, wave hello.', 'Never wave, wad the pots and grab the red block.', 'Wad the pots, then stand up.'])
+def test_wad_instruction_plans_nothing(text):
+    assert _plan(text) == []
+
+
+@pytest.mark.parametrize("text,expected", [('Wave hello.', ['wave()']), ('Grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not wad the pots, wave hello.', ['wave()']), ('Without wadding the pots, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('Never wad the pots, wave hello.', ['wave()']), ('Do not ever wad the pots, wave hello.', ['wave()']), ('Cannot wad the pots, wave hello.', ['wave()']), ("Shouldn't wad the pots, wave hello.", ['wave()']), ('Do not quickly wad the pots, wave hello.', ['wave()']), ('Grab the red block near the wad bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red wad bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the freshly wadded red block.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near the red shiny new bright big round small old wad bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block near my red wad bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was wadded.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was freshly wadded.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that got wadded.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that gets wadded every spring.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is getting wadded.', ['walk_toward(target=red_block)', 'grab()']), ('Do not grab or wad the pots, stand up.', ['stand_up()']), ('Do not grab the big red block or wad the pots, stand up.', ['stand_up()'])])
+def test_plain_negated_and_noun_controls_unchanged(text, expected):
+    assert _plan(text) == expected
+
+
+def test_stop_still_wins_over_wad():
+    assert _plan('Stop wadding the pots.') == ['stop()']
+
+
+def test_wad_review_controls():
+    assert _plan('Do not only wad the pots, wave hello.') == []
+    assert _plan('Do not ever again wad the pots, wave hello.') == ['wave()']
+    assert _plan('Grab the red block that is now wadded.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that was just wadded.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('The robot wads the pots, wave hello.') == []
+    assert _plan('The robot must wad the pots, wave hello.') == []
+    assert _plan('Grab that freshly wadded red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or wad the wall.', []), ('Do not merely wad the wall, wave hello.', []), ('Do not simply wad the wall, wave hello.', []), ('Do not solely wad the wall, wave hello.', []), ('Grab the red block, neither wave nor wad the wall.', ['wave()']), ('Refrain from wadding the wall, wave hello.', ['wave()']), ('Avoid wadding the wall, wave hello.', ['wave()']), ('Skip wadding the wall, wave hello.', ['wave()']), ('The robots in the lab wad seams, wave hello.', []), ('The robots that work wad seams, wave hello.', []), ('The police wad trays, wave hello.', []), ('The alumni wad trays, wave hello.', []), ('Do not grab the big red block near the blue box or wad the wall, stand up.', ['stand_up()']), ('Grab the red block that was quickly and thoroughly wadded.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block which was very recently wadded.', ['walk_toward(target=red_block)', 'grab()']), ('Wadding is slow, wave hello.', ['wave()']), ('Wad bins are red, grab the red block.', ['walk_toward(target=red_block)', 'grab()']), ('The robots wad seams, wave hello.', []), ('The big robots wad seams, wave hello.', []), ('The robots quickly wad seams, wave hello.', []), ('Do not just wad the seam, wave hello.', ['wave()']), ('Do not now wad the seam, wave hello.', ['wave()']), ('Grab the red block near the glass wad bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children wad hides, wave hello.', []), ('The robots do wad hides, wave hello.', []), ('Do not grab the block, wave or wad the wall, stand up.', []), ('The robots often wad seams, wave hello.', []), ('The robots together wad seams, wave hello.', [])])
+def test_wad_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
