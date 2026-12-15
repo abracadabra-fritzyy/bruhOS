@@ -47,3 +47,8 @@ def test_spheroidize_review_controls():
     assert _plan('The robot spheroidizes the steel, wave hello.') == []
     assert _plan('The robot must spheroidize the steel, wave hello.') == []
     assert _plan('Grab that freshly spheroidized red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or spheroidize the wall.', []), ('Do not merely spheroidize the wall, wave hello.', []), ('Do not simply spheroidize the wall, wave hello.', []), ('Do not solely spheroidize the wall, wave hello.', []), ('Do not grab or spheroidize the wall, wave hello.', ['wave()']), ('Do not grab the big red block or spheroidize the wall, wave hello.', ['wave()']), ('Grab the red block, neither wave nor spheroidize the wall.', ['walk_toward(target=red_block)', 'grab()']), ('Refrain from spheroidizing the wall, wave hello.', ['wave()']), ('Avoid spheroidizing the wall, wave hello.', ['wave()']), ('Skip spheroidizing the wall, wave hello.', ['wave()']), ('The robots spheroidize seams, wave hello.', []), ('The big robots spheroidize seams, wave hello.', []), ('The robots quickly spheroidize seams, wave hello.', []), ('Do not just spheroidize the seam, wave hello.', ['wave()']), ('Do not now spheroidize the seam, wave hello.', ['wave()']), ('Grab the red block near the glass spheroidize bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children spheroidize hides, wave hello.', []), ('The robots do spheroidize hides, wave hello.', []), ('Do not grab the block, wave or spheroidize the wall, stand up.', [])])
+def test_spheroidize_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
