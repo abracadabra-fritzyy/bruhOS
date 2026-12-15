@@ -44,3 +44,8 @@ def test_chrome_review_controls():
     assert _plan('Grab the red block that was just chromed.') == ['walk_toward(target=red_block)', 'grab()']
     assert _plan('Grab the red block that got chromed.') == ['walk_toward(target=red_block)', 'grab()']
     assert _plan('Never again chrome the bumper, wave hello.') == ['wave()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robot chromes the bumper, wave hello.', []), ('The robot must chrome the bumper, wave hello.', []), ('My robot chromes the bumper, wave hello.', []), ('Grab that freshly chromed red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again chrome the bumper, wave hello.', ['wave()']), ('Do not only chrome the bumper, wave hello.', []), ('Grab the red block near the big shiny new red chrome bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just chromed.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now chromed.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_chrome_subject_and_demonstrative_controls(text, expected):
+    assert _plan(text) == expected
