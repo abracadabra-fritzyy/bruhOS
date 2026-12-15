@@ -32,3 +32,8 @@ def test_plain_negated_and_noun_controls_unchanged(text, expected):
 
 def test_stop_still_wins_over_rewire():
     assert _plan('Stop rewiring the lamp.') == ['stop()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robot rewires the lamp, wave hello.', []), ('The robot must rewire the lamp, wave hello.', []), ('My robot rewires the lamp, wave hello.', []), ('Grab that freshly rewired red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again rewire the lamp, wave hello.', ['wave()']), ('Do not only rewire the lamp, wave hello.', []), ('Grab the red block near the big shiny new red rewire bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just rewired.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now rewired.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_rewire_subject_and_demonstrative_controls(text, expected):
+    assert _plan(text) == expected
