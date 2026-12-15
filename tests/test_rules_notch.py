@@ -47,3 +47,8 @@ def test_notch_review_controls():
     assert _plan('The robot notches the board, wave hello.') == []
     assert _plan('The robot must notch the board, wave hello.') == []
     assert _plan('Grab that freshly notched red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or notch the wall.', []), ('Do not merely notch the wall, wave hello.', []), ('Do not simply notch the wall, wave hello.', []), ('Do not grab or notch the wall, wave hello.', ['wave()']), ('Do not grab the big red block or notch the wall, wave hello.', ['wave()']), ('The robots notch seams, wave hello.', []), ('The big robots notch seams, wave hello.', []), ('The robots quickly notch seams, wave hello.', []), ('Do not just notch the seam, wave hello.', ['wave()']), ('Do not now notch the seam, wave hello.', ['wave()']), ('Grab the red block near the glass notch bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_notch_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
