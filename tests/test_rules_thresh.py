@@ -32,3 +32,11 @@ def test_plain_negated_and_noun_controls_unchanged(text, expected):
 
 def test_stop_still_wins_over_thresh():
     assert _plan('Stop threshing the wheat.') == ['stop()']
+
+def test_thresh_review_controls():
+    assert _plan('Do not only thresh the wall, wave hello.') == []
+    assert _plan('Do not ever again thresh the wall, wave hello.') == ['wave()']
+    assert _plan('Grab the red block near the red shiny new bright thresh bin.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that is now threshed.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that was just threshed.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that got threshed.') == ['walk_toward(target=red_block)', 'grab()']
