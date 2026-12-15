@@ -47,3 +47,8 @@ def test_rabbet_review_controls():
     assert _plan('The robot rabbets the board, wave hello.') == []
     assert _plan('The robot must rabbet the board, wave hello.') == []
     assert _plan('Grab that freshly rabbeted red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or rabbet the wall.', []), ('Do not merely rabbet the wall, wave hello.', []), ('Do not simply rabbet the wall, wave hello.', []), ('Do not grab or rabbet the wall, wave hello.', ['wave()']), ('Do not grab the big red block or rabbet the wall, wave hello.', ['wave()']), ('The robots rabbet seams, wave hello.', []), ('The big robots rabbet seams, wave hello.', []), ('The robots quickly rabbet seams, wave hello.', []), ('Do not just rabbet the seam, wave hello.', ['wave()']), ('Do not now rabbet the seam, wave hello.', ['wave()']), ('Grab the red block near the glass rabbet bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_rabbet_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
