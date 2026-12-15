@@ -47,3 +47,8 @@ def test_bate_review_controls():
     assert _plan('The robot bates the hide, wave hello.') == []
     assert _plan('The robot must bate the hide, wave hello.') == []
     assert _plan('Grab that freshly bated red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or bate the wall.', []), ('Do not merely bate the wall, wave hello.', []), ('Do not simply bate the wall, wave hello.', []), ('Do not grab or bate the wall, wave hello.', ['wave()']), ('Do not grab the big red block or bate the wall, wave hello.', ['wave()']), ('The robots bate seams, wave hello.', []), ('The big robots bate seams, wave hello.', []), ('The robots quickly bate seams, wave hello.', []), ('Do not just bate the seam, wave hello.', ['wave()']), ('Do not now bate the seam, wave hello.', ['wave()']), ('Grab the red block near the glass bate bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children bate hides, wave hello.', []), ('The robots do bate hides, wave hello.', []), ('Do not grab the block, wave or bate the wall, stand up.', [])])
+def test_bate_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
