@@ -52,3 +52,8 @@ def test_bevel_review_controls():
 @pytest.mark.parametrize("text,expected", [('The robots bevel seams, wave hello.', []), ('The big robots bevel seams, wave hello.', []), ('The robots quickly bevel seams, wave hello.', []), ('Do not just bevel the seam, wave hello.', ['wave()']), ('Do not now bevel the seam, wave hello.', ['wave()']), ('Grab the red block near the glass bevel bin.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_bevel_plural_subject_and_just_negation_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or bevel the wall.', []), ('Do not merely bevel the wall, wave hello.', []), ('Do not simply bevel the wall, wave hello.', []), ('Do not grab or bevel the wall, wave hello.', ['wave()']), ('Do not grab the big red block or bevel the wall, wave hello.', ['wave()'])])
+def test_bevel_clause_boundary_and_merely_controls(text, expected):
+    assert _plan(text) == expected
