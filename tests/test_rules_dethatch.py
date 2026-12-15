@@ -40,3 +40,8 @@ def test_stop_still_wins_over_dethatch():
 @pytest.mark.parametrize("text,expected", [('The robot dethatches the lawn, wave hello.', []), ('The robot must dethatch the lawn, wave hello.', []), ('My robot dethatches the lawn, wave hello.', []), ('Grab that freshly dethatched red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again dethatch the lawn, wave hello.', ['wave()']), ('Do not only dethatch the lawn, wave hello.', []), ('Grab the red block near the big shiny new red dethatch bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just dethatched.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now dethatched.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_dethatch_subject_and_demonstrative_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or dethatch the wall.', []), ('Do not merely dethatch the wall, wave hello.', []), ('Do not simply dethatch the wall, wave hello.', []), ('Do not grab or dethatch the wall, wave hello.', ['wave()']), ('Do not grab the big red block or dethatch the wall, wave hello.', ['wave()']), ('The robots dethatch seams, wave hello.', []), ('The big robots dethatch seams, wave hello.', []), ('The robots quickly dethatch seams, wave hello.', []), ('Do not just dethatch the seam, wave hello.', ['wave()']), ('Do not now dethatch the seam, wave hello.', ['wave()']), ('Grab the red block near the glass dethatch bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_dethatch_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
