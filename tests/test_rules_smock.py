@@ -49,3 +49,8 @@ def test_smock_review_controls():
 @pytest.mark.parametrize("text,expected", [('The robot smocks the dress, wave hello.', []), ('The robot must smock the dress, wave hello.', []), ('My robot smocks the dress, wave hello.', []), ('Grab that freshly smocked red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again smock the dress, wave hello.', ['wave()']), ('Do not only smock the dress, wave hello.', []), ('Grab the red block near the big shiny new red smock bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just smocked.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now smocked.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_smock_subject_and_demonstrative_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or smock the wall.', []), ('Do not merely smock the wall, wave hello.', []), ('Do not simply smock the wall, wave hello.', []), ('Do not grab or smock the wall, wave hello.', ['wave()']), ('Do not grab the big red block or smock the wall, wave hello.', ['wave()']), ('The robots smock seams, wave hello.', []), ('The big robots smock seams, wave hello.', []), ('The robots quickly smock seams, wave hello.', []), ('Do not just smock the seam, wave hello.', ['wave()']), ('Do not now smock the seam, wave hello.', ['wave()']), ('Grab the red block near the glass smock bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_smock_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
