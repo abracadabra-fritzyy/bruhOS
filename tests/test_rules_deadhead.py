@@ -32,3 +32,8 @@ def test_plain_negated_and_noun_controls_unchanged(text, expected):
 
 def test_stop_still_wins_over_deadhead():
     assert _plan('Stop deadheading the roses.') == ['stop()']
+
+
+@pytest.mark.parametrize("text,expected", [('The robot deadheads the roses, wave hello.', []), ('The robot must deadhead the roses, wave hello.', []), ('My robot deadheads the roses, wave hello.', []), ('Grab that freshly deadheaded red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again deadhead the roses, wave hello.', ['wave()']), ('Do not only deadhead the roses, wave hello.', []), ('Grab the red block near the big shiny new red deadhead bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just deadheaded.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now deadheaded.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_deadhead_subject_and_demonstrative_controls(text, expected):
+    assert _plan(text) == expected
