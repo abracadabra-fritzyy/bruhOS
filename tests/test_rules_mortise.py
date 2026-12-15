@@ -47,3 +47,8 @@ def test_mortise_review_controls():
     assert _plan('The robot mortises the board, wave hello.') == []
     assert _plan('The robot must mortise the board, wave hello.') == []
     assert _plan('Grab that freshly mortised red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or mortise the wall.', []), ('Do not merely mortise the wall, wave hello.', []), ('Do not simply mortise the wall, wave hello.', []), ('Do not grab or mortise the wall, wave hello.', ['wave()']), ('Do not grab the big red block or mortise the wall, wave hello.', ['wave()']), ('The robots mortise seams, wave hello.', []), ('The big robots mortise seams, wave hello.', []), ('The robots quickly mortise seams, wave hello.', []), ('Do not just mortise the seam, wave hello.', ['wave()']), ('Do not now mortise the seam, wave hello.', ['wave()']), ('Grab the red block near the glass mortise bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_mortise_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
