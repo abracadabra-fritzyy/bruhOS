@@ -32,3 +32,11 @@ def test_plain_negated_and_noun_controls_unchanged(text, expected):
 
 def test_stop_still_wins_over_embalm():
     assert _plan('Stop embalming the body.') == ['stop()']
+
+def test_embalm_review_controls():
+    assert _plan('Do not only embalm the wall, wave hello.') == []
+    assert _plan('Do not ever again embalm the wall, wave hello.') == ['wave()']
+    assert _plan('Grab the red block near the red shiny new bright embalm bin.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that is now embalmed.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that was just embalmed.') == ['walk_toward(target=red_block)', 'grab()']
+    assert _plan('Grab the red block that got embalmed.') == ['walk_toward(target=red_block)', 'grab()']
