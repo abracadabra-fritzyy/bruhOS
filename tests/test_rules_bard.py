@@ -47,3 +47,8 @@ def test_bard_review_controls():
     assert _plan('The robot bards the chicken, wave hello.') == []
     assert _plan('The robot must bard the chicken, wave hello.') == []
     assert _plan('Grab that freshly barded red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or bard the wall.', []), ('Do not merely bard the wall, wave hello.', []), ('Do not simply bard the wall, wave hello.', []), ('Do not solely bard the wall, wave hello.', []), ('Do not grab or bard the wall, wave hello.', ['wave()']), ('Do not grab the big red block or bard the wall, wave hello.', ['wave()']), ('The robots bard seams, wave hello.', []), ('The big robots bard seams, wave hello.', []), ('The robots quickly bard seams, wave hello.', []), ('Do not just bard the seam, wave hello.', ['wave()']), ('Do not now bard the seam, wave hello.', ['wave()']), ('Grab the red block near the glass bard bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children bard hides, wave hello.', []), ('The robots do bard hides, wave hello.', []), ('Do not grab the block, wave or bard the wall, stand up.', [])])
+def test_bard_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
