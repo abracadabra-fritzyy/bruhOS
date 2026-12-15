@@ -40,3 +40,8 @@ def test_stop_still_wins_over_stratify():
 @pytest.mark.parametrize("text,expected", [('The robot stratifies the seeds, wave hello.', []), ('The robot must stratify the seeds, wave hello.', []), ('My robot stratifies the seeds, wave hello.', []), ('Grab that freshly stratified red block.', ['walk_toward(target=red_block)', 'grab()']), ('Do not ever again stratify the seeds, wave hello.', ['wave()']), ('Do not only stratify the seeds, wave hello.', []), ('Grab the red block near the big shiny new red stratify bin.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that was just stratified.', ['walk_toward(target=red_block)', 'grab()']), ('Grab the red block that is now stratified.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_stratify_subject_and_demonstrative_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or stratify the wall.', []), ('Do not merely stratify the wall, wave hello.', []), ('Do not simply stratify the wall, wave hello.', []), ('Do not grab or stratify the wall, wave hello.', ['wave()']), ('Do not grab the big red block or stratify the wall, wave hello.', ['wave()']), ('The robots stratify seams, wave hello.', []), ('The big robots stratify seams, wave hello.', []), ('The robots quickly stratify seams, wave hello.', []), ('Do not just stratify the seam, wave hello.', ['wave()']), ('Do not now stratify the seam, wave hello.', ['wave()']), ('Grab the red block near the glass stratify bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_stratify_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
