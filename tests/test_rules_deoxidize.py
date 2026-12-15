@@ -54,3 +54,8 @@ def test_deoxidize_subject_and_demonstrative_controls(text, expected):
 @pytest.mark.parametrize("text,expected", [('The robots deoxidize seams, wave hello.', []), ('The big robots deoxidize seams, wave hello.', []), ('The robots quickly deoxidize seams, wave hello.', []), ('Do not just deoxidize the seam, wave hello.', ['wave()']), ('Do not now deoxidize the seam, wave hello.', ['wave()']), ('Grab the red block near the glass deoxidize bin.', ['walk_toward(target=red_block)', 'grab()'])])
 def test_deoxidize_plural_subject_and_just_negation_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or deoxidize the wall.', []), ('Do not merely deoxidize the wall, wave hello.', []), ('Do not simply deoxidize the wall, wave hello.', []), ('Do not grab or deoxidize the wall, wave hello.', ['wave()']), ('Do not grab the big red block or deoxidize the wall, wave hello.', ['wave()']), ('The robots deoxidize seams, wave hello.', []), ('The big robots deoxidize seams, wave hello.', []), ('The robots quickly deoxidize seams, wave hello.', []), ('Do not just deoxidize the seam, wave hello.', ['wave()']), ('Do not now deoxidize the seam, wave hello.', ['wave()']), ('Grab the red block near the glass deoxidize bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_deoxidize_clause_boundary_and_merely_controls(text, expected):
+    assert _plan(text) == expected
