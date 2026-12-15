@@ -47,3 +47,8 @@ def test_chiffonade_review_controls():
     assert _plan('The robot chiffonades the basil, wave hello.') == []
     assert _plan('The robot must chiffonade the basil, wave hello.') == []
     assert _plan('Grab that freshly chiffonaded red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or chiffonade the wall.', []), ('Do not merely chiffonade the wall, wave hello.', []), ('Do not simply chiffonade the wall, wave hello.', []), ('Do not grab or chiffonade the wall, wave hello.', ['wave()']), ('Do not grab the big red block or chiffonade the wall, wave hello.', ['wave()']), ('The robots chiffonade seams, wave hello.', []), ('The big robots chiffonade seams, wave hello.', []), ('The robots quickly chiffonade seams, wave hello.', []), ('Do not just chiffonade the seam, wave hello.', ['wave()']), ('Do not now chiffonade the seam, wave hello.', ['wave()']), ('Grab the red block near the glass chiffonade bin.', ['walk_toward(target=red_block)', 'grab()'])])
+def test_chiffonade_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
