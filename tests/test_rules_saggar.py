@@ -47,3 +47,8 @@ def test_saggar_review_controls():
     assert _plan('The robot saggars the pot, wave hello.') == []
     assert _plan('The robot must saggar the pot, wave hello.') == []
     assert _plan('Grab that freshly saggared red block.') == ['walk_toward(target=red_block)', 'grab()']
+
+
+@pytest.mark.parametrize("text,expected", [('Do not grab the block, then wave or saggar the wall.', []), ('Do not merely saggar the wall, wave hello.', []), ('Do not simply saggar the wall, wave hello.', []), ('Do not solely saggar the wall, wave hello.', []), ('Do not grab or saggar the wall, wave hello.', ['wave()']), ('Do not grab the big red block or saggar the wall, wave hello.', ['wave()']), ('The robots saggar seams, wave hello.', []), ('The big robots saggar seams, wave hello.', []), ('The robots quickly saggar seams, wave hello.', []), ('Do not just saggar the seam, wave hello.', ['wave()']), ('Do not now saggar the seam, wave hello.', ['wave()']), ('Grab the red block near the glass saggar bin.', ['walk_toward(target=red_block)', 'grab()']), ('The children saggar hides, wave hello.', []), ('The robots do saggar hides, wave hello.', []), ('Do not grab the block, wave or saggar the wall, stand up.', [])])
+def test_saggar_plural_subject_clause_boundary_controls(text, expected):
+    assert _plan(text) == expected
