@@ -77,3 +77,8 @@ def test_crotonate_prefix_gerund_object_mention_object_controls(text, expected):
 @pytest.mark.parametrize("text,expected", [('No crotonating is required, wave hello.', ['wave()']), ('No crotonates are required, wave hello.', ['wave()']), ('Crotonating is required, wave hello.', []), ('Crotonate stains the fabric, wave hello.', ['wave()']), ('Crotonate smells sweet, wave hello.', ['wave()']), ('Crotonate boils quickly, wave hello.', ['wave()']), ('Crotonate evaporates quickly, wave hello.', ['wave()']), ('Crotonate and water do not mix, wave hello.', ['wave()'])])
 def test_crotonate_no_gerund_s_requirement_bare_subject_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('To crotonate the wall is a must, wave hello.', []), ('To crotonate the wall is important, wave hello.', []), ('To crotonate the red wall is a must, wave hello.', []), ('Crotonating the wall is a must, wave hello.', []), ('To crotonate the wall is essential, wave hello.', []), ('To crotonate the oil is necessary, wave hello.', []), ('To crotonate the herbs takes time, wave hello.', ['wave()']), ('Crotonate the compound, wave hello.', [])])
+def test_crotonate_rev1428_controls(text, expected):
+    assert _plan(text) == expected
