@@ -77,3 +77,8 @@ def test_arabonate_prefix_gerund_object_mention_object_controls(text, expected):
 @pytest.mark.parametrize("text,expected", [('No arabonating is required, wave hello.', ['wave()']), ('No arabonates are required, wave hello.', ['wave()']), ('Arabonating is required, wave hello.', []), ('Arabonate stains the fabric, wave hello.', ['wave()']), ('Arabonate smells sweet, wave hello.', ['wave()']), ('Arabonate boils quickly, wave hello.', ['wave()']), ('Arabonate evaporates quickly, wave hello.', ['wave()']), ('Arabonate and water do not mix, wave hello.', ['wave()'])])
 def test_arabonate_no_gerund_s_requirement_bare_subject_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Arabonate protects the surface, wave hello.', ['wave()']), ('Arabonate conducts electricity, wave hello.', ['wave()']), ('Arabonate insulates the wall, wave hello.', ['wave()']), ('Arabonate originated in the desert, wave hello.', ['wave()']), ('Arabonate thrives in shade, wave hello.', ['wave()']), ('Arabonate decays slowly, wave hello.', ['wave()']), ('Arabonate bends under load, wave hello.', ['wave()']), ('Arabonate expands when heated, wave hello.', ['wave()']), ('Arabonate absorbs moisture, wave hello.', ['wave()']), ('Arabonate stains the fabric, wave hello.', ['wave()']), ('Arabonate smells sweet, wave hello.', ['wave()']), ('Arabonate the compound, wave hello.', []), ('Arabonate pots, wave hello.', [])])
+def test_arabonate_rev1158_controls(text, expected):
+    assert _plan(text) == expected
