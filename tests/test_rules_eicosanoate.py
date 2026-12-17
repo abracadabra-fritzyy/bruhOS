@@ -77,3 +77,8 @@ def test_eicosanoate_prefix_gerund_object_mention_object_controls(text, expected
 @pytest.mark.parametrize("text,expected", [('No eicosanoating is required, wave hello.', ['wave()']), ('No eicosanoates are required, wave hello.', ['wave()']), ('Eicosanoating is required, wave hello.', []), ('Eicosanoate stains the fabric, wave hello.', ['wave()']), ('Eicosanoate smells sweet, wave hello.', ['wave()']), ('Eicosanoate boils quickly, wave hello.', ['wave()']), ('Eicosanoate evaporates quickly, wave hello.', ['wave()']), ('Eicosanoate and water do not mix, wave hello.', ['wave()'])])
 def test_eicosanoate_no_gerund_s_requirement_bare_subject_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Eicosanoates are really required, wave hello.', []), ('Eicosanoates are very necessary, wave hello.', []), ('Eicosanoates are still required, wave hello.', []), ('Eicosanoating is very necessary, wave hello.', []), ('Eicosanoating is quite necessary, wave hello.', []), ('Eicosanoating is so necessary, wave hello.', []), ('Eicosanoate is very necessary, wave hello.', []), ('Eicosanoates are really slow, wave hello.', ['wave()']), ('Eicosanoates are not really required, wave hello.', ['wave()']), ('Eicosanoating is not very necessary, wave hello.', ['wave()']), ('Eicosanoating is required, wave hello.', []), ('Eicosanoate the compound, wave hello.', [])])
+def test_eicosanoate_rev1258_controls(text, expected):
+    assert _plan(text) == expected
