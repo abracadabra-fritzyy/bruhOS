@@ -77,3 +77,8 @@ def test_phosphoserinate_prefix_gerund_object_mention_object_controls(text, expe
 @pytest.mark.parametrize("text,expected", [('No phosphoserinating is required, wave hello.', ['wave()']), ('No phosphoserinates are required, wave hello.', ['wave()']), ('Phosphoserinating is required, wave hello.', []), ('Phosphoserinate stains the fabric, wave hello.', ['wave()']), ('Phosphoserinate smells sweet, wave hello.', ['wave()']), ('Phosphoserinate boils quickly, wave hello.', ['wave()']), ('Phosphoserinate evaporates quickly, wave hello.', ['wave()']), ('Phosphoserinate and water do not mix, wave hello.', ['wave()'])])
 def test_phosphoserinate_no_gerund_s_requirement_bare_subject_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('No one should phosphoserinate the compound, wave hello.', ['wave()']), ('Nobody should phosphoserinate the compound, wave hello.', ['wave()']), ('No one must phosphoserinate the compound, wave hello.', ['wave()']), ('No one ought to phosphoserinate the compound, wave hello.', ['wave()']), ('No robot should phosphoserinate the compound, wave hello.', ['wave()']), ('You should phosphoserinate the compound, wave hello.', []), ('Someone should phosphoserinate the compound, wave hello.', []), ('In no case should you phosphoserinate the river, wave hello.', ['wave()']), ('No one is allowed to phosphoserinate the compound, wave hello.', ['wave()'])])
+def test_phosphoserinate_rev1428_controls(text, expected):
+    assert _plan(text) == expected
