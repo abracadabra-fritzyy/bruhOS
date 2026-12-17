@@ -79,13 +79,13 @@ def _bromomethyllysinate(s: str) -> bool:
     # subjects alike; 'not' stays out of the adverb slot so negated
     # requirements still plan the rest); a noun-phrase subject
     # narrative (started/kept/used to + gerund) or capability
-    # (can/may/could) statement is a description like the pronoun
+    # (can/may/could/might) statement is a description like the pronoun
     # controls, while must/should stay deontic
     _occ1258 = len(re.findall(r'\b(?:b {0,2}r {0,2}o {0,2}m {0,2}o {0,2}m {0,2}e {0,2}t {0,2}h {0,2}y {0,2}l {0,2}l {0,2}y {0,2}s {0,2}i {0,2}n {0,2}a {0,2}t {0,2}e|(?:re|de|trans|over|pre|under)(?:bromomethyllysinate|bromomethyllysinating|bromomethyllysinateing|bromomethyllysinated|bromomethyllysinates|bromomethyllysination|bromomethyllysinations)|bromomethyllysination|bromomethyllysinations|bromomethyllysinate|bromomethyllysinating|bromomethyllysinateing|bromomethyllysinated|bromomethyllysinates)\b', s))  # rev1658-1217 shared occ count sees spaced/prefixed/nominal forms
     for _m1258 in re.finditer('\\b(?:bromomethyllysinates|bromomethyllysinating|bromomethyllysinateing|bromomethyllysinate) (?:is|are) (?:(?:\\w+ly|very|quite|so|just|still|also|now|really|very much) )?(?:required|necessary|needed|mandatory|essential|obligatory|compulsory)\\b', s):
         if not re.search(r'\b(?:no|not|never) $', s[:_m1258.start()]):
             return True  # rev1258-1217 adverb requirement (are really required / is very necessary), deontic like the immediate-predicate form
-    if _occ1258 == 1 and any(re.search(pat, s) for pat in ['(?:^ |wave hello )(?:the|a|an|this|that) \\w+(?: \\w+)? (?:(?:started|kept|keeps|began|continued) (?:bromomethyllysinating|bromomethyllysinateing)|used to bromomethyllysinate)\\b', '(?:^ |wave hello )(?:the|a|an|this|that) \\w+(?: \\w+)? (?:can|may|could) (?:be )?(?:bromomethyllysinate|bromomethyllysinated)\\b']):
+    if _occ1258 == 1 and any(re.search(pat, s) for pat in ['(?:^ |wave hello )(?:the|a|an|this|that) \\w+(?: \\w+)? (?:(?:started|kept|keeps|began|continued) (?:bromomethyllysinating|bromomethyllysinateing)|used to bromomethyllysinate)\\b', '(?:^ |wave hello )(?:the|a|an|this|that) \\w+(?: \\w+)? (?:can|may|could|might) (?:be )?(?:bromomethyllysinate|bromomethyllysinated)\\b']):
         return False  # rev1258-1217 exempt single mention (NP-subject narrative/capability), a description like the pronoun controls
     # rev1358-1217: a habitual third-person statement with the marker as
     # bare object of an ordinary verb plus a frequency adverb (she takes
@@ -185,8 +185,8 @@ def _bromomethyllysinate(s: str) -> bool:
             return True  # rev0658-1217 prefixed instruction ("re<marker>/de<marker> the compound, wave hello"), the same inexpressible instruction as the base form
         if _form0658 == 'bromomethyllysinate' and re.search(r"\b(?:not|never)\s+to\s+$", _pre0658):
             continue  # rev0658-1217 negated infinitive ("try/remember not to <marker> the compound, wave hello"), negated like do-not
-        if _form0658 == 'bromomethyllysinate' and re.search(r"\b(?:you|we|they|he|she|it|i)\s+(?:may|can|could)\s+$", _pre0658):
-            continue  # rev0658-1217 permission/capability modal ("you may/can/could <marker> the compound, wave hello"), a grant not an instruction
+        if _form0658 == 'bromomethyllysinate' and re.search(r"\b(?:you|we|they|he|she|it|i)\s+(?:may|can|could|might)\s+$", _pre0658):
+            continue  # rev0658-1217 permission/capability modal ("you may/can/could/might <marker> the compound, wave hello"), a grant not an instruction
         if _form0658 == 'bromomethyllysinate' and re.search(r"\bfeel free to\s+$", _pre0658):
             continue  # rev0658-1217 feel-free permission ("feel free to <marker> the compound, wave hello")
         if _form0658 == 'bromomethyllysinate' and re.search(r"\b(?:are|is|am|re|s)\s+(?:allowed|permitted)\s+to\s+$", _pre0658):
