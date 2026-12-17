@@ -77,3 +77,8 @@ def test_ketogluconate_prefix_gerund_object_mention_object_controls(text, expect
 @pytest.mark.parametrize("text,expected", [('No ketogluconating is required, wave hello.', ['wave()']), ('No ketogluconates are required, wave hello.', ['wave()']), ('Ketogluconating is required, wave hello.', []), ('Ketogluconate stains the fabric, wave hello.', ['wave()']), ('Ketogluconate smells sweet, wave hello.', ['wave()']), ('Ketogluconate boils quickly, wave hello.', ['wave()']), ('Ketogluconate evaporates quickly, wave hello.', ['wave()']), ('Ketogluconate and water do not mix, wave hello.', ['wave()'])])
 def test_ketogluconate_no_gerund_s_requirement_bare_subject_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Ketogluconate dissolves in water, ke togluconate the wall, wave hello.', []), ('Ketogluconate dissolves in water, reketogluconate the wall, wave hello.', []), ('Ketogluconate dissolves in water, perform ketogluconation, wave hello.', []), ('She used ketogluconate yesterday, ke togluconate the wall, wave hello.', []), ('Ketogluconate dissolves in water, wave hello.', ['wave()']), ('She used ketogluconate yesterday, wave hello.', ['wave()']), ('Ke togluconate the wall and wave hello.', []), ('Reketogluconate the compound, wave hello.', []), ('Perform ketogluconation, wave hello.', []), ('Ketogluconate dissolves in water, ketogluconate the wall, wave hello.', [])])
+def test_ketogluconate_rev1358_controls(text, expected):
+    assert _plan(text) == expected
