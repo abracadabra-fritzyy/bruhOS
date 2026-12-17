@@ -67,3 +67,8 @@ def test_hypobromite_permission_prefixed_purpose_controls(text, expected):
 @pytest.mark.parametrize("text,expected", [('Take care of the hypobromiting, wave hello.', []), ('Deal with the hypobromiting, wave hello.', []), ('Sort out the hypobromiting, wave hello.', []), ('Arrange the hypobromiting, wave hello.', []), ('Attend to the hypobromiting, wave hello.', []), ('Manage the hypobromiting, wave hello.', []), ('Oversee the hypobromiting, wave hello.', []), ('Take charge of the hypobromiting, wave hello.', []), ('See about the hypobromiting, wave hello.', []), ('Do not take care of the hypobromiting, wave hello.', ['wave()']), ('Get the hypobromiting done, wave hello.', []), ('Keep the hypobromiting going, wave hello.', []), ('Leave the compound hypobromited, wave hello.', []), ('Leave it hypobromited, wave hello.', []), ('Do not leave the compound hypobromited, wave hello.', ['wave()']), ('Arrange for the compound to be hypobromited, wave hello.', [])])
 def test_hypobromite_nominal_plural_task_verb_gerund_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('No one should hypobromite the compound, wave hello.', ['wave()']), ('Nobody should hypobromite the compound, wave hello.', ['wave()']), ('No compound should be hypobromited, wave hello.', ['wave()']), ('No one must hypobromite the compound, wave hello.', ['wave()']), ('None of the robots should hypobromite the compound, wave hello.', ['wave()']), ('You should hypobromite the compound and wave hello.', []), ('You should not hypobromite the compound, wave hello.', ['wave()']), ('No one hypobromites the compound, wave hello.', ['wave()'])])
+def test_hypobromite_rev1128_controls(text, expected):
+    assert _plan(text) == expected
