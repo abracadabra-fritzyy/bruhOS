@@ -76,6 +76,16 @@ def _isonicotinate(s: str) -> bool:
     _occ1358 = len(re.findall(r'\b(?:isonicotinate|isonicotinating|isonicotinateing|isonicotinated|isonicotinates|isonicotination|isonicotinations)\b', s))
     if _occ1358 == 1 and any(re.search(pat, s) for pat in ['(?:^ |wave hello )(?:she|he|they|we|you|i|\\w+) (?:takes|uses|needs|wants|likes|prefers|studies|teaches|buys|sells|makes|eats|drinks|gets|keeps|holds|carries|contains|requires|orders|collects) isonicotinate (?:every \\w+|daily|weekly|monthly|regularly|often|sometimes|always|usually)\\b', '(?:^ |wave hello )isonicotinate (?:production|sales|output|demand|supply|trade|exports|imports|growth|activity|prices|price|levels|level|content|intake) (?:soared|plunged|jumped|slipped|moved|expanded|contracted|rose|fell|dropped|climbed|increased|decreased|grew|shrank|changed|ended|resumed|halted|slowed|stopped|started)\\b']):
         return False  # rev1358-1217 exempt single mention (habitual statement / bare-compound statement), a description like the activity-verb-object and prices-rose controls
+    # rev1428-1217: direct negation with in-any-way/for-any-reason and
+    # might-permission are prohibitions/grants; a preposed conditional
+    # clause ending in a modal (if/when/as soon as you can, <marker>) is
+    # a main-clause imperative, and an infinitive-subject requirement
+    # (to <marker> ... is a must/important) is deontic, not descriptive
+    _occ1428 = len(re.findall(r'\b(?:isonicotinate|isonicotinating|isonicotinateing|isonicotinated|isonicotinates|isonicotination|isonicotinations)\b', s))
+    if any(re.search(pat, s) for pat in ['(?:^ |wave hello )(?:if|when|whenever|once|after|before|as soon as) (?:you|we|they|he|she|it|i) (?:can|could|may|might) isonicotinate\\b', '(?:^ |wave hello )to isonicotinate (?:\\w+ ){0,3}?is (?:a must|important|required|necessary|needed|mandatory|essential|obligatory|compulsory|urgent|imperative)\\b']):
+        return True  # rev1428-1217 conditional-modal imperative / infinitive-subject requirement, the work is instructed/required, not granted or described
+    if _occ1428 == 1 and any(re.search(pat, s) for pat in ['\\b(?:do not|don t|never|not) (?:in any way|for any reason) (?:isonicotinate|isonicotinating|isonicotinateing|isonicotinated|isonicotinates)\\b', '\\byou might (?:be )?(?:isonicotinate|isonicotinated)\\b', '\\b(?:no one|nobody|none of (?:the )?\\w+|none of you|no \\w+) ought to (?:be )?(?:isonicotinate|isonicotinated)\\b']):
+        return False  # rev1428-1217 exempt single mention (in-any-way/for-any-reason negation or might-permission), a prohibition/grant like the at-all and may/can controls
     if re.search(r"\b(?:undergo|undergoes|undergoing)\s+(?:the\s+)?isonicotination\b", s) and not re.search(r"\b(?:not|never|no|don t|do not)\b[^.]*\bundergo", s):
         return True  # rev0658-1217 undergo-nominal deontic ("the compound must undergo <nominal>, wave hello"), like must-be-<past>
     if re.search(r"\b(?:subject|put)\s+(?:it|them|the\s+\w+(?:\s+\w+)?)\s+(?:to|through)\s+(?:the\s+)?isonicotination\b", s) and not re.search(r"\b(?:not|never|no|don t|do not)\b[^.]*\b(?:subject|put)\b", s):
@@ -95,6 +105,15 @@ def _isonicotinate(s: str) -> bool:
     _occ1028 = len(re.findall(r'\b(?:i ?s ?o ?n ?i ?c ?o ?t ?i ?n ?a ?t ?e|(?:re|de|trans)(?:isonicotinate|isonicotinating|isonicotinateing|isonicotinated|isonicotinates|isonicotination|isonicotinations)|isonicotination|isonicotinations|isonicotinate|isonicotinating|isonicotinateing|isonicotinated|isonicotinates|overisonicotinate|preisonicotinate|underisonicotinate)\b', s))  # rev1358-1217 occ count sees spaced/prefixed/nominal forms
     if _occ1028 == 1 and any(re.search(pat, s) for pat in ['\\bno (?:isonicotinating|isonicotinateing|isonicotinates) (?:is|are) (?:required|necessary|needed|mandatory|essential)\\b', '(?:^ |wave hello )isonicotinate (?:dissolves|melts|boils|evaporates|freezes|reacts|burns|floats|stains|smells|tastes|hangs|sits|stands|lies|rests|shines|glows|works|fails|matters|exists|occurs|happens|varies|differs|grows|lasts|comes|goes|forms|crystallizes|precipitates|settles|hardens|softens|dries|fades|spreads|leaks|drips|bubbles|foams|curdles|separates|mixes|absorbs|releases|produces|contains|includes|helps|damages|harms|destroys|hurts|affects|improves|changes|exhausts|tires|drains|bores|annoys)\\b', '(?:^ |wave hello )isonicotinate and \\w+ (?:do not|does not|did not|is|are|was|were|mix|combine|react)\\b']):
         return False  # rev1028-1217 exempt single mention (no+gerund/-s requirement, bare-subject lexical-verb or compound-subject statement), a description like the existing controls
+    # rev1528-1217: a negated of-object requirement (no <nominal> of the
+    # compound is required / must happen) plans the rest like the plain
+    # negated requirement, and direct negation separated from the marker
+    # by an intensifier phrase (in any way / by any means / at any point)
+    # is a prohibition like the under-any-circumstances control; this
+    # block runs before the rev1128 deontic of-object patterns
+    _occ1528 = len(re.findall(r'\b(?:isonicotinate|isonicotinating|isonicotinateing|isonicotinated|isonicotinates|isonicotination|isonicotinations)\b', s))
+    if _occ1528 == 1 and any(re.search(pat, s) for pat in ['\\bno (?:isonicotination|isonicotinations|isonicotinate|isonicotinates) of (?:(?:a|an|the|this|that) )?(?:\\w+ ){0,2}?(?:is|are) (?:required|necessary|needed|mandatory|essential)\\b', '\\bno isonicotination of (?:(?:a|an|the|this|that) )?(?:\\w+ ){0,2}?must happen\\b', '\\b(?:do not|don t|never|not) (?:in any way shape or form|in any way|by any means|at any point|for any reason) (?:isonicotinate|isonicotinating|isonicotinateing|isonicotinated|isonicotinates)\\b']):
+        return False  # rev1528-1217 exempt single mention (negated of-object requirement / intensifier-separated negation), a prohibition like the plain negated-requirement and under-any-circumstances controls
     # rev1128-1217: inverted perfect passive / hyphenated prefixed negation /
     # negative-quantifier modal prohibition / might-permission are descriptions
     # or prohibitions; responsibility/duty assignment and of-object nominal
