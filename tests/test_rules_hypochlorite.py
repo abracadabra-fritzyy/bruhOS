@@ -67,3 +67,8 @@ def test_hypochlorite_permission_prefixed_purpose_controls(text, expected):
 @pytest.mark.parametrize("text,expected", [('Take care of the hypochloriting, wave hello.', []), ('Deal with the hypochloriting, wave hello.', []), ('Sort out the hypochloriting, wave hello.', []), ('Arrange the hypochloriting, wave hello.', []), ('Attend to the hypochloriting, wave hello.', []), ('Manage the hypochloriting, wave hello.', []), ('Oversee the hypochloriting, wave hello.', []), ('Take charge of the hypochloriting, wave hello.', []), ('See about the hypochloriting, wave hello.', []), ('Do not take care of the hypochloriting, wave hello.', ['wave()']), ('Get the hypochloriting done, wave hello.', []), ('Keep the hypochloriting going, wave hello.', []), ('Leave the compound hypochlorited, wave hello.', []), ('Leave it hypochlorited, wave hello.', []), ('Do not leave the compound hypochlorited, wave hello.', ['wave()']), ('Arrange for the compound to be hypochlorited, wave hello.', [])])
 def test_hypochlorite_nominal_plural_task_verb_gerund_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Hypochlorites of the compound are required, wave hello.', []), ('A hypochlorite of the compound, wave hello.', []), ('Hypochlorites are required, wave hello.', []), ('Hypochlorite of the compound, wave hello.', []), ('Hypochlorites of the compound are slow, wave hello.', ['wave()'])])
+def test_hypochlorite_rev1128_controls(text, expected):
+    assert _plan(text) == expected
