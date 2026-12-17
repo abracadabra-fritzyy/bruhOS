@@ -85,8 +85,8 @@ def _bromoquinolinate(s: str) -> bool:
     for _m1258 in re.finditer('\\b(?:bromoquinolinates|bromoquinolinating|bromoquinolinateing|bromoquinolinate) (?:is|are) (?:(?:\\w+ly|very|quite|so|just|still|also|now|really|very much) )?(?:required|necessary|needed|mandatory|essential|obligatory|compulsory)\\b', s):
         if not re.search(r'\b(?:no|not|never) $', s[:_m1258.start()]):
             return True  # rev1258-1217 adverb requirement (are really required / is very necessary), deontic like the immediate-predicate form
-    if _occ1258 == 1 and any(re.search(pat, s) for pat in ['(?:^ |wave hello )(?:the|a|an|this|that) \\w+(?: \\w+)? (?:(?:started|kept|keeps|began|continued) (?:bromoquinolinating|bromoquinolinateing)|used to bromoquinolinate)\\b', '(?:^ |wave hello )(?:the|a|an|this|that) \\w+(?: \\w+)? (?:can|may|could) (?:be )?(?:bromoquinolinate|bromoquinolinated)\\b']):
-        return False  # rev1258-1217 exempt single mention (NP-subject narrative/capability), a description like the pronoun controls
+    if _occ1258 == 1 and any(re.search(pat, s) for pat in ['(?:^ |wave hello )(?:the|a|an|this|that) \\w+(?: \\w+)? (?:(?:started|kept|keeps|began|continued) (?:bromoquinolinating|bromoquinolinateing)|used to bromoquinolinate)\\b', '(?:^ |wave hello )(?:the|a|an|this|that) \\w+(?: \\w+)? (?:can|may|could) (?:be )?(?:bromoquinolinate|bromoquinolinated)\\b', '(?:^ |wave hello )(?:she|he|they|we|you|i) used to bromoquinolinate\\b']):
+        return False  # rev1258-1217 exempt single mention (NP/pronoun-subject narrative incl. pronoun used-to, capability), a description like the pronoun controls
     # rev1358-1217: a habitual third-person statement with the marker as
     # bare object of an ordinary verb plus a frequency adverb (she takes
     # <marker> every day), and a bare-compound subject statement (<marker>
