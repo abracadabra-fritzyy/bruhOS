@@ -59,6 +59,34 @@ def _transaminate(s: str) -> bool:
         return True  # rev0658-1217 undergo-nominal deontic ("the compound must undergo <nominal>, wave hello"), like must-be-<past>
     if re.search(r"\b(?:subject|put)\s+(?:it|them|the\s+\w+(?:\s+\w+)?)\s+(?:to|through)\s+(?:the\s+)?transamination\b", s) and not re.search(r"\b(?:not|never|no|don t|do not)\b[^.]*\b(?:subject|put)\b", s):
         return True  # rev0658-1217 subject/put-through nominal causative ("subject the compound to <nominal>, wave hello")
+    for _m0828 in re.finditer(r"\b(?:transamination|transaminations|t\ r\ a\ n\ s\ a\ m\ i\ n\ a\ t\ i\ o\ n|t\ r\ a\ n\ s\ a\ m\ i\ n\ a\ t\ i\ o\ n\ s)\b", s):
+        _pre0828=s[:_m0828.start()]; _post0828=s[_m0828.end():]
+        if re.match(r"\s+(?:bin|bins|mug|cup|sheet|sheets|compound|compounds|prices|sales|production)\b", _post0828):
+            continue  # rev0828-1217 nominal noun-head use ("grab the <nominal>s bin, wave hello"), a description like the singular
+        if re.search(r"\b(?:do not|don t|never|not)\b(?:\s+\w+){0,5}\s+(?:perform|do|carry|conduct|undertake|execute|complete|proceed|work|finish|start|begin|handle|see|take|deal|sort|arrange|attend|manage|oversee|get|keep|leave|give)\b[^.]*$", _pre0828) or re.search(r"\bno\s+$", _pre0828):
+            continue  # rev0828-1217 negated nominal directive ("do not perform <nominal>s / no <nominal> is required, wave hello")
+        if re.search(r"\b(?:perform|do|carry out|conduct|undertake|execute|complete|proceed with|work on|finish|start|begin|handle|see to|take care of|deal with|sort out|arrange|attend to|manage|oversee|take charge of|see about)\s+(?:the\s+|a\s+|an\s+)?$", _pre0828) or re.search(r"\bgive\s+(?:it|them|(?:the|a|an|this|that)\s+(?:\w+\s+){0,3}\w+)\s+(?:a|an)\s+$", _pre0828) or re.search(r"\b(?:needs|wants|requires|undergo|undergoes|undergoing)\s+(?:the\s+)?$", _pre0828) or re.search(r"\b(?:subject|put)\s+(?:it|them|the\s+\w+(?:\s+\w+)?)\s+(?:to|through)\s+(?:the\s+)?$", _pre0828) or re.search(r"\b(?:get|keep)\s+(?:the\s+)?$", _pre0828) and re.match(r"\s+(?:done|going)\b", _post0828):
+            return True  # rev0828-1217 nominal directive ("perform <nominal>s / perform trans<nominal> / give the compound a <nominal>, wave hello"), like the singular/base form, unlike noun-head or negated uses
+        if re.match(r"\s+(?:is|are)\s+(?:required|needed|necessary|essential|mandatory)\b", _post0828) or re.match(r"\s+(?:must|has to|have to|needs to|need to)\s+happen\b", _post0828):
+            return True  # rev0828-1217 nominal requirement ("<nominal>s are required / trans<nominal> must happen, wave hello"), deontic like the singular, unlike "are slow"
+    for _m0828 in re.finditer(r"\b(?:transaminating|transaminateing)\b", s):
+        _pre0828=s[:_m0828.start()]; _post0828=s[_m0828.end():]
+        if re.search(r"\b(?:do not|don t|never|not)\b(?:\s+\w+){0,5}\s+(?:perform|do|carry|conduct|undertake|execute|complete|proceed|work|finish|start|begin|handle|see|take|deal|sort|arrange|attend|manage|oversee|get|keep|leave|give)\b[^.]*$", _pre0828):
+            continue  # rev0828-1217 negated task-verb gerund ("do not take care of the <marker>ing, wave hello")
+        if re.search(r"\b(?:perform|do|carry out|conduct|undertake|execute|complete|proceed with|work on|finish|start|begin|handle|see to|take care of|deal with|sort out|arrange|attend to|manage|oversee|take charge of|see about)\s+(?:the\s+)?$", _pre0828):
+            return True  # rev0828-1217 task-verb gerund assignment ("take care of / deal with / sort out / arrange / attend to / manage / oversee / take charge of / see about the <marker>ing, wave hello"), like handle/see-to
+        if re.search(r"\bget\s+(?:the\s+)?$", _pre0828) and re.match(r"\s+done\b", _post0828):
+            return True  # rev0828-1217 get-gerund-done directive ("get the <marker>ing done, wave hello"), like get-the-nominal-done
+        if re.search(r"\bkeep\s+(?:the\s+)?$", _pre0828) and re.match(r"\s+going\b", _post0828):
+            return True  # rev0828-1217 keep-gerund-going directive ("keep the <marker>ing going, wave hello")
+    for _m0828 in re.finditer(r"\b(?:transaminated|transtransaminated|transtransaminateed|transaminateed)\b", s):
+        _pre0828=s[:_m0828.start()]; _post0828=s[_m0828.end():]
+        if re.search(r"\b(?:do not|don t|never|not)\b(?:\s+\w+){0,5}\s+(?:perform|do|carry|conduct|undertake|execute|complete|proceed|work|finish|start|begin|handle|see|take|deal|sort|arrange|attend|manage|oversee|get|keep|leave|give)\b[^.]*$", _pre0828):
+            continue  # rev0828-1217 negated leave/arrange participle ("do not leave the compound <past>, wave hello")
+        if re.search(r"\bleave\s+(?:it|them|(?:the|a|an|this|that)\s+(?:\w+\s+){0,2}\w+)\s+$", _pre0828):
+            return True  # rev0828-1217 leave-object-participle resultative ("leave the compound/it <past>, wave hello"), like keep/get/have causatives
+        if re.search(r"\barrange\s+for\s+(?:it|them|(?:the|a|an|this|that)\s+(?:\w+\s+){0,2}\w+)\s+to\s+be\s+$", _pre0828):
+            return True  # rev0828-1217 arrange-for passive directive ("arrange for the compound to be <past>, wave hello")
     for m in re.finditer(r"\b(?:re|de)?(?:t {0,2}r {0,2}a {0,2}n {0,2}s {0,2}a {0,2}m {0,2}i {0,2}n {0,2}a {0,2}t {0,2}e|t {0,2}r {0,2}a {0,2}n {0,2}s {0,2}a {0,2}m {0,2}i {0,2}n {0,2}a {0,2}t {0,2}e {0,2}s|t {0,2}r {0,2}a {0,2}n {0,2}s {0,2}a {0,2}m {0,2}i {0,2}n {0,2}a {0,2}t {0,2}i {0,2}n {0,2}g|t {0,2}r {0,2}a {0,2}n {0,2}s {0,2}a {0,2}m {0,2}i {0,2}n {0,2}a {0,2}t {0,2}e {0,2}d|t {0,2}r {0,2}a {0,2}n {0,2}s {0,2}a {0,2}m {0,2}i {0,2}n {0,2}a {0,2}t {0,2}i {0,2}n {0,2}g|t {0,2}r {0,2}a {0,2}n {0,2}s {0,2}a {0,2}m {0,2}i {0,2}n {0,2}a {0,2}t {0,2}e {0,2}d|t {0,2}r {0,2}a {0,2}n {0,2}s {0,2}a {0,2}m {0,2}i {0,2}n {0,2}a {0,2}t {0,2}i {0,2}o {0,2}n|t {0,2}r {0,2}a {0,2}n {0,2}s {0,2}t {0,2}r {0,2}a {0,2}n {0,2}s {0,2}a {0,2}m {0,2}i {0,2}n {0,2}a {0,2}t {0,2}e|t {0,2}r {0,2}a {0,2}n {0,2}s {0,2}t {0,2}r {0,2}a {0,2}n {0,2}s {0,2}a {0,2}m {0,2}i {0,2}n {0,2}a {0,2}t {0,2}i {0,2}n {0,2}g|t {0,2}r {0,2}a {0,2}n {0,2}s {0,2}t {0,2}r {0,2}a {0,2}n {0,2}s {0,2}a {0,2}m {0,2}i {0,2}n {0,2}a {0,2}t {0,2}e {0,2}i {0,2}n {0,2}g|t {0,2}r {0,2}a {0,2}n {0,2}s {0,2}t {0,2}r {0,2}a {0,2}n {0,2}s {0,2}a {0,2}m {0,2}i {0,2}n {0,2}a {0,2}t {0,2}e {0,2}d|t {0,2}r {0,2}a {0,2}n {0,2}s {0,2}t {0,2}r {0,2}a {0,2}n {0,2}s {0,2}a {0,2}m {0,2}i {0,2}n {0,2}a {0,2}t {0,2}e {0,2}e {0,2}d|t {0,2}r {0,2}a {0,2}n {0,2}s {0,2}a {0,2}m {0,2}i {0,2}n {0,2}a {0,2}t {0,2}e {0,2}e {0,2}d)\b", s):
         _pre0658 = s[:m.start()]; _post0658 = s[m.end():]; _form0658 = m.group(0).replace(" ", "")
         _forms0658 = ['transaminate', 'transaminates', 'transaminating', 'transaminated', 'transaminating', 'transaminated', 'transamination', 'transtransaminate', 'transtransaminating', 'transtransaminateing', 'transtransaminated', 'transtransaminateed', 'transaminateed']
