@@ -77,3 +77,8 @@ def test_terephthalate_prefix_gerund_object_mention_object_controls(text, expect
 @pytest.mark.parametrize("text,expected", [('No terephthalating is required, wave hello.', ['wave()']), ('No terephthalates are required, wave hello.', ['wave()']), ('Terephthalating is required, wave hello.', []), ('Terephthalate stains the fabric, wave hello.', ['wave()']), ('Terephthalate smells sweet, wave hello.', ['wave()']), ('Terephthalate boils quickly, wave hello.', ['wave()']), ('Terephthalate evaporates quickly, wave hello.', ['wave()']), ('Terephthalate and water do not mix, wave hello.', ['wave()'])])
 def test_terephthalate_no_gerund_s_requirement_bare_subject_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Do not in any way terephthalate the compound, wave hello.', ['wave()']), ('Never in any way terephthalate the compound, wave hello.', ['wave()']), ('Do not for any reason terephthalate the compound, wave hello.', ['wave()']), ('Never for any reason terephthalate the compound, wave hello.', ['wave()']), ('Do not at all terephthalate the compound, wave hello.', ['wave()']), ('Do not under any circumstances terephthalate the compound, wave hello.', ['wave()']), ('Do not in any case terephthalate the compound, wave hello.', ['wave()']), ('Do not only terephthalate the compound, wave hello.', []), ('Terephthalate the compound, wave hello.', [])])
+def test_terephthalate_rev1428_controls(text, expected):
+    assert _plan(text) == expected
