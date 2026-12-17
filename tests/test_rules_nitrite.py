@@ -67,3 +67,8 @@ def test_nitrite_permission_prefixed_purpose_controls(text, expected):
 @pytest.mark.parametrize("text,expected", [('Take care of the nitriting, wave hello.', []), ('Deal with the nitriting, wave hello.', []), ('Sort out the nitriting, wave hello.', []), ('Arrange the nitriting, wave hello.', []), ('Attend to the nitriting, wave hello.', []), ('Manage the nitriting, wave hello.', []), ('Oversee the nitriting, wave hello.', []), ('Take charge of the nitriting, wave hello.', []), ('See about the nitriting, wave hello.', []), ('Do not take care of the nitriting, wave hello.', ['wave()']), ('Get the nitriting done, wave hello.', []), ('Keep the nitriting going, wave hello.', []), ('Leave the compound nitrited, wave hello.', []), ('Leave it nitrited, wave hello.', []), ('Do not leave the compound nitrited, wave hello.', ['wave()']), ('Arrange for the compound to be nitrited, wave hello.', [])])
 def test_nitrite_nominal_plural_task_verb_gerund_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Do not re-nitrite the compound, wave hello.', ['wave()']), ('Never de-nitrite the compound, wave hello.', ['wave()']), ('Without re-nitriting it, wave hello.', ['wave()']), ('Do not nitrite the compound, wave hello.', ['wave()']), ('Do not renitrite the compound, wave hello.', ['wave()']), ('Nitrite the compound, wave hello.', [])])
+def test_nitrite_rev1128_controls(text, expected):
+    assert _plan(text) == expected
