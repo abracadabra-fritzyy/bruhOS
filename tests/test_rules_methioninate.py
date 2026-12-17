@@ -77,3 +77,8 @@ def test_methioninate_prefix_gerund_object_mention_object_controls(text, expecte
 @pytest.mark.parametrize("text,expected", [('No methioninating is required, wave hello.', ['wave()']), ('No methioninates are required, wave hello.', ['wave()']), ('Methioninating is required, wave hello.', []), ('Methioninate stains the fabric, wave hello.', ['wave()']), ('Methioninate smells sweet, wave hello.', ['wave()']), ('Methioninate boils quickly, wave hello.', ['wave()']), ('Methioninate evaporates quickly, wave hello.', ['wave()']), ('Methioninate and water do not mix, wave hello.', ['wave()'])])
 def test_methioninate_no_gerund_s_requirement_bare_subject_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('If you can, methioninate the compound, wave hello.', []), ('When you can, methioninate the compound, wave hello.', []), ('As soon as you can, methioninate the compound, wave hello.', []), ('If you could, methioninate the compound, wave hello.', []), ('Whenever you can, methioninate the compound, wave hello.', []), ('You can methioninate the compound, wave hello.', ['wave()']), ('You could methioninate the compound, wave hello.', ['wave()']), ('Methioninate the compound if you can, wave hello.', [])])
+def test_methioninate_rev1428_controls(text, expected):
+    assert _plan(text) == expected
