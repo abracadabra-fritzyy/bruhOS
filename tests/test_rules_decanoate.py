@@ -77,3 +77,8 @@ def test_decanoate_prefix_gerund_object_mention_object_controls(text, expected):
 @pytest.mark.parametrize("text,expected", [('No decanoating is required, wave hello.', ['wave()']), ('No decanoates are required, wave hello.', ['wave()']), ('Decanoating is required, wave hello.', []), ('Decanoate stains the fabric, wave hello.', ['wave()']), ('Decanoate smells sweet, wave hello.', ['wave()']), ('Decanoate boils quickly, wave hello.', ['wave()']), ('Decanoate evaporates quickly, wave hello.', ['wave()']), ('Decanoate and water do not mix, wave hello.', ['wave()'])])
 def test_decanoate_no_gerund_s_requirement_bare_subject_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('The robot started decanoating the compound, wave hello.', ['wave()']), ('The robot can decanoate compounds, wave hello.', ['wave()']), ('The robot used to decanoate compounds, wave hello.', ['wave()']), ('The robot keeps decanoating compounds, wave hello.', ['wave()']), ('The red robot started decanoating the compound, wave hello.', ['wave()']), ('We started decanoating the wall, wave hello.', ['wave()']), ('You can decanoate the compound, wave hello.', ['wave()']), ('The robot must decanoate the compound, wave hello.', []), ('Decanoate the compound, wave hello.', [])])
+def test_decanoate_rev1258_controls(text, expected):
+    assert _plan(text) == expected
