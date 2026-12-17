@@ -77,3 +77,8 @@ def test_aspartate_prefix_gerund_object_mention_object_controls(text, expected):
 @pytest.mark.parametrize("text,expected", [('No aspartating is required, wave hello.', ['wave()']), ('No aspartates are required, wave hello.', ['wave()']), ('Aspartating is required, wave hello.', []), ('Aspartate stains the fabric, wave hello.', ['wave()']), ('Aspartate smells sweet, wave hello.', ['wave()']), ('Aspartate boils quickly, wave hello.', ['wave()']), ('Aspartate evaporates quickly, wave hello.', ['wave()']), ('Aspartate and water do not mix, wave hello.', ['wave()'])])
 def test_aspartate_no_gerund_s_requirement_bare_subject_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('You might aspartate the widget, wave hello.', ['wave()']), ('You may aspartate the widget, wave hello.', ['wave()']), ('You can aspartate the widget, wave hello.', ['wave()']), ('You could aspartate the widget, wave hello.', ['wave()']), ('The herbs might be aspartated, wave hello.', ['wave()']), ('Aspartate the widget, wave hello.', []), ('You must aspartate the widget, wave hello.', [])])
+def test_aspartate_rev1428_controls(text, expected):
+    assert _plan(text) == expected
