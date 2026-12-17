@@ -77,3 +77,8 @@ def test_folate_prefix_gerund_object_mention_object_controls(text, expected):
 @pytest.mark.parametrize("text,expected", [('No folating is required, wave hello.', ['wave()']), ('No folates are required, wave hello.', ['wave()']), ('Folating is required, wave hello.', []), ('Folate stains the fabric, wave hello.', ['wave()']), ('Folate smells sweet, wave hello.', ['wave()']), ('Folate boils quickly, wave hello.', ['wave()']), ('Folate evaporates quickly, wave hello.', ['wave()']), ('Folate and water do not mix, wave hello.', ['wave()'])])
 def test_folate_no_gerund_s_requirement_bare_subject_controls(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('She takes folate every day, wave hello.', ['wave()']), ('Folate output soared, wave hello.', ['wave()']), ('Folate output plunged, wave hello.', ['wave()']), ('Folate output expanded, wave hello.', ['wave()']), ('Maria takes folate daily, wave hello.', ['wave()']), ('She takes folate weekly, wave hello.', ['wave()']), ('Folate prices rose, wave hello.', ['wave()']), ('Folate production stopped, wave hello.', ['wave()']), ('Folate the compound, wave hello.', []), ('She must folate the compound every day, wave hello.', [])])
+def test_folate_rev1358_controls(text, expected):
+    assert _plan(text) == expected
