@@ -61,8 +61,24 @@ def _iodobenzisoxathiaselenazolate(s: str) -> bool:
     # governing it still counts, and a second real marker occurrence
     # still counts (single-occurrence gate).
     _occ1058 = len(re.findall(r"\b(?:iodobenzisoxathiaselenazolate|iodobenzisoxathiaselenazolating|iodobenzisoxathiaselenazolateing|iodobenzisoxathiaselenazolated|iodobenzisoxathiaselenazolates)\b", s))
-    if _occ1058 == 1 and not re.search(r"\b(?:do not|never|not) (?:\w+ )?(?:stop|halt|freeze) iodobenzisoxathiaselenazolateing\b", s) and re.search(r"\b(?:(?:stop|halt|freeze|without|avoid|avoids|avoiding|refrain|refrains|refraining)(?: from)? iodobenzisoxathiaselenazolateing|never (?:start|begin) iodobenzisoxathiaselenazolateing)\b", s):
+    if _occ1058 == 1 and not re.search(r"\b(?:do not|never|not) (?:\w+ )?(?:stop|halt|freeze)(?: \w+ly)? iodobenzisoxathiaselenazolateing\b", s) and re.search(r"\b(?:(?:stop|halt|freeze)(?: \w+ly)? iodobenzisoxathiaselenazolateing|(?:without|avoid|avoids|avoiding|refrain|refrains|refraining)(?: from)? iodobenzisoxathiaselenazolateing|never (?:start|begin) iodobenzisoxathiaselenazolateing)\b", s):
         return False
+    # rev0058-1219: sequencing-perfect subordinate (once/after/when/as
+    # soon as + you have <past> / having <past> / <subject> has been
+    # <past> / you have finished <gerund>, and sentence-initial having
+    # <past>), ported from sibling #5612 including its widened forms
+    # (optional just/now/already/recently adverb, contracted "you ve",
+    # longer passive subject, "having finished <gerund>"): it orders
+    # the robot to complete the iodobenzisoxathiaselenazolate work first
+    # and only then do the rest, like the base/gerund sequencing
+    # forms; a main-clause/past-state perfect ("after the compound
+    # was <past>", "the compound has been <past>, wave hello") and a
+    # third-person "once she has <past>" still describe a finished
+    # state and plan the rest. The stop-quickly -ateing parity above
+    # (intervening -ly adverb, like the -ating spelling) is part of
+    # the same re-review.
+    if re.search(r"\b(?:once|after|when|as soon as) (?:you (?:have|ve) (?:(?:just|now|already|recently) )?(?:finished )?(?:iodobenzisoxathiaselenazolated|iodobenzisoxathiaselenazolating|iodobenzisoxathiaselenazolateing)|having (?:iodobenzisoxathiaselenazolated|finished (?:iodobenzisoxathiaselenazolating|iodobenzisoxathiaselenazolateing))|(?:\w+ ){1,8}?(?:has|have) been iodobenzisoxathiaselenazolated)\b", s) or re.search(r"^ having (?:iodobenzisoxathiaselenazolated|finished (?:iodobenzisoxathiaselenazolating|iodobenzisoxathiaselenazolateing))\b", s):
+        return True
     # rev1628-1217: a plain third-person statement with the marker as
     # bare object of an ordinary verb (she takes <marker>, no frequency
     # adverb needed) is a description like its every-day counterpart,
