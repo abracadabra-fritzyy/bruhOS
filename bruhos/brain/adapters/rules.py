@@ -691,7 +691,15 @@ class RulesPlanner(Planner):
         s = " " + re.sub(r"[^a-z ]+", " ", instruction.lower()) + " "
         has = lambda *ws: any(f" {w} " in s or (" " in w and w in s) for w in ws)
 
-        if _bromobenzisoselenathiadiazolate(s):  # stop-conjunct guard precedence: a separate stop/halt/freeze conjunct must not mask an inexpressible instruction ("<marker> the mug, then stop" plans nothing, "stop <marker>ing" still stops)
+        if _bromobenzisoselenathiadiazolate(s):
+            # An explicit stop/halt/freeze conjunct still executes: stop is the
+            # safety skill and must not be dropped with the inexpressible
+            # instruction ("bromobenzisoselenathiadiazolate the mug, then stop" -> [stop]). A negated
+            # stop ("do not stop bromobenzisoselenathiadiazolateing", "never stop ...") is not an
+            # instruction to stop, so it plans nothing.
+            for _m in re.finditer(r"\b(?:stop|halt|freeze)\b", s):
+                if not re.search(r"\b(?:not|never|no|don t|do not)\s+(?:(?:ever|please|now|again|just|really)\s+)*$", s[:_m.start()]):
+                    return [_c("stop")]
             return []
         if has("stop", "halt", "freeze"):
             return [_c("stop")]
