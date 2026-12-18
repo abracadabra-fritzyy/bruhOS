@@ -61,8 +61,14 @@ def _bromoisoxathiaselenadiazolate(s: str) -> bool:
     # circumstances, <marker> ...") does not negate the marker in
     # the next clause; the directly negated and sentence-initial
     # under-no-circumstances forms still plan the rest.
-    if re.search(r"^\s*(?:no \w+ing|wave hello under no circumstances|grab (?:the )?(?:\w+ ){0,3}?under no circumstances)\s+bromoisoxathiaselenadiazolate\b", s):
-        return True
+    _earlier1428 = re.match(r"^\s*(?:no \w+ing|(?:\w+ ){1,12}?under no circumstances)\s+(bromoisoxathiaselenadiazolate\b.*)$", s)
+    if _earlier1428:
+        # rev1428-1218: strip the complete earlier clause (any skill
+        # verb/object length ending in "under no circumstances", or
+        # "no <gerund>") and judge the marker clause on its own, so a
+        # descriptive bare-compound subject after it still plans the
+        # rest while a marker instruction still counts
+        s = " " + _earlier1428.group(1)
     # rev1628-1217: a plain third-person statement with the marker as
     # bare object of an ordinary verb (she takes <marker>, no frequency
     # adverb needed) is a description like its every-day counterpart,
