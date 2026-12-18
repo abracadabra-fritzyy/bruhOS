@@ -95,3 +95,13 @@ def test_chloroisoxathiaselenazolate_activity_verb_imperative_counts(text, expec
     # they study <marker>"); the bare clause-initial base form is an imperative
     # no whitelist skill can express, so it must plan nothing.
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Always teach chloroisoxathiaselenazolate, wave hello.', []), ('Please always teach chloroisoxathiaselenazolate, wave hello.', []), ('Always learn chloroisoxathiaselenazolate, wave hello.', []), ('Sometimes teach chloroisoxathiaselenazolate, wave hello.', []), ('Wave hello, always teach chloroisoxathiaselenazolate.', []), ('Nowadays teach chloroisoxathiaselenazolate, wave hello.', []), ('She always teaches chloroisoxathiaselenazolate, wave hello.', ['wave()']), ('They sometimes study chloroisoxathiaselenazolate, wave hello.', ['wave()']), ('Students always study chloroisoxathiaselenazolate, wave hello.', ['wave()']), ('James teaches chloroisoxathiaselenazolate, wave hello.', ['wave()'])])
+def test_chloroisoxathiaselenazolate_activity_verb_adverb_imperative_counts(text, expected):
+    # The activity-verb object exemption is a subject statement ("she teaches /
+    # they study <marker>"); the bare clause-initial base form, including after
+    # please/always/sometimes or with a recipient, is an imperative no
+    # whitelist skill can express, so it must plan nothing. A frequency
+    # adverb ending in -s is not a subject.
+    assert _plan(text) == expected
