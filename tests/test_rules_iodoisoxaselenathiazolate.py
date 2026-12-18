@@ -92,3 +92,8 @@ def test_iodoisoxaselenathiazolate_rev1658_wave_controls(text, expected):
 @pytest.mark.parametrize("text,expected", [('Desist from iodoisoxaselenathiazolating the wall, wave hello.', ['wave()']), ('Desist from iodoisoxaselenathiazolateing the wall, wave hello.', ['wave()']), ('Do anything but iodoisoxaselenathiazolate the wall, wave hello.', ['wave()']), ('Iodoisoxaselenathiazolate the wall and wave hello.', [])])
 def test_iodoisoxaselenathiazolate_desist_anything_but_rev1328(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Desist from iodoisoxaselenathiazolating the wall, wave hello.', ['wave()']), ('Desist from iodoisoxaselenathiazolateing the wall, wave hello.', ['wave()']), ('Do anything but iodoisoxaselenathiazolate the wall, wave hello.', ['wave()']), ('Do anything but iodoisoxaselenathiazolating the wall, wave hello.', ['wave()']), ('Anything but iodoisoxaselenathiazolating the wall, wave hello.', ['wave()']), ('Anything but iodoisoxaselenathiazolate the wall, wave hello.', ['wave()']), ('Iodoisoxaselenathiazolate the wall and wave hello.', []), ('Do anything but iodoisoxaselenathiazolating the wall, then iodoisoxaselenathiazolate the mug, wave hello.', [])])
+def test_iodoisoxaselenathiazolate_desist_anything_but_rev0558(text, expected):
+    assert _plan(text) == expected
