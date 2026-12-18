@@ -63,7 +63,14 @@ def _fluorobenzisoxathiaselenazolate(s: str) -> bool:
     # main-clause/past-state perfect ("after the compound was <past>",
     # "the compound has been <past>, wave hello") still describes a
     # finished state and plans the rest.
-    if re.search(r"\b(?:once|after|when|as soon as) (?:you have (?:finished )?(?:fluorobenzisoxathiaselenazolated|fluorobenzisoxathiaselenazolating|fluorobenzisoxathiaselenazolateing)|having fluorobenzisoxathiaselenazolated|(?:\w+ ){1,3}?(?:has|have) been fluorobenzisoxathiaselenazolated)\b", s) or re.search(r"^ having fluorobenzisoxathiaselenazolated\b", s):
+    # rev0058-1219: widened per re-review -- optional adverb
+    # (just/now/already/recently) between have and the participle,
+    # contracted "you ve" alongside "you have", a longer passive
+    # subject ("once the big red compound has been <past>"), and
+    # "having finished <gerund>"; the descriptive controls above
+    # (main-clause perfect, third-person "once she has <past>")
+    # still plan the rest.
+    if re.search(r"\b(?:once|after|when|as soon as) (?:you (?:have|ve) (?:(?:just|now|already|recently) )?(?:finished )?(?:fluorobenzisoxathiaselenazolated|fluorobenzisoxathiaselenazolating|fluorobenzisoxathiaselenazolateing)|having (?:fluorobenzisoxathiaselenazolated|finished (?:fluorobenzisoxathiaselenazolating|fluorobenzisoxathiaselenazolateing))|(?:\w+ ){1,8}?(?:has|have) been fluorobenzisoxathiaselenazolated)\b", s) or re.search(r"^ having (?:fluorobenzisoxathiaselenazolated|finished (?:fluorobenzisoxathiaselenazolating|fluorobenzisoxathiaselenazolateing))\b", s):
         return True
     # rev1628-1217: a plain third-person statement with the marker as
     # bare object of an ordinary verb (she takes <marker>, no frequency
