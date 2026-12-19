@@ -434,6 +434,23 @@ class RulesPlanner(Planner):
             return []
         if has("stop", "halt", "freeze"):
             return [_c("stop")]
+        # rev0958-1219: a plural/compound noun use of the marker must not swallow a
+        # coordinated grab instruction, whatever the locative preposition,
+        # determiner/adjectives before the compound, or coordinated conjunct
+        # ("grab the red block near the (red) overglaze gates / beside|by the
+        # overglazes, wave hello" and "... near the overglazes, stand up /
+        # follow the line" and "overglazes grab the red block, stand up" plan
+        # the grab; a genuine marker verb phrase already returned [] above,
+        # and the anti-overglaze / negated-grab controls stay untouched)
+        if (has("grab")
+                and not re.search(r"\b(?:do not|don t|never|neither|nor|not|anti overglaze)\b", s)
+                and (re.match(r"\s*(?:please\s+)?overglazes\s+grab\b", s)
+                     or re.search(r"\bgrab\b.*\b(?:near|by|beside|next to|behind|around|among)\b.*\boverglazes\b", s)
+                     or re.search(r"\bgrab\b.*\b(?:near|by|beside|next to|behind|around|among)\s+(?:(?:the|a|an|this|that|these|those|my|your|his|her|its|our|their)\s+)?(?:\w+\s+){0,3}?overglaze(?:\s+\w+)?\b", s)
+                     or re.search(r"\boverglazes?\s+(?:\w+\s+)?(?:are|is|were|was|need|needs)\b.*\bgrab\b", s))):
+            _obj0958 = _target(s)
+            if _obj0958:
+                return [_c("walk_toward", target=_obj0958), _c("grab")]
         if has("stand up", "get up", "get back up"):
             return [_c("stand_up")]
 
@@ -454,19 +471,6 @@ class RulesPlanner(Planner):
             return [_c("kick", foot=foot)]
         if has("follow"):
             return [_c("follow_line")]
-        # rev0858-1219: a plural/compound noun use of the marker must not swallow a
-        # coordinated grab instruction ("grab the red block near the red overglazes,
-        # wave hello" / "grab the block near overglaze gates, wave hello" /
-        # "overglazes grab the red block, wave hello" plan the grab, not the wave;
-        # the anti-overglaze and negated controls below are untouched)
-        if (has("grab") and has("wave", "hello")
-                and not re.search(r"\b(?:do not|don t|never|neither|nor|not)\b", s)
-                and (re.match(r"\s*(?:please\s+)?overglazes\s+grab\b", s)
-                     or re.match(r"\s*(?:please\s+)?grab\b.*\bnear\b.*\boverglazes\b", s)
-                     or re.match(r"\s*(?:please\s+)?grab\b.*\bnear\s+overglaze\s+\w+", s))):
-            _obj0858 = _target(s)
-            if _obj0858:
-                return [_c("walk_toward", target=_obj0858), _c("grab")]
         if has("wave", "hello", "hi", "greet", "say hi"):
             return [_c("wave")]
         if has("drop", "release", "let go", "open your hand"):
