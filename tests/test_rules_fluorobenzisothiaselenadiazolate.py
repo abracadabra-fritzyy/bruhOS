@@ -97,3 +97,8 @@ def test_fluorobenzisothiaselenadiazolate_desist_anything_but_rev0658(text, expe
 @pytest.mark.parametrize("text,expected", [('Fluorobenzisothiaselenadiazolate the mug, then stop.', ['stop()']), ('Fluorobenzisothiaselenadiazolate the mug and halt.', ['stop()']), ('Freeze, then fluorobenzisothiaselenadiazolate the mug.', ['stop()']), ('Fluorobenzisothiaselenadiazolate the mug. No, stop!', ['stop()']), ('Do not stop fluorobenzisothiaselenadiazolating, wave hello.', []), ('Never stop fluorobenzisothiaselenadiazolating, wave hello.', [])])
 def test_fluorobenzisothiaselenadiazolate_explicit_stop_rev0658(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Do anything but fluorobenzisothiaselenadiazolate the wall, Fl uorobenzisothiaselenadiazolate the wall, wave hello.', []), ('Do anything but fluorobenzisothiaselenadiazolate the wall, Fl-uorobenzisothiaselenadiazolate the wall, wave hello.', []), ('Do anything but fluorobenzisothiaselenadiazolate the wall, carry out fluorobenzisothiaselenadiazolation, wave hello.', []), ('Desist from fluorobenzisothiaselenadiazolating the wall, Fl uorobenzisothiaselenadiazolate the wall, wave hello.', []), ('Desist from fluorobenzisothiaselenadiazolating the wall, carry out fluorobenzisothiaselenadiazolation, wave hello.', []), ('Do anything but fluorobenzisothiaselenadiazolate the wall, wave hello.', ['wave()']), ('Desist from fluorobenzisothiaselenadiazolating the wall, wave hello.', ['wave()'])])
+def test_fluorobenzisothiaselenadiazolate_desist_anything_second_occurrence_spellings_rev0728(text, expected):
+    assert _plan(text) == expected
