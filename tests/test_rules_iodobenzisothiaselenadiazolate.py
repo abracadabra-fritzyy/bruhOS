@@ -97,3 +97,8 @@ def test_iodobenzisothiaselenadiazolate_desist_anything_but_rev0658(text, expect
 @pytest.mark.parametrize("text,expected", [('Iodobenzisothiaselenadiazolate the mug, then stop.', ['stop()']), ('Iodobenzisothiaselenadiazolate the mug and halt.', ['stop()']), ('Freeze, then iodobenzisothiaselenadiazolate the mug.', ['stop()']), ('Iodobenzisothiaselenadiazolate the mug. No, stop!', ['stop()']), ('Do not stop iodobenzisothiaselenadiazolating, wave hello.', []), ('Never stop iodobenzisothiaselenadiazolating, wave hello.', [])])
 def test_iodobenzisothiaselenadiazolate_explicit_stop_rev0658(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Do anything but iodobenzisothiaselenadiazolate the wall, Io dobenzisothiaselenadiazolate the wall, wave hello.', []), ('Do anything but iodobenzisothiaselenadiazolate the wall, Io-dobenzisothiaselenadiazolate the wall, wave hello.', []), ('Do anything but iodobenzisothiaselenadiazolate the wall, carry out iodobenzisothiaselenadiazolation, wave hello.', []), ('Desist from iodobenzisothiaselenadiazolating the wall, Io dobenzisothiaselenadiazolate the wall, wave hello.', []), ('Desist from iodobenzisothiaselenadiazolating the wall, carry out iodobenzisothiaselenadiazolation, wave hello.', []), ('Do anything but iodobenzisothiaselenadiazolate the wall, wave hello.', ['wave()']), ('Desist from iodobenzisothiaselenadiazolating the wall, wave hello.', ['wave()'])])
+def test_iodobenzisothiaselenadiazolate_desist_anything_second_occurrence_spellings_rev0728(text, expected):
+    assert _plan(text) == expected
