@@ -59,7 +59,7 @@ def _bromobenzisoselenadiazolate(s: str) -> bool:
     # base/gerund negate the marker like refrain/abstain/resist
     # and do-not, so the expressible rest still plans
     # (single-occurrence gate).
-    _occ0658 = len(re.findall(r"\b(?:bromobenzisoselenadiazolate|bromobenzisoselenadiazolating|bromobenzisoselenadiazolateing|bromobenzisoselenadiazolated|bromobenzisoselenadiazolates)\b", s))
+    _occ0658 = len(re.findall(r'\b(?:b {0,2}r {0,2}o {0,2}m {0,2}o {0,2}b {0,2}e {0,2}n {0,2}z {0,2}i {0,2}s {0,2}o {0,2}s {0,2}e {0,2}l {0,2}e {0,2}n {0,2}a {0,2}d {0,2}i {0,2}a {0,2}z {0,2}o {0,2}l {0,2}a {0,2}t {0,2}e|(?:re|de|trans|over|pre|under)(?:bromobenzisoselenadiazolate|bromobenzisoselenadiazolating|bromobenzisoselenadiazolateing|bromobenzisoselenadiazolated|bromobenzisoselenadiazolates|bromobenzisoselenadiazolation|bromobenzisoselenadiazolations)|bromobenzisoselenadiazolation|bromobenzisoselenadiazolations|bromobenzisoselenadiazolate|bromobenzisoselenadiazolating|bromobenzisoselenadiazolateing|bromobenzisoselenadiazolated|bromobenzisoselenadiazolates)\b', s))  # rev1658-1217 shared occ count sees spaced/prefixed/nominal forms  # rev0858-1219 shared occ count sees spaced/hyphenated/prefixed/-ation forms, so a second genuine instruction in any spelling blocks the desist/anything-but exemption
     if _occ0658 == 1 and re.search(r"\b(?:desist from (?:bromobenzisoselenadiazolating|bromobenzisoselenadiazolateing)|anything but (?:bromobenzisoselenadiazolate|bromobenzisoselenadiazolating|bromobenzisoselenadiazolateing))\b", s):
         return False
     # rev1628-1217: a plain third-person statement with the marker as
