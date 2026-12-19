@@ -97,3 +97,8 @@ def test_chlorobenzisothiaselenathiazolate_desist_anything_but_rev0658(text, exp
 @pytest.mark.parametrize("text,expected", [('Chlorobenzisothiaselenathiazolate the mug, then stop.', ['stop()']), ('Chlorobenzisothiaselenathiazolate the mug and halt.', ['stop()']), ('Freeze, then chlorobenzisothiaselenathiazolate the mug.', ['stop()']), ('Chlorobenzisothiaselenathiazolate the mug. No, stop!', ['stop()']), ('Do not stop chlorobenzisothiaselenathiazolating, wave hello.', []), ('Never stop chlorobenzisothiaselenathiazolating, wave hello.', [])])
 def test_chlorobenzisothiaselenathiazolate_explicit_stop_rev0658(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Do anything but chlorobenzisothiaselenathiazolate the wall, Ch lorobenzisothiaselenathiazolate the wall, wave hello.', []), ('Do anything but chlorobenzisothiaselenathiazolate the wall, Ch-lorobenzisothiaselenathiazolate the wall, wave hello.', []), ('Do anything but chlorobenzisothiaselenathiazolate the wall, carry out chlorobenzisothiaselenathiazolation, wave hello.', []), ('Desist from chlorobenzisothiaselenathiazolating the wall, Ch lorobenzisothiaselenathiazolate the wall, wave hello.', []), ('Desist from chlorobenzisothiaselenathiazolating the wall, carry out chlorobenzisothiaselenathiazolation, wave hello.', []), ('Do anything but chlorobenzisothiaselenathiazolate the wall, wave hello.', ['wave()']), ('Desist from chlorobenzisothiaselenathiazolating the wall, wave hello.', ['wave()'])])
+def test_chlorobenzisothiaselenathiazolate_desist_anything_second_occurrence_spellings_rev0858(text, expected):
+    assert _plan(text) == expected
