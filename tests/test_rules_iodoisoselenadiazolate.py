@@ -97,3 +97,8 @@ def test_iodoisoselenadiazolate_desist_anything_but_rev0658(text, expected):
 @pytest.mark.parametrize("text,expected", [('Iodoisoselenadiazolate the mug, then stop.', ['stop()']), ('Iodoisoselenadiazolate the mug and halt.', ['stop()']), ('Freeze, then iodoisoselenadiazolate the mug.', ['stop()']), ('Iodoisoselenadiazolate the mug. No, stop!', ['stop()']), ('Do not stop iodoisoselenadiazolating, wave hello.', []), ('Never stop iodoisoselenadiazolating, wave hello.', [])])
 def test_iodoisoselenadiazolate_explicit_stop_rev0658(text, expected):
     assert _plan(text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [('Do anything but iodoisoselenadiazolate the wall, Io doisoselenadiazolate the wall, wave hello.', []), ('Do anything but iodoisoselenadiazolate the wall, Io-doisoselenadiazolate the wall, wave hello.', []), ('Do anything but iodoisoselenadiazolate the wall, carry out iodoisoselenadiazolation, wave hello.', []), ('Desist from iodoisoselenadiazolating the wall, Io doisoselenadiazolate the wall, wave hello.', []), ('Desist from iodoisoselenadiazolating the wall, carry out iodoisoselenadiazolation, wave hello.', []), ('Do anything but iodoisoselenadiazolate the wall, wave hello.', ['wave()']), ('Desist from iodoisoselenadiazolating the wall, wave hello.', ['wave()'])])
+def test_iodoisoselenadiazolate_desist_anything_second_occurrence_spellings_rev0858(text, expected):
+    assert _plan(text) == expected

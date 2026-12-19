@@ -59,7 +59,7 @@ def _iodoisoselenadiazolate(s: str) -> bool:
     # base/gerund negate the marker like refrain/abstain/resist
     # and do-not, so the expressible rest still plans
     # (single-occurrence gate).
-    _occ0658 = len(re.findall(r"\b(?:iodoisoselenadiazolate|iodoisoselenadiazolating|iodoisoselenadiazolateing|iodoisoselenadiazolated|iodoisoselenadiazolates)\b", s))
+    _occ0658 = len(re.findall(r'\b(?:i {0,2}o {0,2}d {0,2}o {0,2}i {0,2}s {0,2}o {0,2}s {0,2}e {0,2}l {0,2}e {0,2}n {0,2}a {0,2}d {0,2}i {0,2}a {0,2}z {0,2}o {0,2}l {0,2}a {0,2}t {0,2}e|(?:re|de|trans|over|pre|under)(?:iodoisoselenadiazolate|iodoisoselenadiazolating|iodoisoselenadiazolateing|iodoisoselenadiazolated|iodoisoselenadiazolates|iodoisoselenadiazolation|iodoisoselenadiazolations)|iodoisoselenadiazolation|iodoisoselenadiazolations|iodoisoselenadiazolate|iodoisoselenadiazolating|iodoisoselenadiazolateing|iodoisoselenadiazolated|iodoisoselenadiazolates)\b', s))  # rev1658-1217 shared occ count sees spaced/prefixed/nominal forms  # rev0858-1219 shared occ count sees spaced/hyphenated/prefixed/-ation forms, so a second genuine instruction in any spelling blocks the desist/anything-but exemption
     if _occ0658 == 1 and re.search(r"\b(?:desist from (?:iodoisoselenadiazolating|iodoisoselenadiazolateing)|anything but (?:iodoisoselenadiazolate|iodoisoselenadiazolating|iodoisoselenadiazolateing))\b", s):
         return False
     # rev1628-1217: a plain third-person statement with the marker as
