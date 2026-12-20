@@ -60,7 +60,7 @@ def test_lerobot_frames_reject_non_monotonic_or_non_finite_timestamps():
         return Episode("e", "wave", "rules", "sim", 0.0, success=True, steps=[
             Step(i, t, {"skill": "wave"}, {"status": "ok"}, {}) for i, t in enumerate(times)])
 
-    for times in ([2.0, 1.0], [0.0, math.nan], [0.0, math.inf], [True, 2.0]):
+    for times in ([2.0, 1.0], [0.0, math.nan], [0.0, math.inf], [True, 2.0], [-1e308, 1e308]):
         with pytest.raises(ValueError, match="timestamp"):
             to_lerobot_frames(episode(times))
     # Equal timestamps are legitimate: a skill that runs no primitive reuses the body clock.

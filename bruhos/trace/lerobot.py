@@ -56,10 +56,14 @@ def to_lerobot_frames(ep: Episode, episode_index: int = 0, start_index: int = 0)
     frames = []
     for i, s in enumerate(steps):
         last = i == len(steps) - 1
+        # Finite endpoints can still overflow when subtracted (-1e308 -> 1e308).
+        rel_t = round(s.t - t0, 4)
+        if not math.isfinite(rel_t):
+            raise ValueError(f"step timestamp offset must be finite, got {s.t!r} - {t0!r}")
         frames.append({
             "observation.state": _state(s.obs_before),
             "action": [float(SKILL_INDEX.get(s.call["skill"], -1)), float(s.outcome["status"] == "ok")],
-            "timestamp": round(s.t - t0, 4),
+            "timestamp": rel_t,
             "frame_index": i,
             "episode_index": episode_index,
             "index": start_index + i,
